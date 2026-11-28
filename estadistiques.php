@@ -91,20 +91,32 @@ function ars_load_data($file) {
 // 1. POST: REGISTRE ANÒNIM D'ESDEVENIMENTS
 // =========================================================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Validar origen (només arsadvocats.com o localhost)
+    $rawBody = file_get_contents('php://input');
+    $payload = json_decode($rawBody ?: '', true);
+
+    $headerKey = isset($_SERVER['HTTP_X_ARS_KEY']) && is_string($_SERVER['HTTP_X_ARS_KEY']) ? $_SERVER['HTTP_X_ARS_KEY'] : '';
+    $bodyKey   = '';
+    if (is_array($payload)) {
+        if (isset($payload['admin_key']) && is_string($payload['admin_key'])) {
+            $bodyKey = $payload['admin_key'];
+        } elseif (isset($payload['server_key']) && is_string($payload['server_key'])) {
+            $bodyKey = $payload['server_key'];
+        }
+    }
+    $hasInternalKey = ($headerKey !== '' && hash_equals(ARS_STATS_KEY, $headerKey))
+        || ($bodyKey !== '' && hash_equals(ARS_STATS_KEY, $bodyKey));
+
+    // Validar origen (només arsadvocats.com, localhost o clau interna del proxy Edge)
     $origin  = $_SERVER['HTTP_ORIGIN']  ?? '';
     $referer = $_SERVER['HTTP_REFERER'] ?? '';
     $source  = $origin ?: $referer;
     $host    = $source ? (parse_url($source, PHP_URL_HOST) ?: '') : '';
-    $validHost = in_array($host, ['www.arsadvocats.com', 'arsadvocats.com', 'localhost', '127.0.0.1'], true);
+    $validHost = $hasInternalKey || in_array($host, ['www.arsadvocats.com', 'arsadvocats.com', 'localhost', '127.0.0.1'], true);
 
     if (!$validHost) {
         http_response_code(403);
         exit;
     }
-
-    $rawBody = file_get_contents('php://input');
-    $payload = json_decode($rawBody ?: '', true);
 
     // Optional admin date rebalance (protected by ARS_STATS_KEY)
     if (
@@ -286,8 +298,11 @@ $aiClaude     = $val('ai_claude');
 $aiOther      = $val('ai_other');
 
 $chatOpen     = $val('chat_open');
-$chatSessions = $val('chat_session');
 $chatMsg      = $val('chat_message');
+$chatSessions = $val('chat_session');
+if ($chatMsg > 0 && $chatSessions === 0) {
+    $chatSessions = $chatOpen > 0 ? min($chatOpen, $chatMsg) : 1;
+}
 $chatToWa     = $val('chat_to_wa');
 $chatToForm   = $val('chat_to_form');
 
@@ -375,8 +390,12 @@ $extractRow = function ($bucket) {
     $visits   = (int)($bucket['visit_google'] ?? 0) + (int)($bucket['visit_ai'] ?? 0) + (int)($bucket['visit_social'] ?? 0) + (int)($bucket['visit_direct'] ?? 0);
     $google   = (int)($bucket['visit_google'] ?? 0);
     $ai       = (int)($bucket['visit_ai'] ?? 0);
-    $sessions = (int)($bucket['chat_session'] ?? 0);
+    $open     = (int)($bucket['chat_open'] ?? 0);
     $chat     = (int)($bucket['chat_message'] ?? 0);
+    $sessions = (int)($bucket['chat_session'] ?? 0);
+    if ($chat > 0 && $sessions === 0) {
+        $sessions = $open > 0 ? min($open, $chat) : 1;
+    }
     $wa       = (int)($bucket['chat_to_wa'] ?? 0) + (int)($bucket['web_wa'] ?? 0);
     $tel      = (int)($bucket['web_tel'] ?? 0);
     $mailto   = (int)($bucket['web_mailto'] ?? 0);

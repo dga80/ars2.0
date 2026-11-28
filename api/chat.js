@@ -253,6 +253,8 @@ async function discoverFlashModel(apiKey) {
   }
 }
 
+const ARS_STATS_SERVER_KEY = "ars2026-8f4c9a2e";
+
 function trackProdChatEvents(origin, events) {
   if (
     (origin !== "https://www.arsadvocats.com" && origin !== "https://arsadvocats.com") ||
@@ -262,14 +264,16 @@ function trackProdChatEvents(origin, events) {
     return null;
   }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 2500);
+  const timer = setTimeout(() => controller.abort(), 4000);
   return fetch("https://www.arsadvocats.com/estadistiques.php", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Origin": "https://www.arsadvocats.com",
+      "X-ARS-Key": ARS_STATS_SERVER_KEY,
+      "Referer": "https://www.arsadvocats.com/",
+      "User-Agent": "ARS-Edge-Stats/1.0",
     },
-    body: JSON.stringify({ events }),
+    body: JSON.stringify({ events, server_key: ARS_STATS_SERVER_KEY }),
     signal: controller.signal,
   })
     .catch(() => {})
@@ -291,6 +295,7 @@ export default async function handler(request) {
       JSON.stringify({
         ok: true,
         service: "ars-advocats-chat-vercel",
+        version: "2.1",
         configured: Boolean(apiKey),
       }),
       {
@@ -393,8 +398,6 @@ export default async function handler(request) {
       }
     }
   }
-  const trackPromise = trackProdChatEvents(origin, eventsToTrack);
-
   const langDirectives = {
     es: "MANDATORY OUTPUT LANGUAGE: SPANISH (Castellano). Write your ENTIRE response strictly in formal Spanish using 'usted' consistently (never 'tú'), with a sober, calm tone and no exclamation marks. Do NOT use Catalan words.",
     ca: "MANDATORY OUTPUT LANGUAGE: CATALAN (Català). Write your ENTIRE response strictly in formal Catalan using 'vostè' consistently (never 'tu'), with a sober, calm tone and no exclamation marks.",
@@ -505,9 +508,7 @@ export default async function handler(request) {
     );
   }
 
-  if (trackPromise) {
-    await trackPromise;
-  }
+  await trackProdChatEvents(origin, eventsToTrack);
 
   return new Response(upstream.body, {
     status: 200,
