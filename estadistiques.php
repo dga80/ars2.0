@@ -560,7 +560,50 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a,
+    button,
+    select,
+    svg,
+    rect,
+    g {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    a:focus,
+    button:focus,
+    select:focus,
+    svg:focus,
+    rect:focus {
+      outline: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .pill,
+    .refresh-link,
+    .seg-btn,
+    .zoom-btn,
+    .legend-toggle,
+    .evo-svg {
+      -webkit-user-select: none;
+      user-select: none;
+    }
 
     body {
       font-family: var(--sans);
