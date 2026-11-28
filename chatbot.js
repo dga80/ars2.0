@@ -249,6 +249,24 @@
   const STORAGE_KEY = "ars_chat_session_v1";
   const STORAGE_LANG_KEY = "ars_chat_lang_v1";
   const STORAGE_FROM_CHAT_KEY = "ars_from_chat_v1";
+  const STORAGE_SESSION_COUNTED_KEY = "ars_chat_session_counted_v1";
+
+  function loadSessionCounted() {
+    try {
+      return sessionStorage.getItem(STORAGE_SESSION_COUNTED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function saveSessionCounted(counted) {
+    try {
+      if (!counted) sessionStorage.removeItem(STORAGE_SESSION_COUNTED_KEY);
+      else sessionStorage.setItem(STORAGE_SESSION_COUNTED_KEY, "1");
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
 
   function loadSessionLang(fallback) {
     try {
@@ -306,6 +324,10 @@
     let isSending = false;
     let messages = loadSessionMessages(); // { role: 'user' | 'assistant', text: string }
     let chatLang = messages.length > 0 ? loadSessionLang(lang) : lang;
+    let sessionCounted = messages.length > 0 ? loadSessionCounted() : false;
+    if (messages.length === 0) {
+      saveSessionCounted(false);
+    }
 
     // Create Launcher Button
     const launcher = document.createElement("button");
@@ -542,8 +564,10 @@
       if (isSending) return;
       messages = [];
       chatLang = lang;
+      sessionCounted = false;
       saveSessionMessages(messages);
       saveSessionLang(null);
+      saveSessionCounted(false);
       applyLanguage(lang);
       els.input.focus();
     }
@@ -577,6 +601,7 @@
       els.input.style.height = "auto";
       els.input.style.overflowY = "hidden";
 
+      const isNewSession = !sessionCounted;
       messages.push({ role: "user", text });
       const userBubble = appendMessageBubble("user", formatSafeText(text));
       updateHandoffLinks();
@@ -587,7 +612,7 @@
         typeof window.arsTrack === "function"
       ) {
         const devEvents = ["chat_message"];
-        if (getUserTurnCount() === 1) devEvents.push("chat_session");
+        if (isNewSession) devEvents.push("chat_session");
         window.arsTrack(devEvents);
       }
 
@@ -603,7 +628,7 @@
           const res = await fetch(WORKER_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ messages, lang }),
+            body: JSON.stringify({ messages, lang, newSession: isNewSession }),
             signal: controller.signal,
           });
           clearTimeout(tid);
@@ -647,6 +672,8 @@
           }
           assistantBubble.innerHTML = formatSafeText(plain);
           messages.push({ role: "assistant", text: plain });
+          sessionCounted = true;
+          saveSessionCounted(true);
           saveSessionMessages(messages);
           return;
         }
@@ -706,6 +733,8 @@
         }
 
         messages.push({ role: "assistant", text: fullText.trim() });
+        sessionCounted = true;
+        saveSessionCounted(true);
         saveSessionMessages(messages);
       } catch (err) {
         console.error("[ARS Chat]", err);

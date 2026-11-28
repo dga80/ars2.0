@@ -269,6 +269,7 @@ function trackProdChatEvents(origin, events) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "Origin": "https://www.arsadvocats.com",
       "X-ARS-Key": ARS_STATS_SERVER_KEY,
       "Referer": "https://www.arsadvocats.com/",
       "User-Agent": "ARS-Edge-Stats/1.0",
@@ -380,10 +381,11 @@ export default async function handler(request) {
   }
 
   // Track real production chatbot queries, sessions, language, and area server-side (100% anonymous RGPD)
+  const isNewSession = typeof body.newSession === "boolean" ? body.newSession : userTurnCount === 1;
   const eventsToTrack = ["chat_message"];
-  if (userTurnCount === 1) {
+  if (isNewSession) {
     eventsToTrack.push("chat_session", `lang_${replyLang}`);
-    const detected = detectArea(userMsgs[0]);
+    const detected = detectArea(userMsgs[userMsgs.length - 1] || userMsgs[0]);
     if (detected !== "altres") {
       eventsToTrack.push(`area_${detected}`);
     }
