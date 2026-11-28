@@ -2,23 +2,21 @@
 
 ## Regla de Despliegue Obligatoria por Defecto
 Cada vez que se realice cualquier modificación, corrección o mejora en este repositorio:
-1. **Comprometer y subir los cambios a `ars2.0`:**
+1. **Comprometer y subir los cambios a `ars2.0` (despliegue 100% automático a producción):**
+   - Si se modifican textos/HTML base o `translations` en `app.js`, regenerar o mantener sincronizados `es/index.html` y `en/index.html` (`node scripts/build-i18n.mjs`) y actualizar los parámetros `?v=` de *cache-busting* cuando cambien `app.js`, `styles.css`, `chatbot.js` o `chatbot.css`.
    - Hacer `git add`, `git commit` y `git push origin main` y `git push origin main:gh-pages`.
-   - Web disponible directamente en: https://dga80.github.io/ars2.0/
+   - **Despliegues automáticos al hacer `push` a `ars2.0`:**
+     - **Producción IONOS (`https://www.arsadvocats.com`):** `.github/workflows/deploy-ionos.yml` sincroniza automáticamente por SFTP a `/ars2` en cada `push` a `main`, excluyendo `api/`, `vercel.json`, `stats-data/`, `GEMINI.md`, `.git` y `.github` (preservando intacto `stats-data/metrics.json`). **No pedir nunca al usuario subidas manuales por FTP.**
+     - **Proxy IA en Vercel (`https://ars20.vercel.app/api/chat`):** conectado directamente al repositorio `dga80/ars2.0`, se redespliega automáticamente con los cambios en `api/chat.js`.
+     - **GitHub Pages (`ars2.0`):** disponible en https://dga80.github.io/ars2.0/.
 2. **Sincronizar y desplegar automáticamente en `instaleads`:**
-   - Sincronizar siempre los archivos modificados con `/Users/danidev/Proyectos/instaleads` en la rama `gh-pages` en la carpeta `ars-preview/`.
+   - Sincronizar siempre los archivos web modificados con `/Users/danidev/Proyectos/instaleads` en la rama `gh-pages` dentro de la carpeta `ars-preview/`.
    - Hacer `git add`, `git commit` y `git push origin gh-pages`.
-   - Esperar/verificar que GitHub Pages termine de publicar la web en https://dga80.github.io/instaleads/ars-preview/.
-   - Nunca dar una tarea por finalizada sin haber realizado este proceso completo de subida y despliegue por defecto.
+   - Esperar/verificar que GitHub Pages termine de publicar la web en https://dga80.github.io/instaleads/ars-preview/ (y verificar también `arsadvocats.com` cuando aplique).
+   - Nunca dar una tarea por finalizada sin haber realizado este proceso completo de subida y verificación por defecto.
 
-## Arquitectura del Asistente Legal (Chatbot IA)
-- **Hosting de producción (`arsadvocats.com`):** IONOS (hosting compartido Apache + PHP-FPM con *output buffering*).
-- **Backend del chatbot (preferido):** Vercel Edge Function (`/api/chat`) con la variable secreta `GEMINI_API_KEY` en Vercel Environment Variables (nunca en el repositorio ni en el FTP de IONOS). Evitar Cloudflare Workers (`*.workers.dev`) por los bloqueos de IPs compartidas en operadoras españolas.
-- **Despliegue en IONOS:** subir únicamente `chatbot.css` y `chatbot.js` junto al resto de la web apuntando al endpoint `/api/chat` en Vercel (solo usar `chat.php` en IONOS si el cliente exige explícitamente cero servicios externos).
-- **Privacidad y RGPD:** usar `sessionStorage` (nunca `localStorage` persistente) para la conversación y activar facturación *Pay-as-you-go* en Google AI Studio con la cuenta del cliente al pasar a producción.
-- **Entorno de preview del chatbot:** carpeta `preview-chatbotAgent/` en `instaleads` (rama `gh-pages`), publicada en https://instaleads-blond.vercel.app/ y https://dga80.github.io/instaleads/preview-chatbotAgent/.
-- **Recordatorio obligatorio al pasar a producción (`arsadvocats.com`):** aunque el usuario no lo pida explícitamente, recordarle siempre estos 4 pasos antes de publicar el chatbot en producción:
-  1. **Aislar el backend de Vercel en `dga80/ars2.0`:** copiar `api/chat.js`, `vercel.json`, `chatbot.css`, `chatbot.js` y la cláusula RGPD/IA de `app.js` a `dga80/ars2.0` y conectar un proyecto propio de Vercel directamente a `dga80/ars2.0` (desvinculándolo de `instaleads`).
-  2. **Actualizar `WORKER_URL` y `ALLOWED_ORIGINS`:** apuntar `chatbot.js` al nuevo endpoint de Vercel (o subdominio `chat.arsadvocats.com`) y dejar en `ALLOWED_ORIGINS` únicamente `https://www.arsadvocats.com` y `https://arsadvocats.com` (más el dominio Vercel si se usa).
-  3. **Cuenta de facturación del cliente:** crear la `GEMINI_API_KEY` con *Pay-as-you-go* (Nivel 1) en la cuenta de Google del despacho y configurarla en las *Environment Variables* del nuevo proyecto de Vercel (con alerta de presupuesto a 5–10 €).
-  4. **Subida a IONOS:** subir la web estática (`index.html`, `app.js`, `styles.css`, `chatbot.css`, `chatbot.js`, `contact.php`), sin subir la carpeta `api/` ni ninguna clave al FTP de IONOS.
+## Arquitectura en Producción (`arsadvocats.com`), Chatbot IA y Estadísticas
+- **Hosting de producción (`arsadvocats.com`):** IONOS (Apache + PHP-FPM), desplegado automáticamente por GitHub Actions SFTP (`deploy-ionos.yml`). Ejecuta `contact.php` (envío de formulario + conteo *server-side*) y `estadistiques.php` / `/panell-ars` (panel privado de analítica anónima en `stats-data/metrics.json`, zona horaria `Europe/Madrid`).
+- **Backend del chatbot IA:** Vercel Edge Function en `https://ars20.vercel.app/api/chat` (`api/chat.js` + `vercel.json` en `dga80/ars2.0`), con `GEMINI_API_KEY` configurada exclusivamente en *Vercel Environment Variables* (nunca en el repositorio ni en IONOS). Evitar Cloudflare Workers (`*.workers.dev`) por bloqueos de IPs compartidas en operadoras españolas.
+- **Analítica del chatbot (*server-side*):** `api/chat.js` registra de forma anónima `chat_message`, `chat_session`, idioma (`lang_*`) y especialidad (`area_*`) contra `https://www.arsadvocats.com/estadistiques.php` (inmune a bloqueadores de anuncios).
+- **Privacidad y RGPD:** usar `sessionStorage` para el estado efímero de la conversación (nunca `localStorage` persistente ni cookies de rastreo) y mantener las métricas 100% anónimas (sin IPs, sin cookies y sin textos de mensajes).
