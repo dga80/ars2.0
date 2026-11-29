@@ -29,6 +29,18 @@ RewriteRule ^(en/)?contact/?$ /en/#contacte [R=301,L,NE]
 RewriteRule ^(dret-laboral|laboral|advocat-laboral-granollers)/?$ /advocat-laboralista-granollers/ [R=301,L,NE]
 RewriteRule ^(derecho-laboral|abogado-laboralista-granollers|abogado-laboral-granollers|es/derecho-laboral|es/dret-laboral)/?$ /es/abogado-laboralista-granollers/ [R=301,L,NE]
 RewriteRule ^(en/employment-law|employment-lawyer-granollers)/?$ /en/employment-lawyer-granollers/ [R=301,L,NE]
+RewriteRule ^(dret-familia|familia|divorcis)/?$ /advocat-familia-divorcis-granollers/ [R=301,L,NE]
+RewriteRule ^(derecho-familia|divorcios|abogado-familia-divorcios-granollers|es/familia|es/divorcios)/?$ /es/abogado-familia-divorcios-granollers/ [R=301,L,NE]
+RewriteRule ^(herencies|successions|testaments)/?$ /advocat-herencies-successions-granollers/ [R=301,L,NE]
+RewriteRule ^(herencias|sucesiones|abogado-herencias-sucesiones-granollers|es/herencias|es/sucesiones)/?$ /es/abogado-herencias-sucesiones-granollers/ [R=301,L,NE]
+RewriteRule ^(dret-penal|penal)/?$ /advocat-penalista-granollers/ [R=301,L,NE]
+RewriteRule ^(derecho-penal|abogado-penalista-granollers|es/penal|es/derecho-penal)/?$ /es/abogado-penalista-granollers/ [R=301,L,NE]
+RewriteRule ^(dret-immobiliari|immobiliari|desnonaments)/?$ /advocat-immobiliari-desnonaments-granollers/ [R=301,L,NE]
+RewriteRule ^(derecho-inmobiliario|inmobiliario|desahucios|abogado-inmobiliario-desahucios-granollers|es/inmobiliario|es/desahucios)/?$ /es/abogado-inmobiliario-desahucios-granollers/ [R=301,L,NE]
+RewriteRule ^(dret-mercantil|mercantil|segona-oportunitat)/?$ /advocat-mercantil-segona-oportunitat-granollers/ [R=301,L,NE]
+RewriteRule ^(derecho-mercantil|segunda-oportunidad|abogado-mercantil-segunda-oportunidad-granollers|es/mercantil|es/segunda-oportunidad)/?$ /es/abogado-mercantil-segunda-oportunidad-granollers/ [R=301,L,NE]
+RewriteRule ^(dret-civil|civil|contractes|reclamacions)/?$ /advocat-civil-reclamacions-granollers/ [R=301,L,NE]
+RewriteRule ^(derecho-civil|reclamaciones|abogado-civil-reclamaciones-granollers|es/civil|es/reclamaciones)/?$ /es/abogado-civil-reclamaciones-granollers/ [R=301,L,NE]
 
 # 3. Seguridad: Desactivar listado de directorios y proteger archivos sensibles
 Options -Indexes

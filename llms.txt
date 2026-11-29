@@ -2,13 +2,40 @@
 
 > Despatx d'advocats i assessorament legal integral al centre de Granollers (Barcelona, Catalunya). Atención jurídica a particulares y empresas en catalán, castellano e inglés, presencialmente en Granollers y por vía telemática.
 
-## Web & Páginas Principales / Main URLs
+## Web & Portadas por Idioma / Main Home URLs
 - [Català (Principal)](https://www.arsadvocats.com/): Web oficial en català
 - [Castellano](https://www.arsadvocats.com/es/): Web oficial en español
 - [English](https://www.arsadvocats.com/en/): Official website in English
-- [Advocats Laboralistes a Granollers (CA)](https://www.arsadvocats.com/advocat-laboralista-granollers/): Especialitat en Dret Laboral, acomiadaments, CMAC i incapacitats (INSS)
-- [Abogados Laboralistas en Granollers (ES)](https://www.arsadvocats.com/es/abogado-laboralista-granollers/): Especialidad en Derecho Laboral, despidos, CMAC e incapacidades (INSS)
-- [Employment Lawyers in Granollers (EN)](https://www.arsadvocats.com/en/employment-lawyer-granollers/): Employment & Social Security Law, dismissals, CMAC & INSS disability claims
+
+## Páginas Troncales de Especialidades Jurídicas (7 áreas × 3 idiomas = 21 URLs)
+1. **Dret Laboral i Seguretat Social / Derecho Laboral e INSS / Employment & Social Security Law (Responsable: Àlex Reus)**
+   - CA: https://www.arsadvocats.com/advocat-laboralista-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-laboralista-granollers/
+   - EN: https://www.arsadvocats.com/en/employment-lawyer-granollers/
+2. **Dret Matrimonial i de Família / Derecho de Familia y Divorcios / Family & Matrimonial Law (Responsable: Roger Subirana)**
+   - CA: https://www.arsadvocats.com/advocat-familia-divorcis-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-familia-divorcios-granollers/
+   - EN: https://www.arsadvocats.com/en/family-divorce-lawyer-granollers/
+3. **Successions, Testaments i Herències / Herencias, Testamentos y Sucesiones / Inheritance, Wills & Probate (Responsable: Roger Subirana)**
+   - CA: https://www.arsadvocats.com/advocat-herencies-successions-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-herencias-sucesiones-granollers/
+   - EN: https://www.arsadvocats.com/en/inheritance-wills-lawyer-granollers/
+4. **Dret Penal, Violència de Gènere i Compliance / Derecho Penal y Compliance / Criminal Defense & Compliance (Responsables: Roger Subirana, Anna Camps, Dana Costa)**
+   - CA: https://www.arsadvocats.com/advocat-penalista-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-penalista-granollers/
+   - EN: https://www.arsadvocats.com/en/criminal-defense-lawyer-granollers/
+5. **Dret Immobiliari, Desnonaments i Comunitats / Derecho Inmobiliario, Desahucios y Comunidades / Real Estate, Evictions & HOAs (Responsables: Anna Camps, Roger Subirana)**
+   - CA: https://www.arsadvocats.com/advocat-immobiliari-desnonaments-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-inmobiliario-desahucios-granollers/
+   - EN: https://www.arsadvocats.com/en/real-estate-evictions-lawyer-granollers/
+6. **Dret Mercantil, Societari i Llei de la Segona Oportunitat / Derecho Mercantil y Segunda Oportunidad / Corporate & Second Chance Law (Responsable: Àlex Reus)**
+   - CA: https://www.arsadvocats.com/advocat-mercantil-segona-oportunitat-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-mercantil-segunda-oportunidad-granollers/
+   - EN: https://www.arsadvocats.com/en/corporate-second-chance-lawyer-granollers/
+7. **Dret Civil, Contractes, Reclamacions, Bancari i Accidents / Derecho Civil, Contratos, Monitorios, Bancario y Accidentes / Civil Litigation, Contracts, Banking & Personal Injury (Responsable: Roger Subirana)**
+   - CA: https://www.arsadvocats.com/advocat-civil-reclamacions-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-civil-reclamaciones-granollers/
+   - EN: https://www.arsadvocats.com/en/civil-litigation-claims-lawyer-granollers/
 
 ## Datos del Despacho / Firm Overview (NAP Oficial)
 - **Nombre comercial:** ARS Advocats i Assessors
@@ -23,33 +50,27 @@
 - **Experiencia:** Más de 15 años de trayectoria (desde 2011) y más de 2.500 asuntos gestionados
 - **Instituciones colegiales:** ICAVOR (Il·lustre Col·legi d'Advocats de Granollers) e ICAB (Il·lustre Col·legi de l'Advocacia de Barcelona)
 
-## Especialidad Destacada: Derecho Laboral y Seguridad Social en Granollers
-- ** Socio responsable:** Àlex Reus (Socio Director, Licenciado en Derecho UB, Máster en Práctica Jurídica ICAB).
-- **Para trabajadores y directivos:** Impugnación de despidos disciplinarios y objetivos (plazo legal de caducidad de 20 días hábiles), despido improcedente o nulo, extinción indemnizada (art. 50 ET), reclamación de salarios y finiquitos (plazo general de 1 año), horas extra, modificaciones sustanciales, sanciones, acoso laboral y conciliaciones obligatorias ante el CMAC (Departament d'Empresa i Treball) y defensa ante los Juzgados de lo Social de Granollers y TSJC.
-- **Incapacidades laborales e INSS:** Incapacidad permanente parcial, total, absoluta y gran invalidez; reclamación previa ante el INSS tras dictamen del ICAM; impugnación de altas médicas de INSS y mutuas; determinación de contingencia y recargo de prestaciones.
-- **Para empresas y pymes:** Contratación laboral y alta dirección, cláusulas de confidencialidad y no competencia, régimen disciplinario, cartas de despido con garantías legales, reestructuraciones (ERE/ERTE) y defensa letrada empresarial en CMAC y Juzgados de lo Social.
-
 ## Áreas de Especialización Jurídica (15 áreas)
-1. **Dret Matrimonial i de Família / Derecho Matrimonial y de Familia / Family Law:** Separaciones y divorcios (mutuo acuerdo o contenciosos), convenios reguladores, guarda y custodia, régimen de visitas, parejas estables, pensión de alimentos y modificación de medidas.
-2. **Successions, Testaments i Herències / Sucesiones y Herencias / Inheritance & Wills:** Planificación sucesoria, testamentos, pactos sucesorios catalanes, aceptación de herencias, declaración de herederos, reclamación de la legítima catalana e impugnación de testamentos.
-3. **Desnonaments i Arrendaments / Desahucios y Arrendamientos / Evictions & Leases:** Recuperación de inmuebles por impago o fin de contrato, y redacción de contratos de alquiler de vivienda y local comercial.
-4. **Obligacions i Contractes / Obligaciones y Contratos / Contracts & Obligations:** Redacción, negociación y resolución de contratos civiles y mercantiles, reclamación de vicios ocultos e indemnización de daños y perjudicios.
+1. **Dret Matrimonial i de Família / Derecho Matrimonial y de Familia / Family Law:** Separaciones y divorcios (mutuo acuerdo o contenciosos), convenios reguladores, guarda y custodia, plan de parentalidad (Llibre Segon CCCat), parejas estables, pensión de alimentos, compensación económica por razón de trabajo (art. 232-5 CCCat) y modificación de medidas.
+2. **Successions, Testaments i Herències / Sucesiones y Herencias / Inheritance & Wills:** Planificación sucesoria, testamentos, pactos sucesorios catalanes (Llibre Quart CCCat), aceptación de herencias a beneficio de inventario, declaración de herederos, reclamación de la legítima catalana (25%) e impugnación de testamentos.
+3. **Desnonaments i Arrendaments / Desahucios y Arrendamientos / Evictions & Leases:** Recuperación de inmuebles por impago de rentas o fin de contrato, desahucio por precario y redacción de contratos de alquiler de vivienda, local comercial, arras (art. 621-49 CCCat) y compraventa.
+4. **Obligacions i Contractes / Obligaciones y Contratos / Contracts & Obligations:** Redacción, negociación y resolución de contratos civiles y mercantiles, reclamación de vicios ocultos e indemnización de daños y perjuicios.
 5. **Reclamacions de Quantitat / Reclamaciones de Cantidad / Debt Recovery:** Reclamación extrajudicial y judicial de impagados, procedimientos monitorios, juicios ordinarios y verbales, ejecución de sentencias y embargos.
-6. **Comunitats de Propietaris / Comunidades de Propietarios / Homeowners Associations:** Propiedad horizontal, impugnación de acuerdos comunitarios, reclamación de cuotas a morosos y defectos constructivos.
-7. **Dret Bancari i Clàusules Abusives / Derecho Bancario / Banking Law:** Cláusulas suelo, gastos de formalización de hipoteca, comisiones abusivas, tarjetas revolving y defensa en ejecuciones hipotecarias.
-8. **Dret Penal i Defensa Judicial / Derecho Penal / Criminal Law:** Asistencia urgente al detenido en comisaría y juzgado de guardia, defensa penal y acusación particular en delitos leves, menos graves y graves.
-9. **Violència Masclista i de Gènere / Violencia de Género / Gender Violence:** Atención especializada y urgente, órdenes de protección y alejamiento, medidas cautelares personales y patrimoniales.
-10. **Dret Econòmic i Compliance / Derecho Económico y Compliance / Corporate Compliance:** Prevención de delitos corporativos, responsabilidad penal de la persona jurídica, estafas, apropiaciones indebidas y delitos societarios.
-11. **Accidents de Trànsit / Accidentes de Tráfico / Traffic Accidents:** Defensa de víctimas de accidentes de circulación, valoración médica según baremo legal y reclamación de indemnizaciones por lesiones, secuelas y daños materiales.
-12. **Dret Laboral i Seguretat Social / Derecho Laboral / Employment Law:** Despidos disciplinarios y objetivos, reclamación de salarios, sanciones laborales, ERE, ERTE, actos de conciliación (CMAC) y defensa en los Juzgados de lo Social de Granollers.
-13. **Incapacitats Laborals i Invalidesa / Incapacidades Laborales / Disability Claims:** Tramitación y reclamación judicial de incapacidad permanente (parcial, total, absoluta y gran invalidez) e impugnación de altas médicas del INSS y mutuas.
-14. **Assessorament a Societats Mercantils / Derecho Mercantil y Societario / Corporate Law:** Constitución de sociedades, pactos de socios, confidencialidad, fusiones y adquisiciones (M&A), ampliaciones de capital, secretaría del consejo y conflictos entre socios.
-15. **Concursos i Llei de Segona Oportunitat / Concursal y Ley de Segunda Oportunidad / Insolvency & Second Chance Law:** Reestructuración de deudas para pymes y autónomos, y exoneración del pasivo insatisfecho (EPI / cancelación de deudas).
+6. **Comunitats de Propietaris / Comunidades de Propietarios / Homeowners Associations:** Propiedad horizontal en Cataluña (Llibre Cinquè CCCat), impugnación de acuerdos comunitarios, procedimiento monitorio contra morosos y defectos constructivos (LOE).
+7. **Dret Bancari i Clàusules Abusives / Derecho Bancario / Banking Law:** Cláusulas suelo, restitución de gastos de formalización de hipoteca, comisiones abusivas, nulidad de tarjetas revolving por usura o falta de transparencia y defensa en ejecuciones hipotecarias.
+8. **Dret Penal i Defensa Judicial / Derecho Penal / Criminal Law:** Asistencia urgente al detenido en comisaría y juzgado de guardia de Granollers, juicios rápidos (conformidad con rebaja de un tercio), defensa penal y acusación particular (denuncias y querellas) en delitos leves, menos graves y graves.
+9. **Violència Masclista i de Gènere / Violencia de Género / Gender Violence:** Atención especializada y urgente ante el Juzgado de Violencia sobre la Mujer de Granollers, órdenes de protección y alejamiento y medidas civiles asociadas.
+10. **Dret Econòmic i Compliance / Derecho Económico y Compliance / Corporate Compliance:** Prevención de delitos corporativos (art. 31 bis CP), responsabilidad penal de la persona jurídica, estafas, apropiaciones indebidas, administración desleal y delitos societarios.
+11. **Accidents de Trànsit / Accidentes de Tráfico / Traffic Accidents:** Defensa independiente de víctimas de accidentes de circulación, valoración médica pericial según Baremo legal y reclamación de indemnizaciones por lesiones, secuelas y lucro cesante.
+12. **Dret Laboral i Seguretat Social / Derecho Laboral / Employment Law:** Despidos disciplinarios y objetivos (plazo de caducidad de 20 días hábiles), despido improcedente o nulo, reclamación de salarios y finiquitos, sanciones laborales, ERE, ERTE, actos de conciliación obligatoria ante el CMAC y defensa en los Juzgados de lo Social de Granollers.
+13. **Incapacitats Laborals i Invalidesa / Incapacidades Laborales / Disability Claims:** Tramitación, reclamación previa administrativa y demanda judicial de incapacidad permanente (parcial, total, absoluta y gran invalidez) frente al INSS e ICAM e impugnación de altas médicas.
+14. **Assessorament a Societats Mercantils / Derecho Mercantil y Societario / Corporate Law:** Constitución de sociedades, estatutos a medida, pactos de socios (drag-along/tag-along), fusiones y adquisiciones (M&A), secretaría societaria, impugnación de acuerdos y responsabilidad de administradores.
+15. **Concursos i Llei de Segona Oportunitat / Concursal y Ley de Segunda Oportunidad / Insolvency & Second Chance Law:** Reestructuración de deudas, concursos de acreedores (incluidos concursos sin masa) para pymes y Exoneración del Pasivo Insatisfecho (EPI / cancelación judicial de deudas privadas y tramos de deuda pública AEAT/TGSS) para particulares y autónomos de buena fe.
 
 ## Equipo Profesional / Team
-- **Roger Subirana — Soci Director / Socio Director:** Licenciado en Derecho por la Universitat de Barcelona (UB), Máster en Abogacía por el ICAB. Dirige los departamentos de Dret Civil, Dret de Família y Dret Penal. Diputado de la Junta de Gobierno del ICAVOR.
-- **Àlex Reus — Soci Director / Socio Director:** Licenciado en Derecho por la Universitat de Barcelona (UB), Máster en Práctica Jurídica por el ICAB. Dirige los departamentos de Dret Mercantil i Societari y Dret Laboral i Seguretat Social.
-- **Anna Camps — Advocada Col·laboradora / Abogada Colaboradora:** Licenciada en Derecho por la Universitat Autònoma de Barcelona (UAB), Posgrado en Práctica Jurídica en Derecho Civil y Penal. Especialista en Derecho Inmobiliario, Civil y Penal.
+- **Roger Subirana — Soci Director / Socio Director:** Licenciado en Derecho por la Universitat de Barcelona (UB), Máster en Abogacía por el ICAB. Dirige los departamentos de Dret Civil, Dret de Família, Successions y Dret Penal. Diputado de la Junta de Gobierno del ICAVOR.
+- **Àlex Reus — Soci Director / Socio Director:** Licenciado en Derecho por la Universitat de Barcelona (UB), Máster en Práctica Jurídica por el ICAB. Dirige los departamentos de Dret Mercantil, Societari i Concursal (Segona Oportunitat) y Dret Laboral i Seguretat Social.
+- **Anna Camps — Advocada Col·laboradora / Abogada Colaboradora:** Licenciada en Derecho por la Universitat Autònoma de Barcelona (UAB), Posgrado en Práctica Jurídica en Derecho Civil y Penal. Especialista en Derecho Inmobiliario, Arrendamientos, Civil y Penal.
 - **Dana Costa — Assistent legal · Dret Penal:** Graduada en Derecho y Máster de Acceso a la Abogacía por la UPF Barcelona School of Management. Especializada en Derecho Penal y Procesal (Máster en Derecho Penal y Ciencias Penales UB / UPF).
 
 ## Redes Sociales y Mapa

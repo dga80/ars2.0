@@ -95,6 +95,43 @@ const metaByLang = {
   },
 };
 
+const specSubdirByLang = {
+  es: {
+    1: 'abogado-familia-divorcios-granollers/',
+    2: 'abogado-herencias-sucesiones-granollers/',
+    3: 'abogado-inmobiliario-desahucios-granollers/',
+    4: 'abogado-civil-reclamaciones-granollers/',
+    5: 'abogado-civil-reclamaciones-granollers/#reclamaciones-cantidad',
+    6: 'abogado-inmobiliario-desahucios-granollers/#comunidades-propietarios',
+    7: 'abogado-civil-reclamaciones-granollers/#derecho-bancario',
+    8: 'abogado-penalista-granollers/',
+    9: 'abogado-penalista-granollers/#violencia-genero',
+    10: 'abogado-penalista-granollers/#compliance-penal',
+    11: 'abogado-civil-reclamaciones-granollers/#accidentes-trafico',
+    12: 'abogado-laboralista-granollers/',
+    13: 'abogado-laboralista-granollers/#incapacidades',
+    14: 'abogado-mercantil-segunda-oportunidad-granollers/',
+    15: 'abogado-mercantil-segunda-oportunidad-granollers/#segunda-oportunidad',
+  },
+  en: {
+    1: 'family-divorce-lawyer-granollers/',
+    2: 'inheritance-wills-lawyer-granollers/',
+    3: 'real-estate-evictions-lawyer-granollers/',
+    4: 'civil-litigation-claims-lawyer-granollers/',
+    5: 'civil-litigation-claims-lawyer-granollers/#debt-collection',
+    6: 'real-estate-evictions-lawyer-granollers/#homeowners-associations',
+    7: 'civil-litigation-claims-lawyer-granollers/#banking-law',
+    8: 'criminal-defense-lawyer-granollers/',
+    9: 'criminal-defense-lawyer-granollers/#gender-violence',
+    10: 'criminal-defense-lawyer-granollers/#corporate-compliance',
+    11: 'civil-litigation-claims-lawyer-granollers/#traffic-accidents',
+    12: 'employment-lawyer-granollers/',
+    13: 'employment-lawyer-granollers/#disability-claims',
+    14: 'corporate-second-chance-lawyer-granollers/',
+    15: 'corporate-second-chance-lawyer-granollers/#second-chance-law',
+  },
+};
+
 function escapeAttr(str) {
   return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
@@ -170,23 +207,15 @@ function buildLangPage(lang) {
           node.description = meta.orgDescription;
           if (node.hasOfferCatalog) {
             node.hasOfferCatalog.name = meta.catalogName;
-            const laborServiceUrl =
-              lang === 'es'
-                ? 'https://www.arsadvocats.com/es/abogado-laboralista-granollers/'
-                : 'https://www.arsadvocats.com/en/employment-lawyer-granollers/';
-            const incServiceUrl =
-              lang === 'es'
-                ? 'https://www.arsadvocats.com/es/abogado-laboralista-granollers/#incapacidades'
-                : 'https://www.arsadvocats.com/en/employment-lawyer-granollers/#disability-claims';
+            const specMap = specSubdirByLang[lang];
             node.hasOfferCatalog.itemListElement = Array.from({ length: 15 }, (_, idx) => {
               const n = idx + 1;
               const service = {
                 '@type': 'Service',
                 name: dict[`sp_${n}_title`],
+                url: `${meta.url}${specMap[n]}`,
                 description: dict[`sp_${n}_desc`],
               };
-              if (n === 12) service.url = laborServiceUrl;
-              if (n === 13) service.url = incServiceUrl;
               return {
                 '@type': 'Offer',
                 itemOffered: service,
@@ -251,15 +280,16 @@ function buildLangPage(lang) {
       lang === 'en' ? 'href="./"$1' : 'href="../en/"$1'
     );
 
-  // 7. Prefix relative paths with ../ for subdirectory (/es/ and /en/) & localize specialty subpage slugs
-  const laborSubdir = lang === 'es' ? 'abogado-laboralista-granollers/' : 'employment-lawyer-granollers/';
-  const incSubdirHash =
-    lang === 'es'
-      ? 'abogado-laboralista-granollers/#incapacidades'
-      : 'employment-lawyer-granollers/#disability-claims';
+  // 7. Prefix relative paths with ../ for subdirectory (/es/ and /en/) & localize all 15 specialty subpage links
+  const specMap = specSubdirByLang[lang];
+  html = html.replace(
+    /href="[^"]*"(\s+(?:class="spec-card-link"\s+)?(?:data-i18n="[^"]*"\s+)?data-spec-link="(\d+)")/g,
+    (match, rest, numStr) => {
+      const target = specMap[Number(numStr)];
+      return target ? `href="${target}"${rest}` : match;
+    }
+  );
   html = html
-    .replace(/href="advocat-laboralista-granollers\/#incapacitats"/g, `href="${incSubdirHash}"`)
-    .replace(/href="advocat-laboralista-granollers\/"/g, `href="${laborSubdir}"`)
     .replace(/href="favicon\.ico"/g, 'href="../favicon.ico"')
     .replace(/href="assets\//g, 'href="../assets/')
     .replace(/src="assets\//g, 'src="../assets/')
@@ -291,3 +321,4 @@ buildLangPage('en');
 
 // Also regenerate specialty landing pages so cache-busting & shared assets stay in sync
 await import('./build-laboral.mjs');
+await import('./build-specialties.mjs');

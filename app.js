@@ -704,10 +704,58 @@ document.addEventListener('DOMContentLoaded', () => {
     .replace(/\/index\.html$/, '/')
     .replace(/\/?$/, '/');
 
-  const laborPathByLang = {
-    ca: 'advocat-laboralista-granollers/',
-    es: 'es/abogado-laboralista-granollers/',
-    en: 'en/employment-lawyer-granollers/'
+  const specPathsByLang = {
+    ca: {
+      1: 'advocat-familia-divorcis-granollers/',
+      2: 'advocat-herencies-successions-granollers/',
+      3: 'advocat-immobiliari-desnonaments-granollers/',
+      4: 'advocat-civil-reclamacions-granollers/',
+      5: 'advocat-civil-reclamacions-granollers/#reclamacions-quantitat',
+      6: 'advocat-immobiliari-desnonaments-granollers/#comunitats-propietaris',
+      7: 'advocat-civil-reclamacions-granollers/#dret-bancari',
+      8: 'advocat-penalista-granollers/',
+      9: 'advocat-penalista-granollers/#violencia-genere',
+      10: 'advocat-penalista-granollers/#compliance-penal',
+      11: 'advocat-civil-reclamacions-granollers/#accidents-transit',
+      12: 'advocat-laboralista-granollers/',
+      13: 'advocat-laboralista-granollers/#incapacitats',
+      14: 'advocat-mercantil-segona-oportunitat-granollers/',
+      15: 'advocat-mercantil-segona-oportunitat-granollers/#segona-oportunitat'
+    },
+    es: {
+      1: 'es/abogado-familia-divorcios-granollers/',
+      2: 'es/abogado-herencias-sucesiones-granollers/',
+      3: 'es/abogado-inmobiliario-desahucios-granollers/',
+      4: 'es/abogado-civil-reclamaciones-granollers/',
+      5: 'es/abogado-civil-reclamaciones-granollers/#reclamaciones-cantidad',
+      6: 'es/abogado-inmobiliario-desahucios-granollers/#comunidades-propietarios',
+      7: 'es/abogado-civil-reclamaciones-granollers/#derecho-bancario',
+      8: 'es/abogado-penalista-granollers/',
+      9: 'es/abogado-penalista-granollers/#violencia-genero',
+      10: 'es/abogado-penalista-granollers/#compliance-penal',
+      11: 'es/abogado-civil-reclamaciones-granollers/#accidentes-trafico',
+      12: 'es/abogado-laboralista-granollers/',
+      13: 'es/abogado-laboralista-granollers/#incapacidades',
+      14: 'es/abogado-mercantil-segunda-oportunidad-granollers/',
+      15: 'es/abogado-mercantil-segunda-oportunidad-granollers/#segunda-oportunidad'
+    },
+    en: {
+      1: 'en/family-divorce-lawyer-granollers/',
+      2: 'en/inheritance-wills-lawyer-granollers/',
+      3: 'en/real-estate-evictions-lawyer-granollers/',
+      4: 'en/civil-litigation-claims-lawyer-granollers/',
+      5: 'en/civil-litigation-claims-lawyer-granollers/#debt-collection',
+      6: 'en/real-estate-evictions-lawyer-granollers/#homeowners-associations',
+      7: 'en/civil-litigation-claims-lawyer-granollers/#banking-law',
+      8: 'en/criminal-defense-lawyer-granollers/',
+      9: 'en/criminal-defense-lawyer-granollers/#gender-violence',
+      10: 'en/criminal-defense-lawyer-granollers/#corporate-compliance',
+      11: 'en/civil-litigation-claims-lawyer-granollers/#traffic-accidents',
+      12: 'en/employment-lawyer-granollers/',
+      13: 'en/employment-lawyer-granollers/#disability-claims',
+      14: 'en/corporate-second-chance-lawyer-granollers/',
+      15: 'en/corporate-second-chance-lawyer-granollers/#second-chance-law'
+    }
   };
 
   function detectLangFromUrl() {
@@ -804,13 +852,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Update specialty subpage links when switching language on the home page
-    const laborRelPath = laborPathByLang[lang] || laborPathByLang.ca;
-    const incHash = lang === 'en' ? '#disability-claims' : lang === 'es' ? '#incapacidades' : '#incapacitats';
-    document.querySelectorAll('[data-labor-link]').forEach(link => {
-      link.setAttribute('href', `${siteBasePath}${laborRelPath}`);
-    });
-    document.querySelectorAll('[data-labor-inc-link]').forEach(link => {
-      link.setAttribute('href', `${siteBasePath}${laborRelPath}${incHash}`);
+    const specMap = specPathsByLang[lang] || specPathsByLang.ca;
+    document.querySelectorAll('[data-spec-link]').forEach(link => {
+      const num = link.getAttribute('data-spec-link');
+      if (specMap[num]) {
+        link.setAttribute('href', `${siteBasePath}${specMap[num]}`);
+      }
     });
 
     // Update WhatsApp link message based on selected language

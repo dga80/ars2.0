@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Notifies Bing / IndexNow immediately of all canonical URLs on www.arsadvocats.com.
+ * Notifies Bing / IndexNow immediately of all 24 canonical URLs + llms.txt + sitemap.xml on www.arsadvocats.com.
  * Usage: node scripts/ping-indexnow.mjs
  */
 
@@ -15,6 +15,24 @@ const URL_LIST = [
   `https://${HOST}/advocat-laboralista-granollers/`,
   `https://${HOST}/es/abogado-laboralista-granollers/`,
   `https://${HOST}/en/employment-lawyer-granollers/`,
+  `https://${HOST}/advocat-familia-divorcis-granollers/`,
+  `https://${HOST}/es/abogado-familia-divorcios-granollers/`,
+  `https://${HOST}/en/family-divorce-lawyer-granollers/`,
+  `https://${HOST}/advocat-herencies-successions-granollers/`,
+  `https://${HOST}/es/abogado-herencias-sucesiones-granollers/`,
+  `https://${HOST}/en/inheritance-wills-lawyer-granollers/`,
+  `https://${HOST}/advocat-penalista-granollers/`,
+  `https://${HOST}/es/abogado-penalista-granollers/`,
+  `https://${HOST}/en/criminal-defense-lawyer-granollers/`,
+  `https://${HOST}/advocat-immobiliari-desnonaments-granollers/`,
+  `https://${HOST}/es/abogado-inmobiliario-desahucios-granollers/`,
+  `https://${HOST}/en/real-estate-evictions-lawyer-granollers/`,
+  `https://${HOST}/advocat-mercantil-segona-oportunitat-granollers/`,
+  `https://${HOST}/es/abogado-mercantil-segunda-oportunidad-granollers/`,
+  `https://${HOST}/en/corporate-second-chance-lawyer-granollers/`,
+  `https://${HOST}/advocat-civil-reclamacions-granollers/`,
+  `https://${HOST}/es/abogado-civil-reclamaciones-granollers/`,
+  `https://${HOST}/en/civil-litigation-claims-lawyer-granollers/`,
   `https://${HOST}/llms.txt`,
   `https://${HOST}/sitemap.xml`,
 ];
@@ -36,5 +54,5 @@ for (const endpoint of ENDPOINTS) {
     }),
   });
   const body = await res.text();
-  console.log(`${endpoint} -> HTTP ${res.status}`, body ? `(${body.slice(0, 120)})` : '');
+  console.log(`${endpoint} (${URL_LIST.length} URLs) -> HTTP ${res.status}`, body ? `(${body.slice(0, 120)})` : '');
 }
