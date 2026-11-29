@@ -42,6 +42,13 @@ RewriteRule ^(derecho-mercantil|segunda-oportunidad|abogado-mercantil-segunda-op
 RewriteRule ^(dret-civil|civil|contractes|reclamacions)/?$ /advocat-civil-reclamacions-granollers/ [R=301,L,NE]
 RewriteRule ^(derecho-civil|reclamaciones|abogado-civil-reclamaciones-granollers|es/civil|es/reclamaciones)/?$ /es/abogado-civil-reclamaciones-granollers/ [R=301,L,NE]
 
+# 2b. Telemetría GEO Server-Side para Bots de IA y Buscadores (transparente 200 OK)
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{HTTP_USER_AGENT} (OAI-SearchBot|ChatGPT-User|GPTBot|PerplexityBot|ClaudeBot|anthropic-ai|Google-Extended|GoogleOther|Applebot-Extended|Bingbot|Googlebot) [NC]
+RewriteCond %{REQUEST_URI} ^(/|/index\.html|/(es|en)(/|/index\.html)?|/advocat-[a-z0-9-]+(/|/index\.html)?|/es/abogado-[a-z0-9-]+(/|/index\.html)?|/en/[a-z0-9-]+-granollers(/|/index\.html)?|/llms\.txt|/sitemap\.xml)$
+RewriteRule ^ /estadistiques.php?__bot_proxy=1 [L,QSA]
+
 # 3. Seguridad: Desactivar listado de directorios y proteger archivos sensibles
 Options -Indexes
 RewriteRule ^stats-data(/|$) - [F,L]

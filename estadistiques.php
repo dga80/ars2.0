@@ -5,7 +5,6 @@
  * - GET (?k=SECRET): Mostra el panell corporatiu privat (noindex, nofollow).
  */
 
-header('X-Robots-Tag: noindex, nofollow, noarchive', true);
 date_default_timezone_set('Europe/Madrid');
 
 define('ARS_STATS_KEY', 'ars2026-8f4c9a2e');
@@ -51,6 +50,34 @@ $ALLOWED_EVENTS = [
     'area_mercantil',
     'area_segona_oportunitat',
     'area_altres',
+    'bot_total',
+    'bot_openai',
+    'bot_perplexity',
+    'bot_claude',
+    'bot_bing',
+    'bot_google',
+    'bot_other',
+    'bot_page_home',
+    'bot_page_laboral',
+    'bot_page_familia',
+    'bot_page_herencies',
+    'bot_page_penal',
+    'bot_page_immobiliari',
+    'bot_page_mercantil',
+    'bot_page_civil',
+    'bot_page_llms',
+];
+
+$BOT_PAGE_LABELS = [
+    'bot_page_home'        => 'Portada general (/ · /es/ · /en/)',
+    'bot_page_laboral'     => 'Landing Dret Laboral i INSS',
+    'bot_page_familia'     => 'Landing Família i Divorcis',
+    'bot_page_herencies'   => 'Landing Herències i Successions',
+    'bot_page_penal'       => 'Landing Dret Penal',
+    'bot_page_immobiliari' => 'Landing Immobiliari i Desnonaments',
+    'bot_page_mercantil'   => 'Landing Mercantil i 2a Oportunitat',
+    'bot_page_civil'       => 'Landing Civil, Bancari i Reclamacions',
+    'bot_page_llms'        => 'Fitxers IA i Índex (llms.txt / sitemap.xml)',
 ];
 
 $AREA_LABELS = [
@@ -86,6 +113,141 @@ function ars_load_data($file) {
     $data['days']   = isset($data['days'])   && is_array($data['days'])   ? $data['days']   : [];
     return $data;
 }
+
+function ars_record_events(array $validEvents) {
+    if (empty($validEvents)) return;
+    if (!is_dir(ARS_DATA_DIR)) {
+        @mkdir(ARS_DATA_DIR, 0750, true);
+    }
+    $fp = @fopen(ARS_DATA_FILE, 'c+');
+    if ($fp && flock($fp, LOCK_EX)) {
+        rewind($fp);
+        $content = stream_get_contents($fp);
+        $data = json_decode($content ?: '', true);
+        if (!is_array($data)) {
+            $data = ['totals' => [], 'months' => [], 'days' => []];
+        }
+        $data['totals'] = isset($data['totals']) && is_array($data['totals']) ? $data['totals'] : [];
+        $data['months'] = isset($data['months']) && is_array($data['months']) ? $data['months'] : [];
+        $data['days']   = isset($data['days'])   && is_array($data['days'])   ? $data['days']   : [];
+
+        $monthKey = date('Y-m');
+        $dayKey   = date('Y-m-d');
+
+        if (!isset($data['months'][$monthKey]) || !is_array($data['months'][$monthKey])) {
+            $data['months'][$monthKey] = [];
+        }
+        if (!isset($data['days'][$dayKey]) || !is_array($data['days'][$dayKey])) {
+            $data['days'][$dayKey] = [];
+        }
+
+        foreach ($validEvents as $ev) {
+            $data['totals'][$ev]            = (int)($data['totals'][$ev] ?? 0) + 1;
+            $data['months'][$monthKey][$ev] = (int)($data['months'][$monthKey][$ev] ?? 0) + 1;
+            $data['days'][$dayKey][$ev]     = (int)($data['days'][$dayKey][$ev] ?? 0) + 1;
+        }
+
+        if (count($data['days']) > 60) {
+            ksort($data['days']);
+            $data['days'] = array_slice($data['days'], -60, null, true);
+        }
+
+        $data['updated_at'] = date('c');
+
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        fflush($fp);
+        flock($fp, LOCK_UN);
+        fclose($fp);
+    }
+}
+
+// =========================================================================
+// 0. TELEMETRIA SERVER-SIDE TRANSPARENT PER A BOTS D'IA I BUSCADORS
+// =========================================================================
+if (isset($_GET['__bot_proxy'])) {
+    $origPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $targetFile = null;
+    $contentType = 'text/html; charset=UTF-8';
+    $cacheHeader = 'no-cache, no-store, must-revalidate';
+    $pageEvent = 'bot_page_home';
+
+    if ($origPath === '/llms.txt') {
+        $targetFile = __DIR__ . '/llms.txt';
+        $contentType = 'text/plain; charset=UTF-8';
+        $cacheHeader = 'max-age=2592000';
+        $pageEvent = 'bot_page_llms';
+    } elseif ($origPath === '/sitemap.xml') {
+        $targetFile = __DIR__ . '/sitemap.xml';
+        $contentType = 'application/xml; charset=UTF-8';
+        $cacheHeader = 'max-age=2592000';
+        $pageEvent = 'bot_page_llms';
+    } else {
+        $clean = trim($origPath, '/');
+        $clean = preg_replace('#(^|/)index\.html$#', '', $clean);
+        $clean = trim($clean, '/');
+        if ($clean === '' || (preg_match('#^[a-z0-9/-]+$#', $clean) && strpos($clean, '..') === false)) {
+            $candidate = ($clean === '') ? (__DIR__ . '/index.html') : (__DIR__ . '/' . $clean . '/index.html');
+            if (is_file($candidate)) {
+                $targetFile = $candidate;
+            }
+        }
+        if (preg_match('/(laboralista|employment-lawyer)/', $clean)) {
+            $pageEvent = 'bot_page_laboral';
+        } elseif (preg_match('/(familia-divorci|family-divorce)/', $clean)) {
+            $pageEvent = 'bot_page_familia';
+        } elseif (preg_match('/(herencies-successions|herencias-sucesiones|inheritance-wills)/', $clean)) {
+            $pageEvent = 'bot_page_herencies';
+        } elseif (preg_match('/(penalista|criminal-defense)/', $clean)) {
+            $pageEvent = 'bot_page_penal';
+        } elseif (preg_match('/(immobiliari-desnonaments|inmobiliario-desahucios|real-estate-evictions)/', $clean)) {
+            $pageEvent = 'bot_page_immobiliari';
+        } elseif (preg_match('/(mercantil-segona|mercantil-segunda|corporate-second-chance)/', $clean)) {
+            $pageEvent = 'bot_page_mercantil';
+        } elseif (preg_match('/(civil-reclamaci|civil-litigation)/', $clean)) {
+            $pageEvent = 'bot_page_civil';
+        }
+    }
+
+    if (!$targetFile || !is_file($targetFile)) {
+        http_response_code(404);
+        if (is_file(__DIR__ . '/404.html')) {
+            header('Content-Type: text/html; charset=UTF-8');
+            readfile(__DIR__ . '/404.html');
+        }
+        exit;
+    }
+
+    $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+    $botEvent = 'bot_other';
+    if (stripos($ua, 'OAI-SearchBot') !== false || stripos($ua, 'ChatGPT-User') !== false || stripos($ua, 'GPTBot') !== false) {
+        $botEvent = 'bot_openai';
+    } elseif (stripos($ua, 'PerplexityBot') !== false) {
+        $botEvent = 'bot_perplexity';
+    } elseif (stripos($ua, 'ClaudeBot') !== false || stripos($ua, 'anthropic-ai') !== false) {
+        $botEvent = 'bot_claude';
+    } elseif (stripos($ua, 'Bingbot') !== false) {
+        $botEvent = 'bot_bing';
+    } elseif (stripos($ua, 'Googlebot') !== false || stripos($ua, 'Google-Extended') !== false || stripos($ua, 'GoogleOther') !== false) {
+        $botEvent = 'bot_google';
+    }
+
+    // Record crawl event on GET requests (avoid double-counting preliminary HEAD probes)
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+        ars_record_events(['bot_total', $botEvent, $pageEvent]);
+    }
+
+    header('Content-Type: ' . $contentType);
+    header('Cache-Control: ' . $cacheHeader);
+    header('Content-Length: ' . filesize($targetFile));
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
+        readfile($targetFile);
+    }
+    exit;
+}
+
+header('X-Robots-Tag: noindex, nofollow, noarchive', true);
 
 // =========================================================================
 // 1. POST: REGISTRE ANÒNIM D'ESDEVENIMENTS
@@ -199,53 +361,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    if (!is_dir(ARS_DATA_DIR)) {
-        @mkdir(ARS_DATA_DIR, 0750, true);
-    }
-
-    $fp = @fopen(ARS_DATA_FILE, 'c+');
-    if ($fp && flock($fp, LOCK_EX)) {
-        rewind($fp);
-        $content = stream_get_contents($fp);
-        $data = json_decode($content ?: '', true);
-        if (!is_array($data)) {
-            $data = ['totals' => [], 'months' => [], 'days' => []];
-        }
-        $data['totals'] = isset($data['totals']) && is_array($data['totals']) ? $data['totals'] : [];
-        $data['months'] = isset($data['months']) && is_array($data['months']) ? $data['months'] : [];
-        $data['days']   = isset($data['days'])   && is_array($data['days'])   ? $data['days']   : [];
-
-        $monthKey = date('Y-m');
-        $dayKey   = date('Y-m-d');
-
-        if (!isset($data['months'][$monthKey]) || !is_array($data['months'][$monthKey])) {
-            $data['months'][$monthKey] = [];
-        }
-        if (!isset($data['days'][$dayKey]) || !is_array($data['days'][$dayKey])) {
-            $data['days'][$dayKey] = [];
-        }
-
-        foreach ($validEvents as $ev) {
-            $data['totals'][$ev]            = (int)($data['totals'][$ev] ?? 0) + 1;
-            $data['months'][$monthKey][$ev] = (int)($data['months'][$monthKey][$ev] ?? 0) + 1;
-            $data['days'][$dayKey][$ev]     = (int)($data['days'][$dayKey][$ev] ?? 0) + 1;
-        }
-
-        // Retenir només els últims 60 dies a 'days' per mantenir l'arxiu lleuger
-        if (count($data['days']) > 60) {
-            ksort($data['days']);
-            $data['days'] = array_slice($data['days'], -60, null, true);
-        }
-
-        $data['updated_at'] = date('c');
-
-        ftruncate($fp, 0);
-        rewind($fp);
-        fwrite($fp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-        fflush($fp);
-        flock($fp, LOCK_UN);
-        fclose($fp);
-    }
+    ars_record_events($validEvents);
 
     http_response_code(204);
     exit;
@@ -296,6 +412,25 @@ $aiPerplexity = $val('ai_perplexity');
 $aiGemini     = $val('ai_gemini');
 $aiClaude     = $val('ai_claude');
 $aiOther      = $val('ai_other');
+
+$botOpenai     = $val('bot_openai');
+$botPerplexity = $val('bot_perplexity');
+$botClaude     = $val('bot_claude');
+$botBing       = $val('bot_bing');
+$botGoogle     = $val('bot_google');
+$botOther      = $val('bot_other');
+$botTotal      = max($val('bot_total'), $botOpenai + $botPerplexity + $botClaude + $botBing + $botGoogle + $botOther);
+$botAiOnly     = $botOpenai + $botPerplexity + $botClaude;
+
+$botPageCounts = [];
+foreach ($BOT_PAGE_LABELS as $bpKey => $bpLabel) {
+    $c = $val($bpKey);
+    if ($c > 0) {
+        $botPageCounts[$bpKey] = $c;
+    }
+}
+arsort($botPageCounts);
+$botPageTotal = array_sum($botPageCounts);
 
 $chatOpen     = $val('chat_open');
 $chatMsg      = $val('chat_message');
@@ -497,6 +632,18 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     fputcsv($out, ['Visites IA', 'Gemini', $aiGemini], ';');
     fputcsv($out, ['Visites IA', 'Claude', $aiClaude], ';');
     fputcsv($out, ['Visites IA', 'Altres IA', $aiOther], ';');
+    fputcsv($out, ['Rastreig Bots GEO', 'Total lectures de Bots IA i Buscadors', $botTotal], ';');
+    fputcsv($out, ['Rastreig Bots GEO', 'OpenAI / ChatGPT (OAI-SearchBot · ChatGPT-User · GPTBot)', $botOpenai], ';');
+    fputcsv($out, ['Rastreig Bots GEO', 'Perplexity (PerplexityBot)', $botPerplexity], ';');
+    fputcsv($out, ['Rastreig Bots GEO', 'Claude (ClaudeBot)', $botClaude], ';');
+    fputcsv($out, ['Rastreig Bots GEO', 'Microsoft Bing & Copilot (Bingbot)', $botBing], ';');
+    fputcsv($out, ['Rastreig Bots GEO', 'Google Search & Gemini (Googlebot · Google-Extended)', $botGoogle], ';');
+    foreach ($BOT_PAGE_LABELS as $bpKey => $bpLabel) {
+        $c = $val($bpKey);
+        if ($c > 0) {
+            fputcsv($out, ['Pàgines rastrejades per Bots', $bpLabel, $c], ';');
+        }
+    }
     fputcsv($out, ['Visites', 'Xarxes socials i directoris', $vSocial], ';');
     fputcsv($out, ['Visites', 'Directe / Apps / Altres', $vDirect], ';');
     fputcsv($out, ['Assistent IA', 'Obertures del xat', $chatOpen], ';');
@@ -1411,6 +1558,8 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
         <?php endforeach; ?>
       </nav>
       <div class="period-actions">
+        <a href="https://www.bing.com/webmasters/aiperformance?siteUrl=https://www.arsadvocats.com/" target="_blank" rel="noopener" class="refresh-link">↗ Bing AI Performance</a>
+        <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fwww.arsadvocats.com%2F" target="_blank" rel="noopener" class="refresh-link">↗ Search Console</a>
         <a href="<?= htmlspecialchars($buildUrl($selectedPeriod, 'export=csv'), ENT_QUOTES, 'UTF-8') ?>" class="refresh-link">↓ Exportar CSV</a>
         <button type="button" class="refresh-link" onclick="window.print()">⎙ Imprimir / PDF</button>
         <a href="<?= htmlspecialchars($buildUrl($selectedPeriod), ENT_QUOTES, 'UTF-8') ?>" class="refresh-link">↻ Actualitzar</a>
@@ -1602,6 +1751,109 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
               <span class="metric-num"><?= $vDirect ?> <span>(<?= $pct($vDirect, $vTotal) ?>%)</span></span>
             </div>
             <div class="bar-track"><div class="bar-fill bar-fill--muted" style="width: <?= $pct($vDirect, $vTotal) ?>%"></div></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- GEO Visibility & Server-Side AI Bot Crawler Telemetry -->
+    <section class="panels-grid">
+      <!-- Left: AI & Search Engine Bot Reads (Server-Side) -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Visibilitat GEO &amp; Lectures de Bots d'IA</h2>
+          <span class="panel-badge"><?= number_format($botTotal, 0, ',', '.') ?> lectures server-side</span>
+        </div>
+
+        <div class="metric-list">
+          <div>
+            <div class="metric-row-top">
+              <span class="metric-name">OpenAI / ChatGPT (OAI-SearchBot · ChatGPT-User · GPTBot)</span>
+              <span class="metric-num"><?= $botOpenai ?> <span>(<?= $pct($botOpenai, $botTotal) ?>%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-fill--ai" style="width: <?= $pct($botOpenai, $botTotal) ?>%"></div></div>
+          </div>
+
+          <div>
+            <div class="metric-row-top">
+              <span class="metric-name">Perplexity AI (PerplexityBot)</span>
+              <span class="metric-num"><?= $botPerplexity ?> <span>(<?= $pct($botPerplexity, $botTotal) ?>%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-fill--ai" style="width: <?= $pct($botPerplexity, $botTotal) ?>%"></div></div>
+          </div>
+
+          <div>
+            <div class="metric-row-top">
+              <span class="metric-name">Anthropic Claude (ClaudeBot)</span>
+              <span class="metric-num"><?= $botClaude ?> <span>(<?= $pct($botClaude, $botTotal) ?>%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-fill--soft" style="width: <?= $pct($botClaude, $botTotal) ?>%"></div></div>
+          </div>
+
+          <div>
+            <div class="metric-row-top">
+              <span class="metric-name">Microsoft Bing &amp; Copilot (Bingbot · IndexNow)</span>
+              <span class="metric-num"><?= $botBing ?> <span>(<?= $pct($botBing, $botTotal) ?>%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: <?= $pct($botBing, $botTotal) ?>%"></div></div>
+          </div>
+
+          <div>
+            <div class="metric-row-top">
+              <span class="metric-name">Google Search &amp; Gemini (Googlebot · Google-Extended)</span>
+              <span class="metric-num"><?= $botGoogle ?> <span>(<?= $pct($botGoogle, $botTotal) ?>%)</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: <?= $pct($botGoogle, $botTotal) ?>%"></div></div>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="split-box">
+            <div class="split-box-title">Lectures de Bots IA Purs</div>
+            <div class="split-box-val"><?= number_format($botAiOnly, 0, ',', '.') ?></div>
+            <div class="split-box-detail">ChatGPT (<?= $botOpenai ?>) · Perplexity (<?= $botPerplexity ?>) · Claude (<?= $botClaude ?>)</div>
+          </div>
+          <div class="split-box">
+            <div class="split-box-title">Clics humans des d'IA</div>
+            <div class="split-box-val"><?= number_format($vAi, 0, ',', '.') ?></div>
+            <div class="split-box-detail">Visites reals que fan clic a l'enllaç citat per la IA</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right: Most Crawled Pages by Bots & External GEO Consoles -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Pàgines rastrejades per Bots &amp; Consoles GEO</h2>
+          <span class="panel-badge">24 URLs + llms.txt</span>
+        </div>
+
+        <?php if (!empty($botPageCounts)): ?>
+          <div class="metric-list">
+            <?php foreach (array_slice($botPageCounts, 0, 6, true) as $bpKey => $bpCount): ?>
+              <div>
+                <div class="metric-row-top">
+                  <span class="metric-name"><?= htmlspecialchars($BOT_PAGE_LABELS[$bpKey] ?? $bpKey, ENT_QUOTES, 'UTF-8') ?></span>
+                  <span class="metric-num"><?= $bpCount ?> <span>(<?= $pct($bpCount, $botPageTotal) ?>%)</span></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width: <?= $pct($bpCount, $botPageTotal) ?>%"></div></div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        <?php else: ?>
+          <div class="empty-hint">
+            Les lectures server-side de les 24 pàgines (Portada, Laboral, Família, Herències, Penal, Immobiliari, Mercantil, Civil) i de <code>llms.txt</code> es registren automàticament cada vegada que un bot d'IA o buscador les rastreja.
+          </div>
+        <?php endif; ?>
+
+        <div class="split-grid" style="grid-template-columns: 1fr; margin-top: 16px;">
+          <div class="split-box">
+            <div class="split-box-title">Consoles oficials d'indexació i citacions IA</div>
+            <div class="period-actions" style="margin-top: 8px;">
+              <a href="https://www.bing.com/webmasters/aiperformance?siteUrl=https://www.arsadvocats.com/" target="_blank" rel="noopener" class="refresh-link">↗ Bing AI Performance (Copilot)</a>
+              <a href="https://www.bing.com/webmasters/submiturl?siteUrl=https://www.arsadvocats.com/" target="_blank" rel="noopener" class="refresh-link">↗ Bing Envío de URL / IndexNow</a>
+              <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fwww.arsadvocats.com%2F" target="_blank" rel="noopener" class="refresh-link">↗ Google Search Console (24 URLs)</a>
+            </div>
           </div>
         </div>
       </article>
