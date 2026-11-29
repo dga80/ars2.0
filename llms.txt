@@ -2,22 +2,32 @@
 
 > Despatx d'advocats i assessorament legal integral al centre de Granollers (Barcelona, Catalunya). Atención jurídica a particulares y empresas en catalán, castellano e inglés, presencialmente en Granollers y por vía telemática.
 
-## Web & Idiomas / Languages
+## Web & Páginas Principales / Main URLs
 - [Català (Principal)](https://www.arsadvocats.com/): Web oficial en català
 - [Castellano](https://www.arsadvocats.com/es/): Web oficial en español
 - [English](https://www.arsadvocats.com/en/): Official website in English
+- [Advocats Laboralistes a Granollers (CA)](https://www.arsadvocats.com/advocat-laboralista-granollers/): Especialitat en Dret Laboral, acomiadaments, CMAC i incapacitats (INSS)
+- [Abogados Laboralistas en Granollers (ES)](https://www.arsadvocats.com/es/abogado-laboralista-granollers/): Especialidad en Derecho Laboral, despidos, CMAC e incapacidades (INSS)
+- [Employment Lawyers in Granollers (EN)](https://www.arsadvocats.com/en/employment-lawyer-granollers/): Employment & Social Security Law, dismissals, CMAC & INSS disability claims
 
-## Datos del Despacho / Firm Overview
-- **Razón social:** ARS Advocats i Assessors Granollers, S.C.P.
-- **Dirección:** Carrer de Barcelona, 7, 1r, 08401 Granollers (Barcelona, España)
-- **Teléfono:** +34 938 795 876
-- **WhatsApp:** +34 668 556 252 (https://wa.me/34668556252)
+## Datos del Despacho / Firm Overview (NAP Oficial)
+- **Nombre comercial:** ARS Advocats i Assessors
+- **Razón social:** ARS Advocats i Assessors Granollers, S.C.P. (NIF: J65819617)
+- **Dirección única:** Carrer de Barcelona, 7, 1r, 08401 Granollers (Barcelona, España)
+- **Teléfono fijo oficial:** +34 938 795 876
+- **WhatsApp directo:** +34 668 556 252 (https://wa.me/34668556252)
 - **Correo electrónico:** info@arsadvocats.com
 - **Horario de atención:** Lunes a viernes, de 09:00 a 14:00 h y de 16:00 a 19:30 h
 - **Ámbito geográfico:** Granollers, Vallès Oriental, provincia de Barcelona y toda Catalunya (reuniones presenciales y telemáticas)
 - **Idiomas de atención:** Catalán, Castellano e Inglés
-- **Experiencia:** Más de 15 años de trayectoria y más de 2.500 asuntos gestionados
+- **Experiencia:** Más de 15 años de trayectoria (desde 2011) y más de 2.500 asuntos gestionados
 - **Instituciones colegiales:** ICAVOR (Il·lustre Col·legi d'Advocats de Granollers) e ICAB (Il·lustre Col·legi de l'Advocacia de Barcelona)
+
+## Especialidad Destacada: Derecho Laboral y Seguridad Social en Granollers
+- ** Socio responsable:** Àlex Reus (Socio Director, Licenciado en Derecho UB, Máster en Práctica Jurídica ICAB).
+- **Para trabajadores y directivos:** Impugnación de despidos disciplinarios y objetivos (plazo legal de caducidad de 20 días hábiles), despido improcedente o nulo, extinción indemnizada (art. 50 ET), reclamación de salarios y finiquitos (plazo general de 1 año), horas extra, modificaciones sustanciales, sanciones, acoso laboral y conciliaciones obligatorias ante el CMAC (Departament d'Empresa i Treball) y defensa ante los Juzgados de lo Social de Granollers y TSJC.
+- **Incapacidades laborales e INSS:** Incapacidad permanente parcial, total, absoluta y gran invalidez; reclamación previa ante el INSS tras dictamen del ICAM; impugnación de altas médicas de INSS y mutuas; determinación de contingencia y recargo de prestaciones.
+- **Para empresas y pymes:** Contratación laboral y alta dirección, cláusulas de confidencialidad y no competencia, régimen disciplinario, cartas de despido con garantías legales, reestructuraciones (ERE/ERTE) y defensa letrada empresarial en CMAC y Juzgados de lo Social.
 
 ## Áreas de Especialización Jurídica (15 áreas)
 1. **Dret Matrimonial i de Família / Derecho Matrimonial y de Familia / Family Law:** Separaciones y divorcios (mutuo acuerdo o contenciosos), convenios reguladores, guarda y custodia, régimen de visitas, parejas estables, pensión de alimentos y modificación de medidas.
@@ -31,7 +41,7 @@
 9. **Violència Masclista i de Gènere / Violencia de Género / Gender Violence:** Atención especializada y urgente, órdenes de protección y alejamiento, medidas cautelares personales y patrimoniales.
 10. **Dret Econòmic i Compliance / Derecho Económico y Compliance / Corporate Compliance:** Prevención de delitos corporativos, responsabilidad penal de la persona jurídica, estafas, apropiaciones indebidas y delitos societarios.
 11. **Accidents de Trànsit / Accidentes de Tráfico / Traffic Accidents:** Defensa de víctimas de accidentes de circulación, valoración médica según baremo legal y reclamación de indemnizaciones por lesiones, secuelas y daños materiales.
-12. **Dret Laboral i Seguretat Social / Derecho Laboral / Employment Law:** Despidos disciplinarios y objetivos, reclamación de salarios, sanciones laborales, ERE, ERTE y actos de conciliación (CMAC).
+12. **Dret Laboral i Seguretat Social / Derecho Laboral / Employment Law:** Despidos disciplinarios y objetivos, reclamación de salarios, sanciones laborales, ERE, ERTE, actos de conciliación (CMAC) y defensa en los Juzgados de lo Social de Granollers.
 13. **Incapacitats Laborals i Invalidesa / Incapacidades Laborales / Disability Claims:** Tramitación y reclamación judicial de incapacidad permanente (parcial, total, absoluta y gran invalidez) e impugnación de altas médicas del INSS y mutuas.
 14. **Assessorament a Societats Mercantils / Derecho Mercantil y Societario / Corporate Law:** Constitución de sociedades, pactos de socios, confidencialidad, fusiones y adquisiciones (M&A), ampliaciones de capital, secretaría del consejo y conflictos entre socios.
 15. **Concursos i Llei de Segona Oportunitat / Concursal y Ley de Segunda Oportunidad / Insolvency & Second Chance Law:** Reestructuración de deudas para pymes y autónomos, y exoneración del pasivo insatisfecho (EPI / cancelación de deudas).

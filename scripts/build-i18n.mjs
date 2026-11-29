@@ -170,15 +170,26 @@ function buildLangPage(lang) {
           node.description = meta.orgDescription;
           if (node.hasOfferCatalog) {
             node.hasOfferCatalog.name = meta.catalogName;
+            const laborServiceUrl =
+              lang === 'es'
+                ? 'https://www.arsadvocats.com/es/abogado-laboralista-granollers/'
+                : 'https://www.arsadvocats.com/en/employment-lawyer-granollers/';
+            const incServiceUrl =
+              lang === 'es'
+                ? 'https://www.arsadvocats.com/es/abogado-laboralista-granollers/#incapacidades'
+                : 'https://www.arsadvocats.com/en/employment-lawyer-granollers/#disability-claims';
             node.hasOfferCatalog.itemListElement = Array.from({ length: 15 }, (_, idx) => {
               const n = idx + 1;
+              const service = {
+                '@type': 'Service',
+                name: dict[`sp_${n}_title`],
+                description: dict[`sp_${n}_desc`],
+              };
+              if (n === 12) service.url = laborServiceUrl;
+              if (n === 13) service.url = incServiceUrl;
               return {
                 '@type': 'Offer',
-                itemOffered: {
-                  '@type': 'Service',
-                  name: dict[`sp_${n}_title`],
-                  description: dict[`sp_${n}_desc`],
-                },
+                itemOffered: service,
               };
             });
           }
@@ -223,15 +234,32 @@ function buildLangPage(lang) {
     }
   );
 
-  // 6. Active language button state
+  // 6. Active language link state & relative language switcher hrefs for /es/ and /en/
   html = html.replace(/class="lang-btn active"/g, 'class="lang-btn"');
   html = html.replace(
     new RegExp(`class="lang-btn" data-switch-lang="${lang}"`, 'g'),
     `class="lang-btn active" data-switch-lang="${lang}"`
   );
-
-  // 7. Prefix relative paths with ../ for subdirectory (/es/ and /en/)
   html = html
+    .replace(/href="\.\/"(\s+class="lang-btn[^"]*"\s+data-switch-lang="ca")/g, 'href="../"$1')
+    .replace(
+      /href="es\/"(\s+class="lang-btn[^"]*"\s+data-switch-lang="es")/g,
+      lang === 'es' ? 'href="./"$1' : 'href="../es/"$1'
+    )
+    .replace(
+      /href="en\/"(\s+class="lang-btn[^"]*"\s+data-switch-lang="en")/g,
+      lang === 'en' ? 'href="./"$1' : 'href="../en/"$1'
+    );
+
+  // 7. Prefix relative paths with ../ for subdirectory (/es/ and /en/) & localize specialty subpage slugs
+  const laborSubdir = lang === 'es' ? 'abogado-laboralista-granollers/' : 'employment-lawyer-granollers/';
+  const incSubdirHash =
+    lang === 'es'
+      ? 'abogado-laboralista-granollers/#incapacidades'
+      : 'employment-lawyer-granollers/#disability-claims';
+  html = html
+    .replace(/href="advocat-laboralista-granollers\/#incapacitats"/g, `href="${incSubdirHash}"`)
+    .replace(/href="advocat-laboralista-granollers\/"/g, `href="${laborSubdir}"`)
     .replace(/href="favicon\.ico"/g, 'href="../favicon.ico"')
     .replace(/href="assets\//g, 'href="../assets/')
     .replace(/src="assets\//g, 'src="../assets/')
@@ -260,3 +288,6 @@ function buildLangPage(lang) {
 
 buildLangPage('es');
 buildLangPage('en');
+
+// Also regenerate specialty landing pages so cache-busting & shared assets stay in sync
+await import('./build-laboral.mjs');

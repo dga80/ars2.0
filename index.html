@@ -169,8 +169,8 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Violència Masclista i de Gènere", "description": "Atenció urgent i especialitzada, ordres de protecció i allunyament i mesures cautelars." } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dret Econòmic i Compliance", "description": "Corporate Compliance, prevenció penal corporativa, delictes societaris, estafes i apropiacions indegudes." } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accidents de Trànsit", "description": "Reclamació d'indemnitzacions per accidents de circulació, lesions, seqüeles i danys materials." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dret Laboral i Seguretat Social", "description": "Acomiadaments disciplinaris i objectius, reclamació de salaris, sancions, ERO, ERTO i conciliacions al CMAC." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Incapacitats Laborals i Invalidesa", "description": "Tramitació i reclamació judicial d'incapacitat permanent parcial, total, absoluta i gran invalidesa davant l'INSS." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Dret Laboral i Seguretat Social", "url": "https://www.arsadvocats.com/advocat-laboralista-granollers/", "description": "Acomiadaments disciplinaris i objectius, reclamació de salaris, sancions, ERO, ERTO i conciliacions al CMAC." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Incapacitats Laborals i Invalidesa", "url": "https://www.arsadvocats.com/advocat-laboralista-granollers/#incapacitats", "description": "Tramitació i reclamació judicial d'incapacitat permanent parcial, total, absoluta i gran invalidesa davant l'INSS." } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Assessorament a Societats Mercantils", "description": "Constitució de societats, pactes de socis, fusions i adquisicions, secretaria del consell i conflictes societaris." } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Concursos i Llei de Segona Oportunitat", "description": "Reestructuració d'insolvències i cancel·lació de deutes (EPI) per a particulars, autònoms i pimes." } }
           ]
@@ -248,7 +248,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="styles.css?v=32">
   <link rel="stylesheet" href="chatbot.css?v=3">
 </head>
 <body data-lang="ca">
@@ -264,11 +264,11 @@
       </div>
       <div class="top-bar-right">
         <div class="lang-switcher" aria-label="Canvi d'idioma">
-          <button class="lang-btn active" data-switch-lang="ca">CAT</button>
-          <span class="lang-divider">/</span>
-          <button class="lang-btn" data-switch-lang="es">ESP</button>
-          <span class="lang-divider">/</span>
-          <button class="lang-btn" data-switch-lang="en">ENG</button>
+          <a href="./" class="lang-btn active" data-switch-lang="ca" hreflang="ca">CAT</a>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <a href="es/" class="lang-btn" data-switch-lang="es" hreflang="es">ESP</a>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <a href="en/" class="lang-btn" data-switch-lang="en" hreflang="en">ENG</a>
         </div>
       </div>
     </div>
@@ -332,9 +332,9 @@
           <p><a href="tel:+34938795876">Tel. 938 795 876</a></p>
         </div>
         <div class="mobile-lang">
-          <button class="lang-btn active" data-switch-lang="ca">Català</button>
-          <button class="lang-btn" data-switch-lang="es">Castellano</button>
-          <button class="lang-btn" data-switch-lang="en">English</button>
+          <a href="./" class="lang-btn active" data-switch-lang="ca" hreflang="ca">Català</a>
+          <a href="es/" class="lang-btn" data-switch-lang="es" hreflang="es">Castellano</a>
+          <a href="en/" class="lang-btn" data-switch-lang="en" hreflang="en">English</a>
         </div>
         <a href="#contacte" class="btn btn-primary btn-block" data-i18n="nav_cta">Demana Cita</a>
       </div>
@@ -625,7 +625,7 @@
         <!-- 12: Dret Laboral -->
         <div class="spec-card reveal delay-2" data-category="laboral">
           <div class="spec-icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
           </div>
           <span class="spec-num">12</span>
           <h3 class="spec-card-title" data-i18n="sp_12_title">Dret Laboral i Seguretat Social</h3>
@@ -633,12 +633,16 @@
           <div class="spec-tags">
             <span data-i18n="sp_12_t1">Acomiadaments</span><span data-i18n="sp_12_t2">Salaris</span><span data-i18n="sp_12_t3">CMAC</span>
           </div>
+          <a href="advocat-laboralista-granollers/" class="spec-card-link" data-labor-link>
+            <span data-i18n="spec_labor_more">Veure especialitat</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
 
         <!-- 13: Incapacitat Laboral -->
         <div class="spec-card reveal" data-category="laboral">
           <div class="spec-icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
           </div>
           <span class="spec-num">13</span>
           <h3 class="spec-card-title" data-i18n="sp_13_title">Incapacitats Laborals i Invalidesa</h3>
@@ -646,6 +650,10 @@
           <div class="spec-tags">
             <span data-i18n="sp_13_t1">Incapacitat Permanent</span><span data-i18n="sp_13_t2">INSS</span><span data-i18n="sp_13_t3">Impugnacions</span>
           </div>
+          <a href="advocat-laboralista-granollers/#incapacitats" class="spec-card-link" data-labor-inc-link>
+            <span data-i18n="spec_labor_more">Veure especialitat</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
 
         <!-- 14: Societats Mercantils -->
@@ -1028,7 +1036,7 @@
             <li><a href="#especialitats" data-i18n="sp_2_title" data-spec-filter="civil">Successions, Testaments i Herències</a></li>
             <li><a href="#especialitats" data-i18n="sp_8_title" data-spec-filter="penal">Dret Penal i Defensa Judicial</a></li>
             <li><a href="#especialitats" data-i18n="sp_14_title" data-spec-filter="empresa">Assessorament a Societats Mercantils</a></li>
-            <li><a href="#especialitats" data-i18n="sp_12_title" data-spec-filter="laboral">Dret Laboral i Seguretat Social</a></li>
+            <li><a href="advocat-laboralista-granollers/" data-i18n="sp_12_title" data-labor-link>Dret Laboral i Seguretat Social</a></li>
             <li><a href="#especialitats" data-i18n="sp_3_title" data-spec-filter="immobiliari">Desnonaments i Arrendaments</a></li>
           </ul>
         </div>
@@ -1080,7 +1088,7 @@
   </a>
 
   <!-- Main JavaScript File -->
-  <script src="app.js?v=39" defer></script>
+  <script src="app.js?v=40" defer></script>
   <script src="chatbot.js?v=6" defer></script>
 </body>
 </html>

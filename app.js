@@ -195,7 +195,8 @@ const translations = {
     sp_12_t1: "Acomiadaments", sp_12_t2: "Salaris", sp_12_t3: "CMAC",
     sp_13_t1: "Incapacitat Permanent", sp_13_t2: "INSS", sp_13_t3: "Impugnacions",
     sp_14_t1: "Pactes de Socis", sp_14_t2: "Fusions", sp_14_t3: "Societari",
-    sp_15_t1: "Segona Oportunitat", sp_15_t2: "Concursos", sp_15_t3: "Exoneració de deutes"
+    sp_15_t1: "Segona Oportunitat", sp_15_t2: "Concursos", sp_15_t3: "Exoneració de deutes",
+    spec_labor_more: "Veure especialitat"
   },
   es: {
     top_address: "Carrer de Barcelona, 7, 1º, Granollers",
@@ -382,7 +383,8 @@ const translations = {
     sp_12_t1: "Despidos", sp_12_t2: "Salarios", sp_12_t3: "CMAC",
     sp_13_t1: "Incapacidad Permanente", sp_13_t2: "INSS", sp_13_t3: "Impugnaciones",
     sp_14_t1: "Pactos de Socios", sp_14_t2: "Fusiones", sp_14_t3: "Societario",
-    sp_15_t1: "Segunda Oportunidad", sp_15_t2: "Concursos", sp_15_t3: "Exoneración de deudas"
+    sp_15_t1: "Segunda Oportunidad", sp_15_t2: "Concursos", sp_15_t3: "Exoneración de deudas",
+    spec_labor_more: "Ver especialidad"
   },
   en: {
     top_address: "Carrer de Barcelona, 7, 1st Floor, Granollers",
@@ -569,7 +571,8 @@ const translations = {
     sp_12_t1: "Dismissals", sp_12_t2: "Wages", sp_12_t3: "CMAC",
     sp_13_t1: "Disability", sp_13_t2: "INSS", sp_13_t3: "Appeals",
     sp_14_t1: "Shareholders", sp_14_t2: "Mergers", sp_14_t3: "Corporate",
-    sp_15_t1: "Second Chance", sp_15_t2: "Insolvency", sp_15_t3: "Debt Discharge"
+    sp_15_t1: "Second Chance", sp_15_t2: "Insolvency", sp_15_t3: "Debt Discharge",
+    spec_labor_more: "View specialty"
   }
 };
 
@@ -693,16 +696,24 @@ document.addEventListener('DOMContentLoaded', () => {
     ? contactFormInitial.action
     : new URL('contact.php', window.location.href).href;
 
+  const isSubpage = Boolean(document.body.dataset.page);
+
   // Compute site base path (works on root domain IONOS and subdirectories like GitHub Pages)
   const siteBasePath = window.location.pathname
     .replace(/\/(es|en)(\/index\.html|\/)?$/, '/')
     .replace(/\/index\.html$/, '/')
     .replace(/\/?$/, '/');
 
+  const laborPathByLang = {
+    ca: 'advocat-laboralista-granollers/',
+    es: 'es/abogado-laboralista-granollers/',
+    en: 'en/employment-lawyer-granollers/'
+  };
+
   function detectLangFromUrl() {
     const path = window.location.pathname;
-    if (/\/es(\/index\.html|\/)?$/.test(path)) return 'es';
-    if (/\/en(\/index\.html|\/)?$/.test(path)) return 'en';
+    if (/\/es(\/|$)/.test(path)) return 'es';
+    if (/\/en(\/|$)/.test(path)) return 'en';
     const htmlLang = document.documentElement.getAttribute('lang');
     if (htmlLang === 'es' || htmlLang === 'en' || htmlLang === 'ca') return htmlLang;
     return localStorage.getItem('ars_lang') || 'ca';
@@ -792,6 +803,16 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
+    // Update specialty subpage links when switching language on the home page
+    const laborRelPath = laborPathByLang[lang] || laborPathByLang.ca;
+    const incHash = lang === 'en' ? '#disability-claims' : lang === 'es' ? '#incapacidades' : '#incapacitats';
+    document.querySelectorAll('[data-labor-link]').forEach(link => {
+      link.setAttribute('href', `${siteBasePath}${laborRelPath}`);
+    });
+    document.querySelectorAll('[data-labor-inc-link]').forEach(link => {
+      link.setAttribute('href', `${siteBasePath}${laborRelPath}${incHash}`);
+    });
+
     // Update WhatsApp link message based on selected language
     const whatsappBtn = document.querySelector('.whatsapp-float');
     if (whatsappBtn) {
@@ -831,25 +852,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 260);
   }
 
-  // Language buttons click
-  document.querySelectorAll('[data-switch-lang]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetLang = btn.getAttribute('data-switch-lang');
-      switchLanguageWithTransition(targetLang, true);
-    });
-  });
-
-  // Support browser Back / Forward between /, /es/ and /en/ without reloading
-  window.addEventListener('popstate', () => {
-    const urlLang = detectLangFromUrl();
-    if (urlLang !== currentLang) {
-      switchLanguageWithTransition(urlLang, false);
+  function bindConsentModalLink() {
+    const consentPrivacyLink = document.getElementById('consentPrivacyLink');
+    if (consentPrivacyLink) {
+      consentPrivacyLink.onclick = (e) => {
+        e.preventDefault();
+        const texts = legalContents[currentLang] || legalContents.ca;
+        openModal(texts.privacyTitle, texts.privacyHtml);
+      };
     }
-  });
+  }
 
-  // Initial apply immediately without transition
-  updateTexts(currentLang);
+  if (isSubpage) {
+    try {
+      localStorage.setItem('ars_lang', currentLang);
+    } catch {
+      // Ignore storage restrictions
+    }
+    bindConsentModalLink();
+    document.querySelectorAll('[data-switch-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-switch-lang');
+        try {
+          if (targetLang) localStorage.setItem('ars_lang', targetLang);
+        } catch {
+          // Ignore storage restrictions
+        }
+      });
+    });
+  } else {
+    // Language links click on Home page (SPA smooth transition, preserving Ctrl/Cmd click)
+    document.querySelectorAll('[data-switch-lang]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        const targetLang = btn.getAttribute('data-switch-lang');
+        switchLanguageWithTransition(targetLang, true);
+      });
+    });
+
+    // Support browser Back / Forward between /, /es/ and /en/ without reloading
+    window.addEventListener('popstate', () => {
+      const urlLang = detectLangFromUrl();
+      if (urlLang !== currentLang) {
+        switchLanguageWithTransition(urlLang, false);
+      }
+    });
+
+    // Initial apply immediately without transition
+    updateTexts(currentLang);
+  }
 
   // Mobile menu drawer
   const mobileToggle = document.getElementById('mobileToggle');
@@ -892,9 +944,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Close when clicking mobile links only (do not close on language buttons)
+    // Close when clicking mobile navigation links (keep open on in-place language switch)
     mobileMenu.querySelectorAll('a').forEach(item => {
       item.addEventListener('click', () => {
+        if (!isSubpage && item.hasAttribute('data-switch-lang')) return;
         closeMobileMenu();
       });
     });

@@ -14,10 +14,21 @@ RewriteRule ^ https://www.arsadvocats.com%{REQUEST_URI} [L,R=301]
 # 2. Redirecciones 301 de URLs antiguas de WordPress y página 404 corporativa
 ErrorDocument 404 /404.html
 RewriteRule ^panell-ars/?$ /estadistiques.php?k=ars2026-8f4c9a2e [L,QSA]
-RewriteRule ^presentacio/?$ /#presentacio [R=301,L,NE]
-RewriteRule ^equip/?$ /#equip [R=301,L,NE]
-RewriteRule ^especialitats/?$ /#especialitats [R=301,L,NE]
+RewriteRule ^(presentacio|qui-som)/?$ /#presentacio [R=301,L,NE]
+RewriteRule ^(equip|el-equip)/?$ /#equip [R=301,L,NE]
+RewriteRule ^(especialitats|serveis|arees-de-practica)/?$ /#especialitats [R=301,L,NE]
 RewriteRule ^contacte/?$ /#contacte [R=301,L,NE]
+RewriteRule ^(es/)?(presentacion|quienes-somos)/?$ /es/#presentacio [R=301,L,NE]
+RewriteRule ^(es/)?equipo/?$ /es/#equip [R=301,L,NE]
+RewriteRule ^(es/)?(especialidades|servicios|areas-de-practica)/?$ /es/#especialitats [R=301,L,NE]
+RewriteRule ^(es/)?contacto/?$ /es/#contacte [R=301,L,NE]
+RewriteRule ^(en/)?(about|about-us)/?$ /en/#presentacio [R=301,L,NE]
+RewriteRule ^(en/)?team/?$ /en/#equip [R=301,L,NE]
+RewriteRule ^(en/)?(practice-areas|services)/?$ /en/#especialitats [R=301,L,NE]
+RewriteRule ^(en/)?contact/?$ /en/#contacte [R=301,L,NE]
+RewriteRule ^(dret-laboral|laboral|advocat-laboral-granollers)/?$ /advocat-laboralista-granollers/ [R=301,L,NE]
+RewriteRule ^(derecho-laboral|abogado-laboralista-granollers|abogado-laboral-granollers|es/derecho-laboral|es/dret-laboral)/?$ /es/abogado-laboralista-granollers/ [R=301,L,NE]
+RewriteRule ^(en/employment-law|employment-lawyer-granollers)/?$ /en/employment-lawyer-granollers/ [R=301,L,NE]
 
 # 3. Seguridad: Desactivar listado de directorios y proteger archivos sensibles
 Options -Indexes
