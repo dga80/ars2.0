@@ -94,3 +94,6 @@ jobs:
           ssh.close()
           print("¡Despliegue completado con éxito!")
           PYEOF
+
+      - name: Notify Bing & IndexNow after SFTP deploy
+        run: node scripts/ping-indexnow.mjs
