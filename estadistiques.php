@@ -1464,6 +1464,30 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
       color: var(--text-muted);
     }
 
+    .footer-consoles {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .footer-consoles a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .footer-consoles a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      opacity: 1;
+    }
+
     /* Responsive Mobile */
     @media (max-width: 860px) {
       .kpi-grid {
@@ -1501,7 +1525,8 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
       .period-bar,
       .evo-controls,
       .evo-hint,
-      .chart-legend {
+      .chart-legend,
+      .footer-consoles {
         display: none !important;
       }
       .kpi-grid {
@@ -1558,8 +1583,6 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
         <?php endforeach; ?>
       </nav>
       <div class="period-actions">
-        <a href="https://www.bing.com/webmasters/aiperformance?siteUrl=https://www.arsadvocats.com/" target="_blank" rel="noopener" class="refresh-link">↗ Bing AI Performance</a>
-        <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fwww.arsadvocats.com%2F" target="_blank" rel="noopener" class="refresh-link">↗ Search Console</a>
         <a href="<?= htmlspecialchars($buildUrl($selectedPeriod, 'export=csv'), ENT_QUOTES, 'UTF-8') ?>" class="refresh-link">↓ Exportar CSV</a>
         <button type="button" class="refresh-link" onclick="window.print()">⎙ Imprimir / PDF</button>
         <a href="<?= htmlspecialchars($buildUrl($selectedPeriod), ENT_QUOTES, 'UTF-8') ?>" class="refresh-link">↻ Actualitzar</a>
@@ -1821,16 +1844,16 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
         </div>
       </article>
 
-      <!-- Right: Most Crawled Pages by Bots & External GEO Consoles -->
+      <!-- Right: Most Crawled Pages by Bots -->
       <article class="panel">
         <div class="panel-head">
-          <h2 class="panel-title">Pàgines rastrejades per Bots &amp; Consoles GEO</h2>
+          <h2 class="panel-title">Pàgines rastrejades per Bots</h2>
           <span class="panel-badge">24 URLs + llms.txt</span>
         </div>
 
         <?php if (!empty($botPageCounts)): ?>
           <div class="metric-list">
-            <?php foreach (array_slice($botPageCounts, 0, 6, true) as $bpKey => $bpCount): ?>
+            <?php foreach (array_slice($botPageCounts, 0, 8, true) as $bpKey => $bpCount): ?>
               <div>
                 <div class="metric-row-top">
                   <span class="metric-name"><?= htmlspecialchars($BOT_PAGE_LABELS[$bpKey] ?? $bpKey, ENT_QUOTES, 'UTF-8') ?></span>
@@ -1845,17 +1868,6 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             Les lectures server-side de les 24 pàgines (Portada, Laboral, Família, Herències, Penal, Immobiliari, Mercantil, Civil) i de <code>llms.txt</code> es registren automàticament cada vegada que un bot d'IA o buscador les rastreja.
           </div>
         <?php endif; ?>
-
-        <div class="split-grid" style="grid-template-columns: 1fr; margin-top: 16px;">
-          <div class="split-box">
-            <div class="split-box-title">Consoles oficials d'indexació i citacions IA</div>
-            <div class="period-actions" style="margin-top: 8px;">
-              <a href="https://www.bing.com/webmasters/aiperformance?siteUrl=https://www.arsadvocats.com/" target="_blank" rel="noopener" class="refresh-link">↗ Bing AI Performance (Copilot)</a>
-              <a href="https://www.bing.com/webmasters/submiturl?siteUrl=https://www.arsadvocats.com/" target="_blank" rel="noopener" class="refresh-link">↗ Bing Envío de URL / IndexNow</a>
-              <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fwww.arsadvocats.com%2F" target="_blank" rel="noopener" class="refresh-link">↗ Google Search Console (24 URLs)</a>
-            </div>
-          </div>
-        </div>
       </article>
     </section>
 
@@ -1944,6 +1956,11 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     <p class="footer-note">
       ARS Advocats i Assessors Granollers, S.C.P. · Panell privat no indexat · Dades 100% anònimes sense cookies ni textos de converses.
     </p>
+    <div class="footer-consoles">
+      <a href="https://www.bing.com/webmasters/aiperformance?siteUrl=https://www.arsadvocats.com/" target="_blank" rel="noopener">Bing AI Performance</a>
+      <span>·</span>
+      <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fwww.arsadvocats.com%2F" target="_blank" rel="noopener">Google Search Console</a>
+    </div>
   </main>
 
   <script>
