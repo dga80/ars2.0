@@ -498,12 +498,40 @@ body.lang-switching [data-i18n] {
   inset: -12% 0;
   z-index: 0;
   background-image: url("assets/images/foto_portada.jpg");
+  background-image: image-set(
+    url("assets/images/foto_portada.webp") type("image/webp"),
+    url("assets/images/foto_portada.jpg") type("image/jpeg")
+  );
   background-size: cover;
   background-position: center center;
   opacity: 0.08;
   pointer-events: none;
   will-change: transform;
   transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 1280px) {
+  .hero-bg-overlay {
+    background-image: url("assets/images/foto_portada-1280w.webp");
+    background-image: image-set(
+      url("assets/images/foto_portada-1280w.webp") type("image/webp"),
+      url("assets/images/foto_portada.jpg") type("image/jpeg")
+    );
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-bg-overlay {
+    background-image: url("assets/images/foto_portada-768w.webp");
+    background-image: image-set(
+      url("assets/images/foto_portada-768w.webp") type("image/webp"),
+      url("assets/images/foto_portada.jpg") type("image/jpeg")
+    );
+  }
+}
+
+picture {
+  display: contents;
 }
 
 .hero-bg-overlay::after {
@@ -714,6 +742,10 @@ body.lang-switching [data-i18n] {
   position: absolute;
   inset: -14% 0;
   background-image: url("assets/images/foto_detalle.jpg");
+  background-image: image-set(
+    url("assets/images/foto_detalle.webp") type("image/webp"),
+    url("assets/images/foto_detalle.jpg") type("image/jpeg")
+  );
   background-size: cover;
   background-position: center center;
   opacity: 0.08;
@@ -721,6 +753,26 @@ body.lang-switching [data-i18n] {
   z-index: 0;
   will-change: transform;
   transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 1280px) {
+  .presentation-bg-overlay {
+    background-image: url("assets/images/foto_detalle-1280w.webp");
+    background-image: image-set(
+      url("assets/images/foto_detalle-1280w.webp") type("image/webp"),
+      url("assets/images/foto_detalle.jpg") type("image/jpeg")
+    );
+  }
+}
+
+@media (max-width: 768px) {
+  .presentation-bg-overlay {
+    background-image: url("assets/images/foto_detalle-768w.webp");
+    background-image: image-set(
+      url("assets/images/foto_detalle-768w.webp") type("image/webp"),
+      url("assets/images/foto_detalle.jpg") type("image/jpeg")
+    );
+  }
 }
 
 .section-presentation .container {

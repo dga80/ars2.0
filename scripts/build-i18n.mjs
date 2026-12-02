@@ -293,6 +293,7 @@ function buildLangPage(lang) {
     .replace(/href="favicon\.ico"/g, 'href="../favicon.ico"')
     .replace(/href="assets\//g, 'href="../assets/')
     .replace(/src="assets\//g, 'src="../assets/')
+    .replace(/srcset="([^"]+)"/g, (_, val) => `srcset="${val.replace(/assets\//g, '../assets/')}"`)
     .replace(/href="styles\.css/g, 'href="../styles.css')
     .replace(/href="chatbot\.css/g, 'href="../chatbot.css')
     .replace(/src="app\.js/g, 'src="../app.js')

@@ -526,7 +526,10 @@ ${ldJson}
     <div class="container header-container">
       <a href="${h}" class="brand-link" aria-label="${escapeAttr(ui.nav.ariaHome)}">
         <div class="nav-logo-wrap">
-          <img src="${a}assets/images/logo.png" alt="ARS Advocats i Assessors" class="brand-logo" width="569" height="206" fetchpriority="high" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="${a}assets/images/logo.webp">
+            <img src="${a}assets/images/logo.png" alt="ARS Advocats i Assessors" class="brand-logo" width="569" height="206" fetchpriority="high" decoding="async">
+          </picture>
         </div>
       </a>
 
@@ -554,7 +557,10 @@ ${ldJson}
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-header">
       <div class="nav-logo-wrap">
-        <img src="${a}assets/images/logo.png" alt="ARS Advocats i Assessors" class="brand-logo" width="569" height="206" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="${a}assets/images/logo.webp">
+          <img src="${a}assets/images/logo.png" alt="ARS Advocats i Assessors" class="brand-logo" width="569" height="206" decoding="async">
+        </picture>
       </div>
       <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="${escapeAttr(ui.nav.ariaCloseMenu)}">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -708,7 +714,10 @@ ${ldJson}
       <div class="container">
         <div class="lead-partner-spotlight reveal">
           <div class="lead-partner-photo-wrap">
-            <img src="${a}${spec.partnerPhoto}" alt="${escapeAttr(p.partner.photoAlt)}" class="lead-partner-photo" width="1200" height="1600" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="${a}${spec.partnerPhoto.replace(/\.(jpg|jpeg|png)$/i, '')}-400w.webp 400w, ${a}${spec.partnerPhoto.replace(/\.(jpg|jpeg|png)$/i, '')}-800w.webp 800w, ${a}${spec.partnerPhoto.replace(/\.(jpg|jpeg|png)$/i, '')}.webp 1200w" sizes="(max-width: 768px) 92vw, 320px">
+              <img src="${a}${spec.partnerPhoto}" alt="${escapeAttr(p.partner.photoAlt)}" class="lead-partner-photo" width="1200" height="1600" loading="lazy" decoding="async">
+            </picture>
           </div>
           <div class="lead-partner-content">
             <div class="section-kicker">${p.partner.kicker}</div>
@@ -895,7 +904,10 @@ ${ldJson}
           <div class="footer-brand">
             <a href="${h}" class="footer-logo-link" aria-label="${escapeAttr(ui.nav.ariaHome)}">
               <div class="footer-logo-wrap">
-                <img src="${a}assets/images/logo.png" alt="ARS Advocats" class="footer-logo" width="569" height="206" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/webp" srcset="${a}assets/images/logo.webp">
+                  <img src="${a}assets/images/logo.png" alt="ARS Advocats" class="footer-logo" width="569" height="206" loading="lazy" decoding="async">
+                </picture>
               </div>
             </a>
             <p class="footer-bio">${ui.footer.bio}</p>
