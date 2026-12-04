@@ -1515,11 +1515,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (rotateReviewsBtn) {
       rotateReviewsBtn.addEventListener('click', () => {
+        rotateReviewsBtn.blur();
         if (!poolData || !Array.isArray(poolData.reviews) || poolData.reviews.length <= 4) return;
         currentOffset = (currentOffset + 4) % poolData.reviews.length;
         reviewsGrid.classList.add('is-rotating');
         setTimeout(() => {
+          const prevBtnTop = rotateReviewsBtn.getBoundingClientRect().top;
           renderReviewsBatch(currentOffset);
+          const nextBtnTop = rotateReviewsBtn.getBoundingClientRect().top;
+          const delta = nextBtnTop - prevBtnTop;
+          if (Math.abs(delta) > 1) {
+            window.scrollBy({ top: delta, left: 0, behavior: 'instant' });
+          }
           reviewsGrid.classList.remove('is-rotating');
         }, 160);
       });
