@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Syncs Google Business Profile rating, review count, and latest 5-star reviews
- * via SerpApi (google_maps_reviews) into index.html, app.js, and specialty builders,
- * then regenerates all i18n and specialty HTML pages.
+ * Syncs Google Business Profile rating, review count, and a rotating pool of up to 16
+ * 5-star reviews via SerpApi (google_maps_reviews) into assets/data/reviews.json,
+ * index.html, app.js, and specialty builders, then regenerates all i18n/specialty pages.
  *
  * Usage: SERPAPI_KEY=... node scripts/update-reviews.mjs
  */
@@ -22,51 +22,47 @@ if (!apiKey) {
 }
 
 const DATA_ID = '0x12a4c7c5e4f51e6f:0xf97f1de6a7624439';
-const apiUrl = `https://serpapi.com/search.json?engine=google_maps_reviews&data_id=${encodeURIComponent(DATA_ID)}&hl=es&sort_by=newestFirst&api_key=${encodeURIComponent(apiKey)}`;
+const baseUrl = `https://serpapi.com/search.json?engine=google_maps_reviews&data_id=${encodeURIComponent(DATA_ID)}&hl=es&sort_by=newestFirst&api_key=${encodeURIComponent(apiKey)}`;
 
-const res = await fetch(apiUrl);
-if (!res.ok) {
-  throw new Error(`SerpApi HTTP ${res.status}: ${await res.text()}`);
-}
-const data = await res.json();
-if (data.error) {
-  throw new Error(`SerpApi error: ${data.error}`);
+async function fetchSerpPage(url) {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`SerpApi HTTP ${res.status}: ${await res.text()}`);
+  }
+  const json = await res.json();
+  if (json.error) {
+    throw new Error(`SerpApi error: ${json.error}`);
+  }
+  return json;
 }
 
-const ratingNum = Number(data.place_info?.rating);
-const reviewCount = Number(data.place_info?.reviews);
+const page1 = await fetchSerpPage(baseUrl);
+let rawReviews = [...(page1.reviews || [])];
+
+const nextToken = page1.serpapi_pagination?.next_page_token;
+if (nextToken) {
+  const page2 = await fetchSerpPage(`${baseUrl}&next_page_token=${encodeURIComponent(nextToken)}`);
+  rawReviews = rawReviews.concat(page2.reviews || []);
+}
+
+const ratingNum = Number(page1.place_info?.rating);
+const reviewCount = Number(page1.place_info?.reviews);
 if (!Number.isFinite(ratingNum) || !Number.isFinite(reviewCount) || reviewCount <= 0) {
-  throw new Error(`Invalid place_info from SerpApi: ${JSON.stringify(data.place_info)}`);
+  throw new Error(`Invalid place_info from SerpApi: ${JSON.stringify(page1.place_info)}`);
 }
 
 const ratingDot = ratingNum.toFixed(1);
 const ratingComma = ratingDot.replace('.', ',');
 
-const selectedReviews = (data.reviews || [])
-  .filter((r) => Number(r.rating) === 5 && typeof r.snippet === 'string' && r.snippet.trim().length >= 30)
-  .slice(0, 4);
-
-if (selectedReviews.length < 4) {
-  throw new Error(`Expected at least 4 five-star reviews with text, got ${selectedReviews.length}`);
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
 function truncateQuote(text, maxLen = 230) {
-  const clean = text.replace(/\s+/g, ' ').trim();
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLen) return clean;
   const cut = clean.slice(0, maxLen).replace(/\s+\S*$/, '');
   return `${cut}…`;
 }
 
 function localizeDate(esDate) {
-  const raw = String(esDate || '').trim();
+  const raw = String(esDate || '').replace(/^Editado\s+/i, '').trim();
   const m = raw.match(/^Hace\s+(un|una|\d+)\s+(día|días|semana|semanas|mes|meses|año|años)$/i);
   if (!m) {
     return {
@@ -95,35 +91,70 @@ function localizeDate(esDate) {
   };
 }
 
+const poolReviews = rawReviews
+  .filter((r) => Number(r.rating) === 5 && typeof r.snippet === 'string' && r.snippet.trim().length >= 25)
+  .slice(0, 16)
+  .map((r) => ({
+    author: String(r.user?.name || 'Client verificat').trim(),
+    quote: truncateQuote(r.snippet),
+    dates: localizeDate(r.date),
+  }));
+
+if (poolReviews.length < 4) {
+  throw new Error(`Expected at least 4 five-star reviews with text, got ${poolReviews.length}`);
+}
+
+// 1. Write assets/data/reviews.json for dynamic client-side rotation
+const dataDir = path.join(rootDir, 'assets', 'data');
+fs.mkdirSync(dataDir, { recursive: true });
+fs.writeFileSync(
+  path.join(dataDir, 'reviews.json'),
+  JSON.stringify(
+    {
+      rating: ratingNum,
+      reviewCount,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      reviews: poolReviews,
+    },
+    null,
+    2
+  ) + '\n',
+  'utf8'
+);
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 const STAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 const FIVE_STARS = Array(5).fill(STAR_SVG).join('\n              ');
 
-const localizedDates = selectedReviews.map((r) => localizeDate(r.date));
-
-const cardsHtml = selectedReviews
+const topFour = poolReviews.slice(0, 4);
+const cardsHtml = topFour
   .map((r, idx) => {
     const delayClass = idx === 0 ? '' : ` delay-${idx}`;
-    const author = escapeHtml(r.user?.name || 'Client verificat');
-    const quote = escapeHtml(truncateQuote(r.snippet));
-    const dateCa = escapeHtml(localizedDates[idx].ca);
     return `        <article class="review-card reveal${delayClass}">
           <div class="review-card-header">
             <div>
-              <h3 class="review-author">${author}</h3>
-              <div class="review-meta" data-i18n="review_${idx + 1}_date">${dateCa}</div>
+              <h3 class="review-author">${escapeHtml(r.author)}</h3>
+              <div class="review-meta" data-i18n="review_${idx + 1}_date">${escapeHtml(r.dates.ca)}</div>
             </div>
             <div class="reviews-stars" aria-label="5 de 5 estrelles">
               ${FIVE_STARS}
             </div>
           </div>
           <blockquote class="review-quote">
-            «${quote}»
+            «${escapeHtml(r.quote)}»
           </blockquote>
         </article>`;
   })
   .join('\n\n');
 
-// 1. Update index.html
+// 2. Update index.html
 const indexPath = path.join(rootDir, 'index.html');
 let indexHtml = fs.readFileSync(indexPath, 'utf8');
 
@@ -142,7 +173,7 @@ indexHtml = indexHtml
 
 fs.writeFileSync(indexPath, indexHtml, 'utf8');
 
-// 2. Update app.js translations (reviews_count & review_1_date..review_4_date)
+// 3. Update app.js translations (reviews_count & review_1_date..review_4_date)
 const appJsPath = path.join(rootDir, 'app.js');
 let appJs = fs.readFileSync(appJsPath, 'utf8');
 
@@ -151,23 +182,24 @@ appJs = appJs
   .replace(/reviews_count:\s*"Basado en \d+ reseñas verificadas en Google"/, `reviews_count: "Basado en ${reviewCount} reseñas verificadas en Google"`)
   .replace(/reviews_count:\s*"Based on \d+ verified Google reviews"/, `reviews_count: "Based on ${reviewCount} verified Google reviews"`);
 
-// Replace inside ca, es, en sections by splitting on reviews_cta markers
 const langOrder = ['ca', 'es', 'en'];
 let partIdx = 0;
 appJs = appJs.replace(
   /(reviews_cta:\s*"[^"]+",\n)([\s\S]*?)(?=\n    values_kicker:)/g,
-  (full, ctaLine) => {
+  (full, ctaLine, middle) => {
     const lang = langOrder[partIdx++];
-    const dateLines = localizedDates
-      .map((d, i) => `    review_${i + 1}_date: "${d[lang]}",`)
+    const dateLines = topFour
+      .map((r, i) => `    review_${i + 1}_date: "${r.dates[lang]}",`)
       .join('\n');
-    return `${ctaLine}${dateLines}`;
+    const moreBtnMatch = middle.match(/    reviews_more_btn:\s*"[^"]+",/);
+    const moreBtnLine = moreBtnMatch ? `\n${moreBtnMatch[0]}` : '';
+    return `${ctaLine}${dateLines}${moreBtnLine}`;
   }
 );
 
 fs.writeFileSync(appJsPath, appJs, 'utf8');
 
-// 3. Update AggregateRating in build-laboral.mjs and build-specialties.mjs
+// 4. Update AggregateRating in build-laboral.mjs and build-specialties.mjs
 for (const rel of ['scripts/build-laboral.mjs', 'scripts/build-specialties.mjs']) {
   const filePath = path.join(rootDir, rel);
   let src = fs.readFileSync(filePath, 'utf8');
@@ -177,10 +209,10 @@ for (const rel of ['scripts/build-laboral.mjs', 'scripts/build-specialties.mjs']
   fs.writeFileSync(filePath, src, 'utf8');
 }
 
-// 4. Rebuild all i18n and specialty HTML pages
+// 5. Rebuild all i18n and specialty HTML pages
 execFileSync(process.execPath, [path.join(rootDir, 'scripts/build-i18n.mjs')], {
   cwd: rootDir,
   stdio: 'inherit',
 });
 
-console.log(`Synced Google Reviews: ${ratingDot}/5 (${reviewCount} reviews)`);
+console.log(`Synced Google Reviews pool (${poolReviews.length} reviews): ${ratingDot}/5 (${reviewCount} total)`);

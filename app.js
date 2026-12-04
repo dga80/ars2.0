@@ -132,6 +132,7 @@ const translations = {
     review_2_date: "Fa 8 mesos · Google",
     review_3_date: "Fa 8 mesos · Google",
     review_4_date: "Fa 11 mesos · Google",
+    reviews_more_btn: "Veure altres ressenyes ↻",
     values_kicker: "ELS NOSTRES PRINCIPIS",
     values_title: "Els Valors que Vertebren el Nostre Despatx",
     values_subtitle: "El nostre compromís professional es basa en una conducta deontològica estricta i en la màxima dedicació a cada expedient.",
@@ -332,6 +333,7 @@ const translations = {
     review_2_date: "Hace 8 meses · Google",
     review_3_date: "Hace 8 meses · Google",
     review_4_date: "Hace 11 meses · Google",
+    reviews_more_btn: "Ver otras reseñas ↻",
     values_kicker: "NUESTROS PRINCIPIOS",
     values_title: "Los Valores que Vertebran Nuestro Despacho",
     values_subtitle: "Nuestro compromiso profesional se basa en una conducta deontológica estricta y en la máxima dedicación a cada expediente.",
@@ -532,6 +534,7 @@ const translations = {
     review_2_date: "8 months ago · Google",
     review_3_date: "8 months ago · Google",
     review_4_date: "11 months ago · Google",
+    reviews_more_btn: "Show more reviews ↻",
     values_kicker: "OUR CORE PRINCIPLES",
     values_title: "The Values Anchoring Our Practice",
     values_subtitle: "Our professional pledge is built upon stringent ethical standards and complete dedication to each entrusted case.",
@@ -1452,4 +1455,80 @@ document.addEventListener('DOMContentLoaded', () => {
       window.arsTrack('web_mailto');
     }
   });
+
+  // Dynamic rotation of verified Google reviews from assets/data/reviews.json
+  const reviewsGrid = document.querySelector('#opinions .reviews-grid');
+  const rotateReviewsBtn = document.getElementById('rotateReviewsBtn');
+  if (reviewsGrid) {
+    const stylesHref = document.querySelector('link[rel="stylesheet"][href*="styles.css"]')?.getAttribute('href') || 'styles.css';
+    const reviewsUrl = stylesHref.replace(/styles\.css.*$/, 'assets/data/reviews.json');
+    let poolData = null;
+    let currentOffset = 0;
+
+    try {
+      const prev = Number(sessionStorage.getItem('ars_reviews_offset') || '0');
+      currentOffset = Number.isFinite(prev) ? prev : 0;
+    } catch {
+      currentOffset = 0;
+    }
+
+    const renderReviewsBatch = (offset) => {
+      if (!poolData || !Array.isArray(poolData.reviews) || poolData.reviews.length <= 4) return;
+      const cards = reviewsGrid.querySelectorAll('.review-card');
+      const total = poolData.reviews.length;
+      const lang = document.documentElement.lang || 'ca';
+
+      cards.forEach((card, i) => {
+        const rev = poolData.reviews[(offset + i) % total];
+        if (!rev) return;
+        const authorEl = card.querySelector('.review-author');
+        const metaEl = card.querySelector('.review-meta');
+        const quoteEl = card.querySelector('.review-quote');
+        if (authorEl) authorEl.textContent = rev.author;
+        if (metaEl && rev.dates) metaEl.textContent = rev.dates[lang] || rev.dates.ca || '';
+        if (quoteEl) quoteEl.textContent = `«${rev.quote}»`;
+      });
+
+      try {
+        sessionStorage.setItem('ars_reviews_offset', String((offset + 4) % total));
+      } catch {
+        // Ignore storage restrictions
+      }
+    };
+
+    fetch(reviewsUrl)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (!json || !Array.isArray(json.reviews) || json.reviews.length <= 4) return;
+        poolData = json;
+        if (currentOffset > 0) {
+          renderReviewsBatch(currentOffset);
+        } else {
+          try {
+            sessionStorage.setItem('ars_reviews_offset', '4');
+          } catch {
+            // Ignore
+          }
+        }
+      })
+      .catch(() => {});
+
+    if (rotateReviewsBtn) {
+      rotateReviewsBtn.addEventListener('click', () => {
+        if (!poolData || !Array.isArray(poolData.reviews) || poolData.reviews.length <= 4) return;
+        currentOffset = (currentOffset + 4) % poolData.reviews.length;
+        reviewsGrid.classList.add('is-rotating');
+        setTimeout(() => {
+          renderReviewsBatch(currentOffset);
+          reviewsGrid.classList.remove('is-rotating');
+        }, 160);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-switch-lang]') && poolData) {
+        setTimeout(() => renderReviewsBatch(currentOffset), 60);
+      }
+    });
+  }
 });

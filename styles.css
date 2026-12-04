@@ -2713,6 +2713,17 @@ body.no-scroll {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+  transition: opacity 0.2s ease;
+}
+
+.reviews-grid.is-rotating {
+  opacity: 0.45;
+}
+
+.reviews-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
 }
 
 .review-card {
