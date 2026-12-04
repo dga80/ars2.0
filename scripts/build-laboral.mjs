@@ -905,6 +905,13 @@ function buildJsonLd(p) {
           { '@type': 'AdministrativeArea', name: 'Barcelona' },
           { '@type': 'AdministrativeArea', name: 'Catalunya' },
         ],
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.9',
+          bestRating: '5',
+          worstRating: '1',
+          reviewCount: '50',
+        },
         sameAs: [
           'https://es.linkedin.com/company/ars-advocats',
           'https://www.instagram.com/arsadvocats/',
@@ -931,6 +938,7 @@ function buildJsonLd(p) {
         '@id': 'https://www.arsadvocats.com/#alex-reus',
         name: 'Àlex Reus',
         jobTitle: p.partner.role,
+        identifier: p.lang === 'es' ? 'Colegiado ICAVOR núm. 1820' : p.lang === 'en' ? 'ICAVOR Bar Member No. 1820' : 'Col·legiat ICAVOR núm. 1820',
         image: 'https://www.arsadvocats.com/assets/images/alex.jpg',
         worksFor: { '@id': 'https://www.arsadvocats.com/#organization' },
         alumniOf: [
@@ -1246,6 +1254,7 @@ ${ldJson}
           <div class="lead-partner-content">
             <div class="section-kicker">${p.partner.kicker}</div>
             <h2 class="lead-partner-name">${p.partner.name}</h2>
+            <div class="team-bar-number">${p.lang === 'es' ? 'Colegiado ICAVOR núm. 1820' : p.lang === 'en' ? 'ICAVOR Bar Member No. 1820' : 'Col·legiat ICAVOR núm. 1820'}</div>
             <div class="team-role-badge" style="margin-bottom: 14px;">${p.partner.role}</div>
             <div class="lead-partner-bio">
               <p>${p.partner.p1}</p>

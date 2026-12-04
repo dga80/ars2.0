@@ -352,6 +352,13 @@ function buildJsonLd(spec, lang, pageData, urls) {
           { '@type': 'AdministrativeArea', name: 'Barcelona' },
           { '@type': 'AdministrativeArea', name: 'Catalunya' },
         ],
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.9',
+          bestRating: '5',
+          worstRating: '1',
+          reviewCount: '50',
+        },
         sameAs: [
           'https://es.linkedin.com/company/ars-advocats',
           'https://www.instagram.com/arsadvocats/',
@@ -378,6 +385,7 @@ function buildJsonLd(spec, lang, pageData, urls) {
         '@id': `https://www.arsadvocats.com/#${spec.partnerId}`,
         name: spec.partnerName,
         jobTitle: pageData.partner.role,
+        identifier: `${lang === 'es' ? 'Colegiado ICAVOR núm.' : lang === 'en' ? 'ICAVOR Bar Member No.' : 'Col·legiat ICAVOR núm.'} ${spec.partnerId === 'roger-subirana' ? '1821' : '1820'}`,
         image: `https://www.arsadvocats.com/${spec.partnerPhoto}`,
         worksFor: { '@id': 'https://www.arsadvocats.com/#organization' },
         knowsLanguage: ['ca', 'es', 'en'],
@@ -722,6 +730,7 @@ ${ldJson}
           <div class="lead-partner-content">
             <div class="section-kicker">${p.partner.kicker}</div>
             <h2 class="lead-partner-name">${spec.partnerName}</h2>
+            <div class="team-bar-number">${lang === 'es' ? 'Colegiado ICAVOR núm.' : lang === 'en' ? 'ICAVOR Bar Member No.' : 'Col·legiat ICAVOR núm.'} ${spec.partnerId === 'roger-subirana' ? '1821' : '1820'}</div>
             <div class="team-role-badge" style="margin-bottom: 14px;">${p.partner.role}</div>
             <div class="lead-partner-bio">
               <p>${p.partner.p1}</p>

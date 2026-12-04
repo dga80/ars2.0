@@ -357,6 +357,13 @@
             }
           ]
         },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "bestRating": "5",
+          "worstRating": "1",
+          "reviewCount": "50"
+        },
         "sameAs": [
           "https://es.linkedin.com/company/ars-advocats",
           "https://www.instagram.com/arsadvocats/",
@@ -369,6 +376,7 @@
         "@id": "https://www.arsadvocats.com/#roger-subirana",
         "name": "Roger Subirana",
         "jobTitle": "Managing Partner",
+        "identifier": "Col·legiat ICAVOR núm. 1821",
         "image": "https://www.arsadvocats.com/assets/images/roger.jpg",
         "worksFor": {
           "@id": "https://www.arsadvocats.com/#organization"
@@ -405,6 +413,7 @@
         "@id": "https://www.arsadvocats.com/#alex-reus",
         "name": "Àlex Reus",
         "jobTitle": "Managing Partner",
+        "identifier": "Col·legiat ICAVOR núm. 1820",
         "image": "https://www.arsadvocats.com/assets/images/alex.jpg",
         "worksFor": {
           "@id": "https://www.arsadvocats.com/#organization"
@@ -419,6 +428,10 @@
             "name": "Il·lustre Col·legi de l'Advocacia de Barcelona (ICAB)"
           }
         ],
+        "memberOf": {
+          "@type": "Organization",
+          "name": "Il·lustre Col·legi d'Advocats de Granollers (ICAVOR)"
+        },
         "knowsAbout": [
           "Corporate and Commercial Law",
           "Employment and Social Security Law",
@@ -437,6 +450,7 @@
         "@id": "https://www.arsadvocats.com/#anna-camps",
         "name": "Anna Camps",
         "jobTitle": "Associate Attorney",
+        "identifier": "Col·legiada ICAVOR núm. 2004",
         "image": "https://www.arsadvocats.com/assets/images/anna.jpg",
         "worksFor": {
           "@id": "https://www.arsadvocats.com/#organization"
@@ -447,6 +461,10 @@
             "name": "Universitat Autònoma de Barcelona (UAB)"
           }
         ],
+        "memberOf": {
+          "@type": "Organization",
+          "name": "Il·lustre Col·legi d'Advocats de Granollers (ICAVOR)"
+        },
         "knowsAbout": [
           "Real Estate Law",
           "Evictions and Leases",
@@ -502,7 +520,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../styles.css?v=33">
+  <link rel="stylesheet" href="../styles.css?v=34">
   <link rel="stylesheet" href="../chatbot.css?v=3">
 </head>
 <body data-lang="en">
@@ -1019,6 +1037,7 @@
           <div class="team-info">
             <div class="team-role-badge" data-i18n="team_role_partner">Managing Partner</div>
             <h3 class="team-name">Roger Subirana</h3>
+            <div class="team-bar-number" data-i18n="roger_bar">ICAVOR Bar Member No. 1821</div>
             <div class="team-credentials">
               <p data-i18n="roger_bio_1">Law Degree from the <strong>University of Barcelona (UB)</strong>, with a Master's in Legal Practice from the <strong>Barcelona Bar Association (ICAB)</strong>.</p>
               <p data-i18n="roger_bio_2">Directs the departments of <strong>Civil Law</strong>, <strong>Family Law</strong>, and <strong>Criminal Law</strong>.</p>
@@ -1045,6 +1064,7 @@
           <div class="team-info">
             <div class="team-role-badge" data-i18n="team_role_partner">Managing Partner</div>
             <h3 class="team-name">Àlex Reus</h3>
+            <div class="team-bar-number" data-i18n="alex_bar">ICAVOR Bar Member No. 1820</div>
             <div class="team-credentials">
               <p data-i18n="alex_bio_1">Law Degree from the <strong>University of Barcelona (UB)</strong>, with a Master's in Legal Practice from the <strong>Barcelona Bar Association (ICAB)</strong>.</p>
               <p data-i18n="alex_bio_2">Heads both the <strong>Commercial & Corporate Law</strong> Department and the <strong>Labor & Social Security Law</strong> Department.</p>
@@ -1070,6 +1090,7 @@
           <div class="team-info">
             <div class="team-role-badge team-role-collab" data-i18n="team_role_collab">Associate Attorney</div>
             <h3 class="team-name">Anna Camps</h3>
+            <div class="team-bar-number" data-i18n="anna_bar">ICAVOR Bar Member No. 2004</div>
             <div class="team-credentials">
               <p data-i18n="anna_bio_1">Law Degree from the <strong>Autonomous University of Barcelona (UAB)</strong>. Completed her legal training with a Postgraduate Diploma in Legal Practice in <strong>Civil and Criminal Law</strong>.</p>
               <p data-i18n="anna_bio_2">Also a specialist in Real Estate Law, with solid legal training in this field.</p>
@@ -1109,6 +1130,123 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ressenyes Verificades de Clients (Google Business Profile) -->
+  <section class="section section-reviews" id="opinions">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <div class="section-kicker" data-i18n="reviews_kicker">VERIFIED ON GOOGLE</div>
+        <h2 class="section-title" data-i18n="reviews_title">What Our Clients Say</h2>
+        <p class="section-desc" data-i18n="reviews_subtitle">Real, verified client reviews from our official Google Business Profile in Granollers.</p>
+      </div>
+
+      <div class="reviews-summary-card reveal">
+        <div class="reviews-summary-left">
+          <div class="reviews-google-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+          </div>
+          <div class="reviews-rating-block">
+            <div class="reviews-rating-row">
+              <span class="reviews-rating-score">4,9</span>
+              <span class="reviews-rating-max">/ 5</span>
+              <div class="reviews-stars" aria-label="4,9 sobre 5 estrelles">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+            </div>
+            <div class="reviews-count" data-i18n="reviews_count">Based on 50 verified Google reviews</div>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/place/ARS+Advocats+i+Assessors/@41.607595,2.2767362,15z/data=!4m8!3m7!1s0x12a4c7c5e4f51e6f:0xf97f1de6a7624439!8m2!3d41.6075955!4d2.2870359!9m1!1b1!16s%2Fg%2F1q5bl1z3x" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="reviews_cta">View reviews on Google →</a>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card reveal">
+          <div class="review-card-header">
+            <div>
+              <h3 class="review-author">Alberto Fernández</h3>
+              <div class="review-meta" data-i18n="review_date_8m">8 months ago · Google</div>
+            </div>
+            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <blockquote class="review-quote" lang="es">
+            «Mi opinión es para el gabinete de abogados ARS, en especial a Roger, abogado muy cercano, te acompaña en el proceso con total disponibilidad y haciéndolo fácil. Los recomiendo, a partir de ahora contaré con ellos.»
+          </blockquote>
+        </article>
+
+        <article class="review-card reveal delay-1">
+          <div class="review-card-header">
+            <div>
+              <h3 class="review-author">Ali Ashour Al-Aqad</h3>
+              <div class="review-meta" data-i18n="review_date_8m">8 months ago · Google</div>
+            </div>
+            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <blockquote class="review-quote" lang="es">
+            «Desde el primer momento me han tratado con respeto, claridad y mucha profesionalidad. Siempre han estado disponibles para ayudarme y resolver mis dudas. Gracias a su ayuda me he sentido tranquilo durante todo el proceso.»
+          </blockquote>
+        </article>
+
+        <article class="review-card reveal delay-2">
+          <div class="review-card-header">
+            <div>
+              <h3 class="review-author">Roberto Pastor Santos</h3>
+              <div class="review-meta" data-i18n="review_date_1y">1 year ago · Google</div>
+            </div>
+            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <blockquote class="review-quote" lang="es">
+            «Estamos muy contentos con el servicio de ARS, somos una comunidad de vecinos y nos hemos sentido muy bien tratados y atendidos, recomiendo 100x100 este bufete, en nuestra experiencia estamos encantados.»
+          </blockquote>
+        </article>
+
+        <article class="review-card reveal delay-3">
+          <div class="review-card-header">
+            <div>
+              <h3 class="review-author">Sheila Mariscal</h3>
+              <div class="review-meta" data-i18n="review_date_1y">1 year ago · Google</div>
+            </div>
+            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <blockquote class="review-quote" lang="es">
+            «Personal eficaz, serio y muy profesional, contaré con ellos en el futuro si precisa. Lo recomiendo sin duda. Gracias por vuestro servicio.»
+          </blockquote>
+        </article>
       </div>
     </div>
   </section>
@@ -1404,7 +1542,7 @@
   </a>
 
   <!-- Main JavaScript File -->
-  <script src="../app.js?v=41" defer></script>
+  <script src="../app.js?v=42" defer></script>
   <script src="../chatbot.js?v=6" defer></script>
 </body>
 </html>
