@@ -1,7 +1,7 @@
 {
   "rating": 4.9,
   "reviewCount": 50,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-07",
   "reviews": [
     {
       "author": "Xavier De Grandes",
@@ -25,9 +25,9 @@
       "author": "Alberto Fernandez",
       "quote": "Mi opinión es para el gabinete de abogados ARS, en especial a Roger, abogado muy cercano, te acompaña en el proceso con total disponibilidad y haciéndolo fácil. Los recomiendo, a partir de ahora contaré con ellos. Muchas gracias…",
       "dates": {
-        "ca": "Fa 8 mesos · Google",
-        "es": "Hace 8 meses · Google",
-        "en": "8 months ago · Google"
+        "ca": "Fa 9 mesos · Google",
+        "es": "Hace 9 meses · Google",
+        "en": "9 months ago · Google"
       }
     },
     {
@@ -121,7 +121,7 @@
       }
     },
     {
-      "author": "Juan",
+      "author": "Jon",
       "quote": "Muy profesionales y comprometidos con su trabajo.",
       "dates": {
         "ca": "Fa 3 anys · Google",
