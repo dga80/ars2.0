@@ -36,13 +36,13 @@ export const SPECIALTIES_PART_3 = [
           h1_2: "de Segona Oportunitat",
           h1_3: "a Granollers: cancel·la els teus deutes.",
           lead:
-            "A <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) tramitem procediments de <strong>Llei de la Segona Oportunitat</strong> dirigits pel soci director <strong>Àlex Reus</strong>. Ajudem particulars, famílies i autònoms de bona fe del Vallès Oriental a obtenir l'<strong>Exoneració del Passiu Insatisfet (EPI)</strong> davant els Jutjats Mercantils, suspenent embargaments des del primer dia i cancel·lant fins al 100% dels deutes que no puguis assumir.",
+            "A <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) tramitem procediments de <strong>Llei de la Segona Oportunitat</strong> dirigits pel soci director <strong>Àlex Reus</strong>. Ajudem particulars, famílies i autònoms de bona fe del Vallès Oriental a obtenir l'<strong>Exoneració del Passiu Insatisfet (EPI)</strong> davant els Jutjats Mercantils, suspenent embargaments des de la declaració judicial del concurs i cancel·lant els deutes exonerables que no puguis assumir.",
           ctaPrimary: "Estudiar la meva Segona Oportunitat",
           ctaSecondary: "Preguntes freqüents",
           asideKicker: "Exoneració del Passiu Insatisfet (EPI)",
           asideTitle: "Torna a començar sense deutes ni embargaments",
           asideDesc:
-            "La reforma concursal permet cancelar deutes sense fase extrajudicial prèvia davant notari i, en molts casos, conservar l'habitatge habitual mitjançant un pla de pagaments.",
+            "La reforma concursal permet cancel·lar deutes sense fase extrajudicial prèvia davant notari i, en molts casos, conservar l'habitatge habitual mitjançant un pla de pagaments.",
           asidePoints: [
             "<strong>Paralització d'embargaments:</strong> la declaració de concurs suspèn execucions, interessos i trucades de recobrament.",
             "<strong>Deute privat i deute públic:</strong> cancel·lació de préstecs, targetes i crèdits, i fins a 10.000 € davant AEAT i 10.000 € davant TGSS.",
@@ -51,7 +51,7 @@ export const SPECIALTIES_PART_3 = [
           asidePhoneLabel: "Consulta confidencial directa:",
         },
         services: {
-          kicker: "VIAS DE LA LLEI DE LA SEGONA OPORTUNITAT",
+          kicker: "VIES DE LA LLEI DE LA SEGONA OPORTUNITAT",
           title: "Solucions legals per cancel·lar deutes a Granollers i Vallès Oriental",
           subtitle:
             "Analitzem els teus ingressos, actius i passius per escollir la modalitat del Text Refós de la Llei Concursal més avantatjosa per al teu futur.",
@@ -110,7 +110,7 @@ export const SPECIALTIES_PART_3 = [
           kicker: "PROCEDIMENT PAS A PAS",
           title: "Com tramitem la teva Segona Oportunitat des de Granollers",
           subtitle:
-            "Un procés transparent, sense falses promeses i amb pressupost tancat des de la primera visita.",
+            "Un procés transparent, sense falses promeses i amb pressupost clar i full d'encàrrec abans d'iniciar el procediment.",
           steps: [
             {
               num: "01",
@@ -170,7 +170,7 @@ export const SPECIALTIES_PART_3 = [
             },
             {
               q: "Quant triga el procediment des de Granollers fins a tenir l'auto de cancel·lació?",
-              a: "Depèn de la càrrega de treball del Jutjat Mercantil de Barcelona assignat i de si és un concurs sense massa o amb pla de pagaments. De mitjana, un concurs sense massa es resol entre 4 i 9 mesos, mentre que els embargaments s'aturen des de la declaració inicial.",
+              a: "Depèn de la càrrega de treball del Jutjat Mercantil de Barcelona assignat i de si és un concurs sense massa o amb pla de pagaments. Habitualment un concurs sense massa es resol en uns mesos —sent la via més ràpida—, tot i que el termini exacte varia segons el jutjat; en qualsevol cas, els embargaments es paralitzen des de la declaració judicial del concurs.",
             },
             {
               q: "Què passa amb els fitxers de morosos (ASNEF, BADEXCUG) un cop cancel·lats els deutes?",
@@ -213,7 +213,7 @@ export const SPECIALTIES_PART_3 = [
           h1_2: "de Segunda Oportunidad",
           h1_3: "en Granollers: cancela tus deudas.",
           lead:
-            "En <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) tramitamos procedimientos de <strong>Ley de la Segunda Oportunidad</strong> bajo la dirección del socio <strong>Àlex Reus</strong>. Ayudamos a particulares, familias y autónomos de buena fe del Vallès Oriental a obtener la <strong>Exoneración del Pasivo Insatisfecho (EPI)</strong> ante los Juzgados Mercantiles, frenando embargos desde el inicio y cancelando hasta el 100% de las deudas inasumibles.",
+            "En <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) tramitamos procedimientos de <strong>Ley de la Segunda Oportunidad</strong> bajo la dirección del socio <strong>Àlex Reus</strong>. Ayudamos a particulares, familias y autónomos de buena fe del Vallès Oriental a obtener la <strong>Exoneración del Pasivo Insatisfecho (EPI)</strong> ante los Juzgados Mercantiles, frenando embargos desde la declaración judicial del concurso y cancelando las deudas exonerables que no puedas asumir.",
           ctaPrimary: "Estudiar mi Segunda Oportunidad",
           ctaSecondary: "Preguntas frecuentes",
           asideKicker: "Exoneración del Pasivo Insatisfecho (EPI)",
@@ -223,7 +223,7 @@ export const SPECIALTIES_PART_3 = [
           asidePoints: [
             "<strong>Paralización de embargos:</strong> la declaración de concurso suspende ejecuciones de nómina, intereses y acoso de recobro.",
             "<strong>Deuda privada y deuda pública:</strong> cancelación de préstamos, tarjetas y créditos, y hasta 10.000 € con AEAT y 10.000 € con TGSS.",
-            "<strong>Trato directo y confidencial:</strong> análisis de viabilidad riguroso y presupuesto cerrado antes de presentar la demanda.",
+            "<strong>Trato directo y confidencial:</strong> análisis de viabilidad riguroso y hoja de encargo clara antes de presentar la demanda.",
           ],
           asidePhoneLabel: "Consulta confidencial directa:",
         },
@@ -317,7 +317,7 @@ export const SPECIALTIES_PART_3 = [
             "Licenciado en Derecho por la <strong>Universitat de Barcelona (UB)</strong> y Máster en Práctica Jurídica por el <strong>ICAB</strong>, colegiado en el <strong>ICAVOR (núm. 1820)</strong>.",
           p2:
             "Dirige el área de <strong>Derecho Mercantil, Concursal y Segunda Oportunidad</strong> de ARS Advocats en Granollers, ayudando a particulares, autónomos y empresarios del Vallès Oriental a reestructurar pasivos o lograr la cancelación judicial definitiva de sus deudas.",
-          badge: "Más de 15 años en Derecho Mercantil y Concursal · Presupuesto cerrado",
+          badge: "Más de 15 años en Derecho Mercantil y Concursal · Presupuesto claro",
           ctaConsult: "Solicitar estudio con Àlex Reus",
           ctaTeam: "Ver todo el equipo de ARS",
         },
@@ -347,7 +347,7 @@ export const SPECIALTIES_PART_3 = [
             },
             {
               q: "¿Cuánto tarda el procedimiento desde Granollers hasta la cancelación?",
-              a: "Depende de la carga del Juzgado Mercantil de Barcelona asignado y de la modalidad elegida. De media, un concurso sin masa se resuelve en 4 a 9 meses, paralizándose los embargos desde la declaración inicial.",
+              a: "Depende de la carga del Juzgado Mercantil de Barcelona asignado y de la modalidad elegida. Habitualmente un concurso sin masa se resuelve en unos meses —siendo la vía más rápida—, aunque el plazo exacto depende del juzgado; en todo caso, los embargos se paralizan desde la declaración judicial del concurso.",
             },
             {
               q: "¿Saldré de ASNEF y otros ficheros de morosos tras obtener el EPI?",
@@ -400,7 +400,7 @@ export const SPECIALTIES_PART_3 = [
           asidePoints: [
             "<strong>Immediate stay on garnishments:</strong> court filing suspends salary seizures, interest accrual, and collection harassment.",
             "<strong>Private & public debt relief:</strong> discharge of loans, cards, and up to €10,000 each with Tax Agency (AEAT) and Social Security (TGSS).",
-            "<strong>Confidential assessment:</strong> rigorous viability check and fixed-fee quote before filing with the Commercial Court.",
+            "<strong>Confidential assessment:</strong> rigorous viability check and transparent fee agreement before filing with the Commercial Court.",
           ],
           asidePhoneLabel: "Confidential direct line:",
         },
@@ -494,7 +494,7 @@ export const SPECIALTIES_PART_3 = [
             "Law Degree from the <strong>University of Barcelona (UB)</strong> and Master in Legal Practice from <strong>ICAB</strong>, registered with the <strong>Granollers Bar Association (ICAVOR No. 1820)</strong>.",
           p2:
             "Leads the <strong>Corporate, Insolvency, and Second Chance Law</strong> department at ARS Advocats in Granollers, assisting individuals, freelancers, and business owners across Vallès Oriental in restructuring liabilities and obtaining judicial debt relief.",
-          badge: "15+ years in Corporate & Insolvency Law · Fixed-fee transparency",
+          badge: "15+ years in Corporate & Insolvency Law · Clear fee transparency",
           ctaConsult: "Request Assessment with Àlex Reus",
           ctaTeam: "Meet the full ARS team",
         },
@@ -524,7 +524,7 @@ export const SPECIALTIES_PART_3 = [
             },
             {
               q: "How long does the process take from Granollers?",
-              a: "Timing depends on the assigned Barcelona Commercial Court docket and whether a payment plan is used. On average, no-asset cases conclude in 4 to 9 months, while garnishments are stayed from the initial order.",
+              a: "Timing depends on the assigned Barcelona Commercial Court docket and whether a payment plan is used. No-asset cases typically conclude within several months—the fastest available route—depending on court backlog, while garnishments are stayed from the initial court order.",
             },
             {
               q: "Am I removed from Spanish credit blacklists (ASNEF) after discharge?",
@@ -586,7 +586,7 @@ export const SPECIALTIES_PART_3 = [
           h1_2: "de Trànsit a Granollers",
           h1_3: "independents de les asseguradores.",
           lead:
-            "A <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) defensem exclusivament les víctimes d'<strong>accidents de circulació</strong> sota la direcció de <strong>Roger Subirana</strong>. Quantifiquem la màxima indemnització legal per dies de baixa, lesions, seqüeles i perjudici patrimonial davant els Jutjats de Granollers, sovint sense cost per a tu gràcies a la cobertura de defensa jurídica de la teva pòlissa.",
+            "A <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) defensem exclusivament les víctimes d'<strong>accidents de circulació</strong> sota la direcció de <strong>Roger Subirana</strong>. Quantifiquem la màxima indemnització legal per dies de baixa, lesions, seqüeles i perjudici patrimonial davant els Jutjats de Granollers, podent cobrir totalment o parcialment els honoraris amb la garantia de defensa jurídica de la teva pòlissa.",
           ctaPrimary: "Reclamar la meva Indemnització",
           ctaSecondary: "Preguntes freqüents",
           asideKicker: "Màxima Indemnització Legal",
@@ -651,7 +651,7 @@ export const SPECIALTIES_PART_3 = [
                 "<strong>Ocupants i passatgers:</strong> tenen dret a indemnització fins i tot si el responsable va ser el conductor del seu propi vehicle.",
                 "<strong>Atropellaments a vianants i ciclistes:</strong> defensa davant al·legacions de culpa exclusiva o concurrència de culpes.",
                 "<strong>Accidents amb vehicles sense assegurança o fuga:</strong> tramitació davant el Consorci de Compensació d'Assegurances.",
-                "<strong>Demanda civil o procediment penal:</strong> defensa en delictes contra la seguretat viària, alcolemia o lesions per imprudència.",
+                "<strong>Demanda civil o procediment penal:</strong> defensa en delictes contra la seguretat viària, alcoholèmia o lesions per imprudència.",
               ],
             },
           ],
@@ -708,7 +708,7 @@ export const SPECIALTIES_PART_3 = [
             },
             {
               q: "Puc escollir un advocat independent encara que la meva asseguradora m'ofereixi el seu?",
-              a: "Sí. La Llei del Contracte d'Assegurança reconeix la lliure elecció d'advocat dins la garantia de defensa jurídica de la teva pòlissa. La teva pròpia companyia cobrirà els nostres honoraris fins al límit contractat (habitualment entre 600 € i 3.000 €).",
+              a: "Sí. La Llei del Contracte d'Assegurança reconeix la lliure elecció d'advocat dins la garantia de defensa jurídica de la teva pòlissa. La teva pròpia companyia pot cobrir els honoraris fins al límit contractat a la pòlissa, que revisem amb tu abans de començar.",
             },
             {
               q: "Tinc dret a indemnització si viatjava com a ocupant del vehicle culpable?",
@@ -763,7 +763,7 @@ export const SPECIALTIES_PART_3 = [
           h1_2: "de Tráfico en Granollers",
           h1_3: "independientes de las aseguradoras.",
           lead:
-            "En <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) defendemos exclusivamente a las víctimas de <strong>accidentes de circulación</strong> bajo la dirección de <strong>Roger Subirana</strong>. Calculamos y reclamamos la máxima indemnización legal por días de curación, lesiones, secuelas y perjuicio económico en los Juzgados de Granollers, a menudo sin coste para ti gracias a la defensa jurídica de tu póliza.",
+            "En <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) defendemos exclusivamente a las víctimas de <strong>accidentes de circulación</strong> bajo la dirección de <strong>Roger Subirana</strong>. Calculamos y reclamamos la máxima indemnización legal por días de curación, lesiones, secuelas y perjuicio económico en los Juzgados de Granollers, pudiendo cubrir total o parcialmente los honorarios con la garantía de defensa jurídica de tu póliza.",
           ctaPrimary: "Reclamar mi Indemnización",
           ctaSecondary: "Preguntas frecuentes",
           asideKicker: "Máxima Indemnización Legal",
@@ -885,7 +885,7 @@ export const SPECIALTIES_PART_3 = [
             },
             {
               q: "¿Puedo elegir abogado independiente aunque mi aseguradora me ofrezca el suyo?",
-              a: "Sí. La Ley de Contrato de Seguro reconoce la libre elección de abogado dentro de la garantía de defensa jurídica de tu póliza. Tu propia compañía cubrirá nuestros honorarios hasta el límite contratado (habitualmente entre 600 € y 3.000 €).",
+              a: "Sí. La Ley de Contrato de Seguro reconoce la libre elección de abogado dentro de la garantía de defensa jurídica de tu póliza. Tu propia compañía puede cubrir los honorarios hasta el límite contratado en tu póliza, que revisamos contigo antes de empezar.",
             },
             {
               q: "¿Tengo derecho a indemnización si iba como ocupante en el coche culpable?",
@@ -940,7 +940,7 @@ export const SPECIALTIES_PART_3 = [
           h1_2: "Injury Lawyers in Granollers",
           h1_3: "independent from insurers.",
           lead:
-            "At <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) we exclusively represent victims of <strong>road traffic accidents</strong> under managing partner <strong>Roger Subirana</strong>. We calculate and claim maximum statutory compensation for recovery days, injuries, sequelae, and financial loss before the Granollers Courts—often at no out-of-pocket cost using your policy's legal defense coverage.",
+            "At <strong>ARS Advocats i Assessors</strong> (Carrer de Barcelona, 7, 1r, Granollers) we exclusively represent victims of <strong>road traffic accidents</strong> under managing partner <strong>Roger Subirana</strong>. We calculate and claim maximum statutory compensation for recovery days, injuries, sequelae, and financial loss before the Granollers Courts—with legal fees often covered in whole or in part by your policy's legal defense clause.",
           ctaPrimary: "Claim My Compensation",
           ctaSecondary: "Frequently Asked Questions",
           asideKicker: "Maximum Statutory Compensation",
@@ -1062,7 +1062,7 @@ export const SPECIALTIES_PART_3 = [
             },
             {
               q: "Can I choose an independent lawyer even if my insurer offers their own?",
-              a: "Yes. Under Spain's Insurance Contract Act, your policy's legal defense clause guarantees freedom to choose your own lawyer. Your insurer typically covers our fees up to your policy limit (commonly €600 to €3,000).",
+              a: "Yes. Under Spain's Insurance Contract Act, your policy's legal defense clause guarantees freedom to choose your own lawyer. Your insurer can reimburse legal fees up to your policy's contractual limit, which we review with you before starting.",
             },
             {
               q: "Can passengers claim compensation if their own driver was at fault?",
@@ -1154,7 +1154,7 @@ export const SPECIALTIES_PART_3 = [
           kicker: "ÀREES D'ACTUACIÓ EN DRET BANCARI",
           title: "Reclamacions bancàries i defensa financera per a particulars i empreses",
           subtitle:
-            "Auditem gratuïtament la viabilitat documental del teu contracte de targeta, préstec o escriptura d'hipoteca abans d'iniciar la reclamació.",
+            "Auditem documentalment la viabilitat del teu contracte de targeta, préstec o escriptura d'hipoteca abans d'iniciar la reclamació.",
           pillars: [
             {
               id: "revolving-usura",
