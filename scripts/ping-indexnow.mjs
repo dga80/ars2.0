@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Notifies Bing / IndexNow immediately of all 24 canonical URLs + llms.txt + sitemap.xml on www.arsadvocats.com.
+ * Notifies Bing / IndexNow immediately of all 33 canonical URLs + llms.txt + sitemap.xml on www.arsadvocats.com.
  * Usage: node scripts/ping-indexnow.mjs
  */
 
@@ -33,6 +33,15 @@ const URL_LIST = [
   `https://${HOST}/advocat-civil-reclamacions-granollers/`,
   `https://${HOST}/es/abogado-civil-reclamaciones-granollers/`,
   `https://${HOST}/en/civil-litigation-claims-lawyer-granollers/`,
+  `https://${HOST}/advocat-llei-segona-oportunitat-granollers/`,
+  `https://${HOST}/es/abogado-ley-segunda-oportunidad-granollers/`,
+  `https://${HOST}/en/second-chance-law-debt-relief-lawyer-granollers/`,
+  `https://${HOST}/advocat-accidents-transit-granollers/`,
+  `https://${HOST}/es/abogado-accidentes-trafico-granollers/`,
+  `https://${HOST}/en/traffic-accident-injury-lawyer-granollers/`,
+  `https://${HOST}/advocat-dret-bancari-hipoteques-granollers/`,
+  `https://${HOST}/es/abogado-derecho-bancario-hipotecas-granollers/`,
+  `https://${HOST}/en/banking-mortgage-claims-lawyer-granollers/`,
   `https://${HOST}/llms.txt`,
   `https://${HOST}/sitemap.xml`,
 ];
