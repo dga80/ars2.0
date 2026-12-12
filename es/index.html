@@ -101,6 +101,19 @@
           "es",
           "en"
         ],
+        "knowsAbout": [
+          "Código Civil de Cataluña",
+          "Derecho Matrimonial y de Familia",
+          "Sucesiones y Herencias",
+          "Derecho Laboral y Seguridad Social",
+          "Derecho Penal y Defensa Judicial",
+          "Derecho Inmobiliario y Desahucios",
+          "Derecho Mercantil y Societario",
+          "Ley de la Segunda Oportunidad (EPI)",
+          "Accidentes de Tráfico",
+          "Derecho Bancario y Cláusulas Abusivas",
+          "Derecho Civil y Reclamaciones"
+        ],
         "contactPoint": [
           {
             "@type": "ContactPoint",
@@ -279,7 +292,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Derecho Bancario y Cláusulas Abusivas",
-                "url": "https://www.arsadvocats.com/es/abogado-civil-reclamaciones-granollers/#derecho-bancario",
+                "url": "https://www.arsadvocats.com/es/abogado-derecho-bancario-hipotecas-granollers/",
                 "description": "Defensa frente a abusos bancarios: cláusula suelo, gastos de formalización de hipoteca, comisiones indebidas, tarjetas revolving y ejecuciones hipotecarias."
               }
             },
@@ -315,7 +328,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Accidentes de Tráfico",
-                "url": "https://www.arsadvocats.com/es/abogado-civil-reclamaciones-granollers/#accidentes-trafico",
+                "url": "https://www.arsadvocats.com/es/abogado-accidentes-trafico-granollers/",
                 "description": "Defensa de los derechos de las víctimas de accidentes de tráfico. Valoración del daño según el baremo médico legal y reclamación de la indemnización correspondiente por daños materiales, lesiones y secuelas."
               }
             },
@@ -351,7 +364,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Concursos y Ley de Segunda Oportunidad",
-                "url": "https://www.arsadvocats.com/es/abogado-mercantil-segunda-oportunidad-granollers/#segunda-oportunidad",
+                "url": "https://www.arsadvocats.com/es/abogado-ley-segunda-oportunidad-granollers/",
                 "description": "Reestructuración de deudas e insolvencias para pymes y autónomos. Aplicación de la Ley de la Segunda Oportunidad para la exoneración del pasivo insatisfecho (cancelación de deudas)."
               }
             }
@@ -520,7 +533,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../styles.css?v=36">
+  <link rel="stylesheet" href="../styles.css?v=37">
   <link rel="stylesheet" href="../chatbot.css?v=3">
 </head>
 <body data-lang="es">
@@ -535,7 +548,7 @@
         </a>
       </div>
       <div class="top-bar-right">
-        <div class="lang-switcher" aria-label="Canvi d'idioma">
+        <div class="lang-switcher" aria-label="Cambio de idioma">
           <a href="../" class="lang-btn" data-switch-lang="ca" hreflang="ca">CAT</a>
           <span class="lang-divider" aria-hidden="true">/</span>
           <a href="./" class="lang-btn active" data-switch-lang="es" hreflang="es">ESP</a>
@@ -549,7 +562,7 @@
   <!-- Header / Navigation Bar -->
   <header class="header" id="mainHeader">
     <div class="container header-container">
-      <a href="#" class="brand-link" aria-label="ARS Advocats inici">
+      <a href="#" class="brand-link" aria-label="ARS Advocats inicio">
         <div class="nav-logo-wrap">
           <picture>
             <source type="image/webp" srcset="../assets/images/logo.webp">
@@ -559,16 +572,34 @@
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="desktop-nav" aria-label="Navegació principal">
+      <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#presentacio" class="nav-item" data-i18n="nav_presentation">Presentación</a>
-        <a href="#especialitats" class="nav-item" data-i18n="nav_specialties">Especialidades</a>
+        <div class="nav-dropdown">
+          <a href="#especialitats" class="nav-item nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span data-i18n="nav_specialties">Especialidades</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </a>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="abogado-familia-divorcios-granollers/" class="nav-dropdown-item" data-spec-link="familia" data-i18n="nav_spec_familia" role="menuitem">Derecho Matrimonial y de Familia</a>
+            <a href="abogado-herencias-sucesiones-granollers/" class="nav-dropdown-item" data-spec-link="herencies" data-i18n="nav_spec_herencies" role="menuitem">Sucesiones, Testamentos y Herencias</a>
+            <a href="abogado-laboralista-granollers/" class="nav-dropdown-item" data-spec-link="laboral" data-i18n="nav_spec_laboral" role="menuitem">Derecho Laboral y Seguridad Social</a>
+            <a href="abogado-penalista-granollers/" class="nav-dropdown-item" data-spec-link="penal" data-i18n="nav_spec_penal" role="menuitem">Derecho Penal y Defensa Judicial</a>
+            <a href="abogado-inmobiliario-desahucios-granollers/" class="nav-dropdown-item" data-spec-link="immobiliari" data-i18n="nav_spec_immobiliari" role="menuitem">Derecho Inmobiliario y Desahucios</a>
+            <a href="abogado-mercantil-segunda-oportunidad-granollers/" class="nav-dropdown-item" data-spec-link="mercantil" data-i18n="nav_spec_mercantil" role="menuitem">Derecho Mercantil y Societario</a>
+            <a href="abogado-ley-segunda-oportunidad-granollers/" class="nav-dropdown-item" data-spec-link="segona-oportunitat" data-i18n="nav_spec_segona" role="menuitem">Ley de la Segunda Oportunidad</a>
+            <a href="abogado-civil-reclamaciones-granollers/" class="nav-dropdown-item" data-spec-link="civil" data-i18n="nav_spec_civil" role="menuitem">Derecho Civil, Contratos e Impagos</a>
+            <a href="abogado-derecho-bancario-hipotecas-granollers/" class="nav-dropdown-item" data-spec-link="dret-bancari" data-i18n="nav_spec_bancari" role="menuitem">Derecho Bancario e Hipotecas</a>
+            <a href="abogado-accidentes-trafico-granollers/" class="nav-dropdown-item" data-spec-link="accidents-transit" data-i18n="nav_spec_accidents" role="menuitem">Accidentes de Tráfico</a>
+            <a href="#especialitats" class="nav-dropdown-item nav-dropdown-all" data-i18n="nav_spec_all" role="menuitem">Todas las especialidades</a>
+          </div>
+        </div>
         <a href="#equip" class="nav-item" data-i18n="nav_team">El Equipo</a>
         <a href="#valors" class="nav-item" data-i18n="nav_values">Filosofía</a>
         <a href="#contacte" class="nav-item" data-i18n="nav_contact">Contacto</a>
       </nav>
 
       <div class="header-actions">        <a href="#contacte" class="btn btn-primary btn-sm" data-i18n="nav_cta">Pedir Cita</a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Menú de navegació" aria-expanded="false">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menú de navegación" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -588,7 +619,7 @@
           <img src="../assets/images/logo.png" alt="ARS Advocats i Assessors" class="brand-logo" width="569" height="206" decoding="async">
         </picture>
       </div>
-      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Tancar menú">
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -598,7 +629,25 @@
     <div class="mobile-menu-inner">
       <nav class="mobile-nav">
         <a href="#presentacio" class="mobile-nav-item" data-i18n="nav_presentation">Presentación</a>
-        <a href="#especialitats" class="mobile-nav-item" data-i18n="nav_specialties">Especialidades</a>
+        <div class="mobile-nav-accordion">
+          <button type="button" class="mobile-nav-item mobile-nav-acc-btn" aria-expanded="false">
+            <span data-i18n="nav_specialties">Especialidades</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-nav-sublist">
+            <a href="#especialitats" class="mobile-nav-subitem mobile-nav-suball" data-i18n="nav_spec_all">Todas las especialidades</a>
+            <a href="abogado-familia-divorcios-granollers/" class="mobile-nav-subitem" data-spec-link="familia" data-i18n="nav_spec_familia">Derecho Matrimonial y de Familia</a>
+            <a href="abogado-herencias-sucesiones-granollers/" class="mobile-nav-subitem" data-spec-link="herencies" data-i18n="nav_spec_herencies">Sucesiones, Testamentos y Herencias</a>
+            <a href="abogado-laboralista-granollers/" class="mobile-nav-subitem" data-spec-link="laboral" data-i18n="nav_spec_laboral">Derecho Laboral y Seguridad Social</a>
+            <a href="abogado-penalista-granollers/" class="mobile-nav-subitem" data-spec-link="penal" data-i18n="nav_spec_penal">Derecho Penal y Defensa Judicial</a>
+            <a href="abogado-inmobiliario-desahucios-granollers/" class="mobile-nav-subitem" data-spec-link="immobiliari" data-i18n="nav_spec_immobiliari">Derecho Inmobiliario y Desahucios</a>
+            <a href="abogado-mercantil-segunda-oportunidad-granollers/" class="mobile-nav-subitem" data-spec-link="mercantil" data-i18n="nav_spec_mercantil">Derecho Mercantil y Societario</a>
+            <a href="abogado-ley-segunda-oportunidad-granollers/" class="mobile-nav-subitem" data-spec-link="segona-oportunitat" data-i18n="nav_spec_segona">Ley de la Segunda Oportunidad</a>
+            <a href="abogado-civil-reclamaciones-granollers/" class="mobile-nav-subitem" data-spec-link="civil" data-i18n="nav_spec_civil">Derecho Civil, Contratos e Impagos</a>
+            <a href="abogado-derecho-bancario-hipotecas-granollers/" class="mobile-nav-subitem" data-spec-link="dret-bancari" data-i18n="nav_spec_bancari">Derecho Bancario e Hipotecas</a>
+            <a href="abogado-accidentes-trafico-granollers/" class="mobile-nav-subitem" data-spec-link="accidents-transit" data-i18n="nav_spec_accidents">Accidentes de Tráfico</a>
+          </div>
+        </div>
         <a href="#equip" class="mobile-nav-item" data-i18n="nav_team">El Equipo</a>
         <a href="#valors" class="mobile-nav-item" data-i18n="nav_values">Filosofía</a>
         <a href="#contacte" class="mobile-nav-item" data-i18n="nav_contact">Contacto</a>
@@ -742,7 +791,7 @@
         <p class="section-desc" data-i18n="spec_subtitle">Nos dedicamos a atender y resolver de forma eficaz, coherente y ética cualquier conflicto o necesidad legal que planteen particulares, familias y sociedades mercantiles.</p>
 
         <!-- Category Filters -->
-        <div class="filter-pills" role="tablist" aria-label="Filtre per especialitats jurídiques">
+        <div class="filter-pills" role="tablist" aria-label="Filtro por especialidades jurídicas">
           <button class="pill active" role="tab" aria-selected="true" data-filter="all" data-i18n="filter_all">Todas las áreas</button>
           <button class="pill" role="tab" aria-selected="false" data-filter="civil" data-i18n="filter_civil">Civil y Familia</button>
           <button class="pill" role="tab" aria-selected="false" data-filter="empresa" data-i18n="filter_business">Mercantil y Empresa</button>
@@ -765,7 +814,7 @@
             <span data-i18n="sp_1_t1">Divorcios</span><span data-i18n="sp_1_t2">Custodia</span><span data-i18n="sp_1_t3">Pensiones</span>
           </div>
           <a href="abogado-familia-divorcios-granollers/" class="spec-card-link" data-spec-link="1">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_1_cta">Abogados de familia y divorcios</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -782,7 +831,7 @@
             <span data-i18n="sp_2_t1">Herencias</span><span data-i18n="sp_2_t2">Testamentos</span><span data-i18n="sp_2_t3">Legítima</span>
           </div>
           <a href="abogado-herencias-sucesiones-granollers/" class="spec-card-link" data-spec-link="2">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_2_cta">Abogados de herencias y testamentos</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -799,7 +848,7 @@
             <span data-i18n="sp_3_t1">Desahucios</span><span data-i18n="sp_3_t2">Alquileres</span><span data-i18n="sp_3_t3">Recuperación</span>
           </div>
           <a href="abogado-inmobiliario-desahucios-granollers/" class="spec-card-link" data-spec-link="3">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_3_cta">Abogados de desahucios y alquileres</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -816,7 +865,7 @@
             <span data-i18n="sp_4_t1">Contratación</span><span data-i18n="sp_4_t2">Incumplimientos</span><span data-i18n="sp_4_t3">Vicios ocultos</span>
           </div>
           <a href="abogado-civil-reclamaciones-granollers/" class="spec-card-link" data-spec-link="4">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_4_cta">Abogados de contratos civiles</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -833,7 +882,7 @@
             <span data-i18n="sp_5_t1">Impagos</span><span data-i18n="sp_5_t2">Monitorios</span><span data-i18n="sp_5_t3">Embargos</span>
           </div>
           <a href="abogado-civil-reclamaciones-granollers/#reclamaciones-cantidad" class="spec-card-link" data-spec-link="5">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_5_cta">Reclamaciones de cantidad y monitorios</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -850,7 +899,7 @@
             <span data-i18n="sp_6_t1">Propiedad Horizontal</span><span data-i18n="sp_6_t2">Impugnación de acuerdos</span><span data-i18n="sp_6_t3">Defectos constructivos</span>
           </div>
           <a href="abogado-inmobiliario-desahucios-granollers/#comunidades-propietarios" class="spec-card-link" data-spec-link="6">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_6_cta">Abogados comunidades de propietarios</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -866,8 +915,8 @@
           <div class="spec-tags">
             <span data-i18n="sp_7_t1">Cláusula Suelo</span><span data-i18n="sp_7_t2">Revolving</span><span data-i18n="sp_7_t3">Hipotecas</span>
           </div>
-          <a href="abogado-civil-reclamaciones-granollers/#derecho-bancario" class="spec-card-link" data-spec-link="7">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+          <a href="abogado-derecho-bancario-hipotecas-granollers/" class="spec-card-link" data-spec-link="7">
+            <span data-i18n="sp_7_cta">Abogados derecho bancario y revolving</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -884,7 +933,7 @@
             <span data-i18n="sp_8_t1">Asistencia al detenido</span><span data-i18n="sp_8_t2">Juicios Penales</span><span data-i18n="sp_8_t3">Recursos</span>
           </div>
           <a href="abogado-penalista-granollers/" class="spec-card-link" data-spec-link="8">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_8_cta">Abogados penalistas y defensa 24h</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -901,7 +950,7 @@
             <span data-i18n="sp_9_t1">Protección</span><span data-i18n="sp_9_t2">Alejamiento</span><span data-i18n="sp_9_t3">Orden de protección</span>
           </div>
           <a href="abogado-penalista-granollers/#violencia-genero" class="spec-card-link" data-spec-link="9">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_9_cta">Abogados violencia de género</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -918,7 +967,7 @@
             <span data-i18n="sp_10_t1">Compliance</span><span data-i18n="sp_10_t2">Delitos Societarios</span><span data-i18n="sp_10_t3">Prevención</span>
           </div>
           <a href="abogado-penalista-granollers/#compliance-penal" class="spec-card-link" data-spec-link="10">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_10_cta">Abogados compliance y derecho económico</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -934,8 +983,8 @@
           <div class="spec-tags">
             <span data-i18n="sp_11_t1">Indemnizaciones</span><span data-i18n="sp_11_t2">Aseguradoras</span><span data-i18n="sp_11_t3">Secuelas</span>
           </div>
-          <a href="abogado-civil-reclamaciones-granollers/#accidentes-trafico" class="spec-card-link" data-spec-link="11">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+          <a href="abogado-accidentes-trafico-granollers/" class="spec-card-link" data-spec-link="11">
+            <span data-i18n="sp_11_cta">Abogados accidentes de tráfico</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -952,7 +1001,7 @@
             <span data-i18n="sp_12_t1">Despidos</span><span data-i18n="sp_12_t2">Salarios</span><span data-i18n="sp_12_t3">CMAC</span>
           </div>
           <a href="abogado-laboralista-granollers/" class="spec-card-link" data-spec-link="12">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_12_cta">Abogados laboralistas y despidos</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -969,7 +1018,7 @@
             <span data-i18n="sp_13_t1">Incapacidad Permanente</span><span data-i18n="sp_13_t2">INSS</span><span data-i18n="sp_13_t3">Impugnaciones</span>
           </div>
           <a href="abogado-laboralista-granollers/#incapacidades" class="spec-card-link" data-spec-link="13">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_13_cta">Abogados incapacidades laborales INSS</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -986,7 +1035,7 @@
             <span data-i18n="sp_14_t1">Pactos de Socios</span><span data-i18n="sp_14_t2">Fusiones</span><span data-i18n="sp_14_t3">Societario</span>
           </div>
           <a href="abogado-mercantil-segunda-oportunidad-granollers/" class="spec-card-link" data-spec-link="14">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+            <span data-i18n="sp_14_cta">Abogados mercantiles y societarios</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -1002,8 +1051,8 @@
           <div class="spec-tags">
             <span data-i18n="sp_15_t1">Segunda Oportunidad</span><span data-i18n="sp_15_t2">Concursos</span><span data-i18n="sp_15_t3">Exoneración de deudas</span>
           </div>
-          <a href="abogado-mercantil-segunda-oportunidad-granollers/#segunda-oportunidad" class="spec-card-link" data-spec-link="15">
-            <span data-i18n="spec_labor_more">Ver especialidad</span>
+          <a href="abogado-ley-segunda-oportunidad-granollers/" class="spec-card-link" data-spec-link="15">
+            <span data-i18n="sp_15_cta">Abogados Ley Segunda Oportunidad</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -1157,7 +1206,7 @@
             <div class="reviews-rating-row">
               <span class="reviews-rating-score">4,9</span>
               <span class="reviews-rating-max">/ 5</span>
-              <div class="reviews-stars" aria-label="4,9 sobre 5 estrelles">
+              <div class="reviews-stars" aria-label="4,9 sobre 5 estrellas">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1179,7 +1228,7 @@
               <h3 class="review-author">Xavier De Grandes</h3>
               <div class="review-meta" data-i18n="review_1_date">Hace 7 meses · Google</div>
             </div>
-            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+            <div class="reviews-stars" aria-label="5 de 5 estrellas">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1198,7 +1247,7 @@
               <h3 class="review-author">ALI ASHOUR AL-AQAD</h3>
               <div class="review-meta" data-i18n="review_2_date">Hace 8 meses · Google</div>
             </div>
-            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+            <div class="reviews-stars" aria-label="5 de 5 estrellas">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1217,7 +1266,7 @@
               <h3 class="review-author">Alberto Fernandez</h3>
               <div class="review-meta" data-i18n="review_3_date">Hace 9 meses · Google</div>
             </div>
-            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+            <div class="reviews-stars" aria-label="5 de 5 estrellas">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1236,7 +1285,7 @@
               <h3 class="review-author">Virginia Rodriguez</h3>
               <div class="review-meta" data-i18n="review_4_date">Hace 11 meses · Google</div>
             </div>
-            <div class="reviews-stars" aria-label="5 de 5 estrelles">
+            <div class="reviews-stars" aria-label="5 de 5 estrellas">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1458,7 +1507,7 @@
     <div class="container footer-container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#" class="footer-logo-link" aria-label="ARS Advocats inici">
+          <a href="#" class="footer-logo-link" aria-label="ARS Advocats inicio">
             <div class="footer-logo-wrap">
               <picture>
                 <source type="image/webp" srcset="../assets/images/logo.webp">
@@ -1490,13 +1539,16 @@
         <div class="footer-links-col">
           <h4 data-i18n="f_spec_title">Especialidades</h4>
           <ul>
-            <li><a href="abogado-familia-divorcios-granollers/" data-i18n="sp_1_title" data-spec-link="1">Derecho Matrimonial y de Familia</a></li>
-            <li><a href="abogado-herencias-sucesiones-granollers/" data-i18n="sp_2_title" data-spec-link="2">Sucesiones, Testamentos y Herencias</a></li>
-            <li><a href="abogado-penalista-granollers/" data-i18n="sp_8_title" data-spec-link="8">Derecho Penal y Defensa Judicial</a></li>
-            <li><a href="abogado-mercantil-segunda-oportunidad-granollers/" data-i18n="sp_14_title" data-spec-link="14">Asesoramiento a Sociedades Mercantiles</a></li>
-            <li><a href="abogado-laboralista-granollers/" data-i18n="sp_12_title" data-spec-link="12">Derecho Laboral y Seguridad Social</a></li>
-            <li><a href="abogado-inmobiliario-desahucios-granollers/" data-i18n="sp_3_title" data-spec-link="3">Desahucios y Arrendamientos</a></li>
-            <li><a href="abogado-civil-reclamaciones-granollers/" data-i18n="sp_4_title" data-spec-link="4">Obligaciones y Contratos</a></li>
+            <li><a href="abogado-familia-divorcios-granollers/" data-i18n="nav_spec_familia" data-spec-link="familia">Derecho Matrimonial y de Familia</a></li>
+            <li><a href="abogado-herencias-sucesiones-granollers/" data-i18n="nav_spec_herencies" data-spec-link="herencies">Sucesiones, Testamentos y Herencias</a></li>
+            <li><a href="abogado-laboralista-granollers/" data-i18n="nav_spec_laboral" data-spec-link="laboral">Derecho Laboral y Seguridad Social</a></li>
+            <li><a href="abogado-penalista-granollers/" data-i18n="nav_spec_penal" data-spec-link="penal">Derecho Penal y Defensa Judicial</a></li>
+            <li><a href="abogado-inmobiliario-desahucios-granollers/" data-i18n="nav_spec_immobiliari" data-spec-link="immobiliari">Derecho Inmobiliario y Desahucios</a></li>
+            <li><a href="abogado-mercantil-segunda-oportunidad-granollers/" data-i18n="nav_spec_mercantil" data-spec-link="mercantil">Derecho Mercantil y Societario</a></li>
+            <li><a href="abogado-ley-segunda-oportunidad-granollers/" data-i18n="nav_spec_segona" data-spec-link="segona-oportunitat">Ley de la Segunda Oportunidad</a></li>
+            <li><a href="abogado-civil-reclamaciones-granollers/" data-i18n="nav_spec_civil" data-spec-link="civil">Derecho Civil, Contratos e Impagos</a></li>
+            <li><a href="abogado-derecho-bancario-hipotecas-granollers/" data-i18n="nav_spec_bancari" data-spec-link="dret-bancari">Derecho Bancario e Hipotecas</a></li>
+            <li><a href="abogado-accidentes-trafico-granollers/" data-i18n="nav_spec_accidents" data-spec-link="accidents-transit">Accidentes de Tráfico</a></li>
           </ul>
         </div>
 
@@ -1533,7 +1585,7 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <h3 id="modalTitle">Información Legal</h3>
-        <button class="modal-close" id="modalClose" aria-label="Tancar finestra informativa">&times;</button>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar ventana informativa">&times;</button>
       </div>
       <div class="modal-body" id="modalBody">
         <!-- Content injected dynamically -->
@@ -1547,7 +1599,7 @@
   </a>
 
   <!-- Main JavaScript File -->
-  <script src="../app.js?v=44" defer></script>
+  <script src="../app.js?v=45" defer></script>
   <script src="../chatbot.js?v=6" defer></script>
 </body>
 </html>

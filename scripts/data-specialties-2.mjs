@@ -23,7 +23,7 @@ export const SPECIALTIES_PART_2 = [
     pillarIcons: ['home', 'building', 'file', 'scale'],
     langs: {
       ca: {
-        title: "Advocats Immobiliaris i Desnonaments a Granollers | Lloguers i Comunitats | ARS Advocats",
+        title: "Advocats Immobiliaris i Desnonaments a Granollers | ARS Advocats",
         description:
           "Advocats especialistes en Dret Immobiliari, Desnonaments, Arrendaments i Comunitats de Propietaris al centre de Granollers (ARS Advocats). Recuperació d'immobles, lloguers, compravendes i propietat horitzontal.",
         keywords:
@@ -206,7 +206,7 @@ export const SPECIALTIES_PART_2 = [
       },
 
       es: {
-        title: "Abogados Inmobiliarios y Desahucios en Granollers | Alquileres | ARS Advocats",
+        title: "Abogados Inmobiliarios y Desahucios en Granollers | ARS Advocats",
         description:
           "Abogados especialistas en Derecho Inmobiliario, Desahucios, Arrendamientos y Comunidades de Propietarios en el centro de Granollers (ARS Advocats). Recuperación de viviendas, alquileres, arras y propiedad horizontal.",
         keywords:
@@ -389,7 +389,7 @@ export const SPECIALTIES_PART_2 = [
       },
 
       en: {
-        title: "Real Estate & Eviction Lawyers in Granollers (Barcelona) | Leases | ARS Advocats",
+        title: "Real Estate & Eviction Lawyers in Granollers | ARS Advocats",
         description:
           "Real estate, eviction, tenancy, and homeowners association lawyers in downtown Granollers (ARS Advocats). Property repossession, commercial & residential leases, purchase contracts, and HOA law.",
         keywords:
@@ -590,7 +590,7 @@ export const SPECIALTIES_PART_2 = [
     pillarIcons: ['building', 'scale', 'file', 'shield'],
     langs: {
       ca: {
-        title: "Advocats Mercantils i Llei de Segona Oportunitat a Granollers | ARS Advocats",
+        title: "Advocats Mercantils i d'Empreses a Granollers | ARS Advocats",
         description:
           "Advocats especialistes en Dret Mercantil, Societari, Concursos i Llei de la Segona Oportunitat al centre de Granollers (ARS Advocats). Assessorament a empreses, pactes de socis i cancel·lació de deutes.",
         keywords:
@@ -773,7 +773,7 @@ export const SPECIALTIES_PART_2 = [
       },
 
       es: {
-        title: "Abogados Mercantiles y Ley de Segunda Oportunidad en Granollers | ARS Advocats",
+        title: "Abogados Mercantiles y de Empresas en Granollers | ARS Advocats",
         description:
           "Abogados especialistas en Derecho Mercantil, Societario, Concursos y Ley de la Segunda Oportunidad en el centro de Granollers (ARS Advocats). Asesoramiento a empresas, pactos de socios y cancelación de deudas.",
         keywords:
@@ -956,7 +956,7 @@ export const SPECIALTIES_PART_2 = [
       },
 
       en: {
-        title: "Corporate & Second Chance Law Lawyers in Granollers (Barcelona) | ARS Advocats",
+        title: "Corporate & Commercial Lawyers in Granollers | ARS Advocats",
         description:
           "Corporate, commercial, insolvency, and Second Chance Law lawyers in downtown Granollers (ARS Advocats). Company formation, shareholder agreements, bankruptcy, and personal debt discharge (EPI).",
         keywords:
@@ -1157,7 +1157,7 @@ export const SPECIALTIES_PART_2 = [
     pillarIcons: ['edit', 'dollar', 'chart', 'layers'],
     langs: {
       ca: {
-        title: "Advocats de Dret Civil i Reclamacions a Granollers | Contractes i Accidents | ARS Advocats",
+        title: "Advocats Civils, Contractes i Impagats Granollers | ARS Advocats",
         description:
           "Advocats especialistes en Dret Civil, Contractes, Reclamacions de Quantitat (Monitoris), Dret Bancari i Accidents de Trànsit al centre de Granollers (ARS Advocats).",
         keywords:
@@ -1340,7 +1340,7 @@ export const SPECIALTIES_PART_2 = [
       },
 
       es: {
-        title: "Abogados de Derecho Civil y Reclamaciones en Granollers | Contratos | ARS Advocats",
+        title: "Abogados Civiles, Contratos e Impagos Granollers | ARS Advocats",
         description:
           "Abogados especialistas en Derecho Civil, Contratos, Reclamaciones de Cantidad (Monitorios), Derecho Bancario y Accidentes de Tráfico en el centro de Granollers (ARS Advocats).",
         keywords:
@@ -1523,7 +1523,7 @@ export const SPECIALTIES_PART_2 = [
       },
 
       en: {
-        title: "Civil Litigation, Contracts & Claims Lawyers in Granollers | ARS Advocats",
+        title: "Civil Litigation & Claims Lawyers in Granollers | ARS Advocats",
         description:
           "Civil litigation, contracts, debt collection (monitorio), banking law, and traffic accident lawyers in downtown Granollers (ARS Advocats).",
         keywords:

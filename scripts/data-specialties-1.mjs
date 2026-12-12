@@ -23,7 +23,7 @@ export const SPECIALTIES_PART_1 = [
     pillarIcons: ['users', 'file', 'shield', 'scale'],
     langs: {
       ca: {
-        title: "Advocats de Família i Divorcis a Granollers | Custòdia i Convenis | ARS Advocats",
+        title: "Advocats de Família i Divorcis a Granollers | ARS Advocats",
         description:
           "Advocats especialistes en Dret Matrimonial i de Família al centre de Granollers (ARS Advocats). Divorcis de mutu acord i contenciosos, guarda i custòdia, pla de parentalitat, pensions i parelles estables.",
         keywords:
@@ -178,7 +178,7 @@ export const SPECIALTIES_PART_1 = [
             {
               q: "Els drets en una ruptura de parella estable (de fet) són iguals que en un matrimoni?",
               a:
-                "A Catalunya, Pel que fa als fills comuns (guarda i custòdia, pla de parentalitat, pensió d'aliments i ús de l'habitatge familiar per raó dels fills), els drets i deures són idèntics als del matrimoni. Pel que fa a les relacions patrimonials entre els convivents, el Codi Civil de Catalunya regula requisits específics d'acreditació de la parella estable (convivència de 2 anys, fill comú o escriptura pública) i terminis propis per reclamar prestacions o compensacions.",
+                "A Catalunya, pel que fa als fills comuns (guarda i custòdia, pla de parentalitat, pensió d'aliments i ús de l'habitatge familiar per raó dels fills), els drets i deures són idèntics als del matrimoni. Pel que fa a les relacions patrimonials entre els convivents, el Codi Civil de Catalunya regula requisits específics d'acreditació de la parella estable (convivència de 2 anys, fill comú o escriptura pública) i terminis propis per reclamar prestacions o compensacions.",
             },
           ],
           disclaimer:
@@ -206,7 +206,7 @@ export const SPECIALTIES_PART_1 = [
       },
 
       es: {
-        title: "Abogados de Familia y Divorcios en Granollers | Custodia | ARS Advocats",
+        title: "Abogados de Familia y Divorcios en Granollers | ARS Advocats",
         description:
           "Abogados especialistas en Derecho Matrimonial y de Familia en el centro de Granollers (ARS Advocats). Divorcios de mutuo acuerdo y contenciosos, guarda y custodia, convenio regulador y pensiones.",
         keywords:
@@ -389,7 +389,7 @@ export const SPECIALTIES_PART_1 = [
       },
 
       en: {
-        title: "Family & Divorce Lawyers in Granollers (Barcelona) | Custody | ARS Advocats",
+        title: "Family & Divorce Lawyers in Granollers | ARS Advocats",
         description:
           "Family and matrimonial lawyers in downtown Granollers (ARS Advocats). Consensual and contested divorces, child custody, parenting plans, alimony, and property division under Catalan Civil Law.",
         keywords:
@@ -590,7 +590,7 @@ export const SPECIALTIES_PART_1 = [
     pillarIcons: ['file', 'scale', 'building', 'shield'],
     langs: {
       ca: {
-        title: "Advocats d'Herències i Successions a Granollers | Legítima | ARS Advocats",
+        title: "Advocats d'Herències i Successions a Granollers | ARS Advocats",
         description:
           "Advocats especialistes en Herències, Testaments i Successions al centre de Granollers (ARS Advocats). Tramitació i acceptació d'herències, reclamació de la legítima catalana, pactes successoris i litigació.",
         keywords:
@@ -773,7 +773,7 @@ export const SPECIALTIES_PART_1 = [
       },
 
       es: {
-        title: "Abogados de Herencias y Sucesiones en Granollers | Legítima | ARS Advocats",
+        title: "Abogados de Herencias y Sucesiones en Granollers | ARS Advocats",
         description:
           "Abogados especialistas en Herencias, Testamentos y Sucesiones en el centro de Granollers (ARS Advocats). Tramitación de herencias, reclamación de legítima catalana, pactos sucesorios y división judicial.",
         keywords:
@@ -956,7 +956,7 @@ export const SPECIALTIES_PART_1 = [
       },
 
       en: {
-        title: "Inheritance & Wills Lawyers in Granollers (Barcelona) | Probate | ARS Advocats",
+        title: "Inheritance & Wills Lawyers in Granollers | ARS Advocats",
         description:
           "Inheritance, probate, and estate planning lawyers in downtown Granollers (ARS Advocats). Wills, probate administration, Catalan forced heirship (legítima), succession pacts, and contested estates.",
         keywords:
@@ -1157,7 +1157,7 @@ export const SPECIALTIES_PART_1 = [
     pillarIcons: ['clock', 'shield', 'activity', 'scale'],
     langs: {
       ca: {
-        title: "Advocats Penalistes a Granollers | Defensa Penal i Compliance | ARS Advocats",
+        title: "Advocats Penalistes a Granollers | Defensa 24h | ARS Advocats",
         description:
           "Advocats penalistes al centre de Granollers (ARS Advocats). Assistència al detingut, defensa penal i acusació particular, judicis ràpids, violència de gènere, delictes econòmics i Corporate Compliance.",
         keywords:
@@ -1340,7 +1340,7 @@ export const SPECIALTIES_PART_1 = [
       },
 
       es: {
-        title: "Abogados Penalistas en Granollers | Defensa Penal y Compliance | ARS Advocats",
+        title: "Abogados Penalistas en Granollers | Defensa 24h | ARS Advocats",
         description:
           "Abogados penalistas en el centro de Granollers (ARS Advocats). Asistencia al detenido, defensa penal y acusación particular, juicios rápidos, violencia de género, delitos económicos y Corporate Compliance.",
         keywords:
@@ -1523,7 +1523,7 @@ export const SPECIALTIES_PART_1 = [
       },
 
       en: {
-        title: "Criminal Defense Lawyers in Granollers (Barcelona) | Compliance | ARS Advocats",
+        title: "Criminal Defense Lawyers in Granollers | ARS Advocats",
         description:
           "Criminal defense lawyers in downtown Granollers (ARS Advocats). Detainee assistance, criminal trials, private prosecution, fast-track trials, gender violence, white-collar crime, and Corporate Compliance.",
         keywords:

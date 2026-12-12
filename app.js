@@ -209,7 +209,33 @@ const translations = {
     sp_13_t1: "Incapacitat Permanent", sp_13_t2: "INSS", sp_13_t3: "Impugnacions",
     sp_14_t1: "Pactes de Socis", sp_14_t2: "Fusions", sp_14_t3: "Societari",
     sp_15_t1: "Segona Oportunitat", sp_15_t2: "Concursos", sp_15_t3: "Exoneració de deutes",
-    spec_labor_more: "Veure especialitat"
+    spec_labor_more: "Veure especialitat",
+    sp_1_cta: "Advocats de família i divorcis",
+    sp_2_cta: "Advocats d'herències i testaments",
+    sp_3_cta: "Advocats de desnonaments i lloguers",
+    sp_4_cta: "Advocats de contractes civils",
+    sp_5_cta: "Reclamacions de quantitat i monitoris",
+    sp_6_cta: "Advocats comunitats de propietaris",
+    sp_7_cta: "Advocats dret bancari i revolving",
+    sp_8_cta: "Advocats penalistes i defensa 24h",
+    sp_9_cta: "Advocats violència de gènere",
+    sp_10_cta: "Advocats compliance i dret econòmic",
+    sp_11_cta: "Advocats accidents de trànsit",
+    sp_12_cta: "Advocats laboralistes i acomiadaments",
+    sp_13_cta: "Advocats incapacitats laborals INSS",
+    sp_14_cta: "Advocats mercantils i societaris",
+    sp_15_cta: "Advocats Llei Segona Oportunitat",
+    nav_spec_familia: "Dret Matrimonial i de Família",
+    nav_spec_herencies: "Successions, Testaments i Herències",
+    nav_spec_laboral: "Dret Laboral i Seguretat Social",
+    nav_spec_penal: "Dret Penal i Defensa Judicial",
+    nav_spec_immobiliari: "Dret Immobiliari i Desnonaments",
+    nav_spec_mercantil: "Dret Mercantil i Societari",
+    nav_spec_segona: "Llei de la Segona Oportunitat",
+    nav_spec_civil: "Dret Civil, Contractes i Impagats",
+    nav_spec_bancari: "Dret Bancari i Hipoteques",
+    nav_spec_accidents: "Accidents de Trànsit",
+    nav_spec_all: "Totes les especialitats"
   },
   es: {
     top_address: "Carrer de Barcelona, 7, 1º, Granollers",
@@ -410,7 +436,33 @@ const translations = {
     sp_13_t1: "Incapacidad Permanente", sp_13_t2: "INSS", sp_13_t3: "Impugnaciones",
     sp_14_t1: "Pactos de Socios", sp_14_t2: "Fusiones", sp_14_t3: "Societario",
     sp_15_t1: "Segunda Oportunidad", sp_15_t2: "Concursos", sp_15_t3: "Exoneración de deudas",
-    spec_labor_more: "Ver especialidad"
+    spec_labor_more: "Ver especialidad",
+    sp_1_cta: "Abogados de familia y divorcios",
+    sp_2_cta: "Abogados de herencias y testamentos",
+    sp_3_cta: "Abogados de desahucios y alquileres",
+    sp_4_cta: "Abogados de contratos civiles",
+    sp_5_cta: "Reclamaciones de cantidad y monitorios",
+    sp_6_cta: "Abogados comunidades de propietarios",
+    sp_7_cta: "Abogados derecho bancario y revolving",
+    sp_8_cta: "Abogados penalistas y defensa 24h",
+    sp_9_cta: "Abogados violencia de género",
+    sp_10_cta: "Abogados compliance y derecho económico",
+    sp_11_cta: "Abogados accidentes de tráfico",
+    sp_12_cta: "Abogados laboralistas y despidos",
+    sp_13_cta: "Abogados incapacidades laborales INSS",
+    sp_14_cta: "Abogados mercantiles y societarios",
+    sp_15_cta: "Abogados Ley Segunda Oportunidad",
+    nav_spec_familia: "Derecho Matrimonial y de Familia",
+    nav_spec_herencies: "Sucesiones, Testamentos y Herencias",
+    nav_spec_laboral: "Derecho Laboral y Seguridad Social",
+    nav_spec_penal: "Derecho Penal y Defensa Judicial",
+    nav_spec_immobiliari: "Derecho Inmobiliario y Desahucios",
+    nav_spec_mercantil: "Derecho Mercantil y Societario",
+    nav_spec_segona: "Ley de la Segunda Oportunidad",
+    nav_spec_civil: "Derecho Civil, Contratos e Impagos",
+    nav_spec_bancari: "Derecho Bancario e Hipotecas",
+    nav_spec_accidents: "Accidentes de Tráfico",
+    nav_spec_all: "Todas las especialidades"
   },
   en: {
     top_address: "Carrer de Barcelona, 7, 1st Floor, Granollers",
@@ -611,7 +663,33 @@ const translations = {
     sp_13_t1: "Disability", sp_13_t2: "INSS", sp_13_t3: "Appeals",
     sp_14_t1: "Shareholders", sp_14_t2: "Mergers", sp_14_t3: "Corporate",
     sp_15_t1: "Second Chance", sp_15_t2: "Insolvency", sp_15_t3: "Debt Discharge",
-    spec_labor_more: "View specialty"
+    spec_labor_more: "View specialty",
+    sp_1_cta: "Family & divorce lawyers",
+    sp_2_cta: "Inheritance & wills lawyers",
+    sp_3_cta: "Eviction & real estate lawyers",
+    sp_4_cta: "Civil contracts lawyers",
+    sp_5_cta: "Debt recovery & payment orders",
+    sp_6_cta: "Homeowners association lawyers",
+    sp_7_cta: "Banking & revolving card lawyers",
+    sp_8_cta: "Criminal defense lawyers 24/7",
+    sp_9_cta: "Gender violence defense",
+    sp_10_cta: "Corporate crime & compliance",
+    sp_11_cta: "Traffic accident injury lawyers",
+    sp_12_cta: "Employment & dismissal lawyers",
+    sp_13_cta: "INSS disability claim lawyers",
+    sp_14_cta: "Corporate & commercial lawyers",
+    sp_15_cta: "Second Chance Law lawyers",
+    nav_spec_familia: "Family & Matrimonial Law",
+    nav_spec_herencies: "Inheritance, Wills & Estates",
+    nav_spec_laboral: "Employment & Social Security",
+    nav_spec_penal: "Criminal Law & Defense",
+    nav_spec_immobiliari: "Real Estate & Evictions",
+    nav_spec_mercantil: "Corporate & Commercial Law",
+    nav_spec_segona: "Second Chance Law (Debt Relief)",
+    nav_spec_civil: "Civil Litigation & Contracts",
+    nav_spec_bancari: "Banking & Mortgage Claims",
+    nav_spec_accidents: "Traffic Accidents & Injury Claims",
+    nav_spec_all: "All practice areas"
   }
 };
 
@@ -751,15 +829,25 @@ document.addEventListener('DOMContentLoaded', () => {
       4: 'advocat-civil-reclamacions-granollers/',
       5: 'advocat-civil-reclamacions-granollers/#reclamacions-quantitat',
       6: 'advocat-immobiliari-desnonaments-granollers/#comunitats-propietaris',
-      7: 'advocat-civil-reclamacions-granollers/#dret-bancari',
+      7: 'advocat-dret-bancari-hipoteques-granollers/',
       8: 'advocat-penalista-granollers/',
       9: 'advocat-penalista-granollers/#violencia-genere',
       10: 'advocat-penalista-granollers/#compliance-penal',
-      11: 'advocat-civil-reclamacions-granollers/#accidents-transit',
+      11: 'advocat-accidents-transit-granollers/',
       12: 'advocat-laboralista-granollers/',
       13: 'advocat-laboralista-granollers/#incapacitats',
       14: 'advocat-mercantil-segona-oportunitat-granollers/',
-      15: 'advocat-mercantil-segona-oportunitat-granollers/#segona-oportunitat'
+      15: 'advocat-llei-segona-oportunitat-granollers/',
+      familia: 'advocat-familia-divorcis-granollers/',
+      herencies: 'advocat-herencies-successions-granollers/',
+      laboral: 'advocat-laboralista-granollers/',
+      penal: 'advocat-penalista-granollers/',
+      immobiliari: 'advocat-immobiliari-desnonaments-granollers/',
+      mercantil: 'advocat-mercantil-segona-oportunitat-granollers/',
+      'segona-oportunitat': 'advocat-llei-segona-oportunitat-granollers/',
+      civil: 'advocat-civil-reclamacions-granollers/',
+      'dret-bancari': 'advocat-dret-bancari-hipoteques-granollers/',
+      'accidents-transit': 'advocat-accidents-transit-granollers/'
     },
     es: {
       1: 'es/abogado-familia-divorcios-granollers/',
@@ -768,15 +856,25 @@ document.addEventListener('DOMContentLoaded', () => {
       4: 'es/abogado-civil-reclamaciones-granollers/',
       5: 'es/abogado-civil-reclamaciones-granollers/#reclamaciones-cantidad',
       6: 'es/abogado-inmobiliario-desahucios-granollers/#comunidades-propietarios',
-      7: 'es/abogado-civil-reclamaciones-granollers/#derecho-bancario',
+      7: 'es/abogado-derecho-bancario-hipotecas-granollers/',
       8: 'es/abogado-penalista-granollers/',
       9: 'es/abogado-penalista-granollers/#violencia-genero',
       10: 'es/abogado-penalista-granollers/#compliance-penal',
-      11: 'es/abogado-civil-reclamaciones-granollers/#accidentes-trafico',
+      11: 'es/abogado-accidentes-trafico-granollers/',
       12: 'es/abogado-laboralista-granollers/',
       13: 'es/abogado-laboralista-granollers/#incapacidades',
       14: 'es/abogado-mercantil-segunda-oportunidad-granollers/',
-      15: 'es/abogado-mercantil-segunda-oportunidad-granollers/#segunda-oportunidad'
+      15: 'es/abogado-ley-segunda-oportunidad-granollers/',
+      familia: 'es/abogado-familia-divorcios-granollers/',
+      herencies: 'es/abogado-herencias-sucesiones-granollers/',
+      laboral: 'es/abogado-laboralista-granollers/',
+      penal: 'es/abogado-penalista-granollers/',
+      immobiliari: 'es/abogado-inmobiliario-desahucios-granollers/',
+      mercantil: 'es/abogado-mercantil-segunda-oportunidad-granollers/',
+      'segona-oportunitat': 'es/abogado-ley-segunda-oportunidad-granollers/',
+      civil: 'es/abogado-civil-reclamaciones-granollers/',
+      'dret-bancari': 'es/abogado-derecho-bancario-hipotecas-granollers/',
+      'accidents-transit': 'es/abogado-accidentes-trafico-granollers/'
     },
     en: {
       1: 'en/family-divorce-lawyer-granollers/',
@@ -785,15 +883,25 @@ document.addEventListener('DOMContentLoaded', () => {
       4: 'en/civil-litigation-claims-lawyer-granollers/',
       5: 'en/civil-litigation-claims-lawyer-granollers/#debt-collection',
       6: 'en/real-estate-evictions-lawyer-granollers/#homeowners-associations',
-      7: 'en/civil-litigation-claims-lawyer-granollers/#banking-law',
+      7: 'en/banking-mortgage-claims-lawyer-granollers/',
       8: 'en/criminal-defense-lawyer-granollers/',
       9: 'en/criminal-defense-lawyer-granollers/#gender-violence',
       10: 'en/criminal-defense-lawyer-granollers/#corporate-compliance',
-      11: 'en/civil-litigation-claims-lawyer-granollers/#traffic-accidents',
+      11: 'en/traffic-accident-injury-lawyer-granollers/',
       12: 'en/employment-lawyer-granollers/',
       13: 'en/employment-lawyer-granollers/#disability-claims',
       14: 'en/corporate-second-chance-lawyer-granollers/',
-      15: 'en/corporate-second-chance-lawyer-granollers/#second-chance-law'
+      15: 'en/second-chance-law-debt-relief-lawyer-granollers/',
+      familia: 'en/family-divorce-lawyer-granollers/',
+      herencies: 'en/inheritance-wills-lawyer-granollers/',
+      laboral: 'en/employment-lawyer-granollers/',
+      penal: 'en/criminal-defense-lawyer-granollers/',
+      immobiliari: 'en/real-estate-evictions-lawyer-granollers/',
+      mercantil: 'en/corporate-second-chance-lawyer-granollers/',
+      'segona-oportunitat': 'en/second-chance-law-debt-relief-lawyer-granollers/',
+      civil: 'en/civil-litigation-claims-lawyer-granollers/',
+      'dret-bancari': 'en/banking-mortgage-claims-lawyer-granollers/',
+      'accidents-transit': 'en/traffic-accident-injury-lawyer-granollers/'
     }
   };
 
@@ -1052,6 +1160,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Mobile nav specialty accordion & desktop dropdown accessibility
+  document.querySelectorAll('.mobile-nav-acc-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const acc = btn.closest('.mobile-nav-accordion');
+      if (!acc) return;
+      const isOpen = acc.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+
+  document.querySelectorAll('.nav-dropdown').forEach(dd => {
+    const trigger = dd.querySelector('.nav-dropdown-trigger');
+    if (!trigger) return;
+    dd.addEventListener('mouseenter', () => trigger.setAttribute('aria-expanded', 'true'));
+    dd.addEventListener('mouseleave', () => trigger.setAttribute('aria-expanded', 'false'));
+    dd.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dd.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+    });
+  });
 
   // Practice area category filter
   const filterPills = document.querySelectorAll('.filter-pills .pill');

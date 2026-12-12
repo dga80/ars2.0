@@ -7,7 +7,7 @@
 - [Castellano](https://www.arsadvocats.com/es/): Web oficial en español
 - [English](https://www.arsadvocats.com/en/): Official website in English
 
-## Páginas Troncales de Especialidades Jurídicas (7 áreas × 3 idiomas = 21 URLs)
+## Páginas Troncales de Especialidades Jurídicas (10 áreas × 3 idiomas = 30 URLs)
 1. **Dret Laboral i Seguretat Social / Derecho Laboral e INSS / Employment & Social Security Law (Responsable: Àlex Reus)**
    - CA: https://www.arsadvocats.com/advocat-laboralista-granollers/
    - ES: https://www.arsadvocats.com/es/abogado-laboralista-granollers/
@@ -28,14 +28,26 @@
    - CA: https://www.arsadvocats.com/advocat-immobiliari-desnonaments-granollers/
    - ES: https://www.arsadvocats.com/es/abogado-inmobiliario-desahucios-granollers/
    - EN: https://www.arsadvocats.com/en/real-estate-evictions-lawyer-granollers/
-6. **Dret Mercantil, Societari i Llei de la Segona Oportunitat / Derecho Mercantil y Segunda Oportunidad / Corporate & Second Chance Law (Responsable: Àlex Reus)**
+6. **Dret Mercantil i Societari / Derecho Mercantil y Societario / Corporate & Commercial Law (Responsable: Àlex Reus)**
    - CA: https://www.arsadvocats.com/advocat-mercantil-segona-oportunitat-granollers/
    - ES: https://www.arsadvocats.com/es/abogado-mercantil-segunda-oportunidad-granollers/
    - EN: https://www.arsadvocats.com/en/corporate-second-chance-lawyer-granollers/
-7. **Dret Civil, Contractes, Reclamacions, Bancari i Accidents / Derecho Civil, Contratos, Monitorios, Bancario y Accidentes / Civil Litigation, Contracts, Banking & Personal Injury (Responsable: Roger Subirana)**
+7. **Llei de la Segona Oportunitat / Ley de la Segunda Oportunidad / Second Chance Law & Debt Relief (Responsable: Àlex Reus)**
+   - CA: https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-ley-segunda-oportunidad-granollers/
+   - EN: https://www.arsadvocats.com/en/second-chance-law-debt-relief-lawyer-granollers/
+8. **Dret Civil, Contractes i Reclamacions / Derecho Civil, Contratos y Monitorios / Civil Litigation, Contracts & Debt Recovery (Responsable: Roger Subirana)**
    - CA: https://www.arsadvocats.com/advocat-civil-reclamacions-granollers/
    - ES: https://www.arsadvocats.com/es/abogado-civil-reclamaciones-granollers/
    - EN: https://www.arsadvocats.com/en/civil-litigation-claims-lawyer-granollers/
+9. **Dret Bancari i Clàusules Abusives / Derecho Bancario e Hipotecas / Banking Law & Abusive Clauses (Responsable: Roger Subirana)**
+   - CA: https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-derecho-bancario-hipotecas-granollers/
+   - EN: https://www.arsadvocats.com/en/banking-mortgage-claims-lawyer-granollers/
+10. **Accidents de Trànsit i Indemnitzacions / Accidentes de Tráfico / Traffic Accidents & Injury Claims (Responsable: Roger Subirana)**
+   - CA: https://www.arsadvocats.com/advocat-accidents-transit-granollers/
+   - ES: https://www.arsadvocats.com/es/abogado-accidentes-trafico-granollers/
+   - EN: https://www.arsadvocats.com/en/traffic-accident-injury-lawyer-granollers/
 
 ## Datos del Despacho / Firm Overview (NAP Oficial)
 - **Nombre comercial:** ARS Advocats i Assessors

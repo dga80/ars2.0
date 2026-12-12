@@ -256,4 +256,99 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- 9. Llei de la Segona Oportunitat (CA / ES / EN) -->
+  <url>
+    <loc>https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-ley-segunda-oportunidad-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/second-chance-law-debt-relief-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.arsadvocats.com/es/abogado-ley-segunda-oportunidad-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-ley-segunda-oportunidad-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/second-chance-law-debt-relief-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.arsadvocats.com/en/second-chance-law-debt-relief-lawyer-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-ley-segunda-oportunidad-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/second-chance-law-debt-relief-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-llei-segona-oportunitat-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 10. Accidents de Trànsit (CA / ES / EN) -->
+  <url>
+    <loc>https://www.arsadvocats.com/advocat-accidents-transit-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-accidents-transit-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-accidentes-trafico-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/traffic-accident-injury-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-accidents-transit-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.arsadvocats.com/es/abogado-accidentes-trafico-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-accidents-transit-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-accidentes-trafico-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/traffic-accident-injury-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-accidents-transit-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.arsadvocats.com/en/traffic-accident-injury-lawyer-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-accidents-transit-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-accidentes-trafico-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/traffic-accident-injury-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-accidents-transit-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 11. Dret Bancari i Clàusules Abusives (CA / ES / EN) -->
+  <url>
+    <loc>https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-derecho-bancario-hipotecas-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/banking-mortgage-claims-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.arsadvocats.com/es/abogado-derecho-bancario-hipotecas-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-derecho-bancario-hipotecas-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/banking-mortgage-claims-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.arsadvocats.com/en/banking-mortgage-claims-lawyer-granollers/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.arsadvocats.com/es/abogado-derecho-bancario-hipotecas-granollers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.arsadvocats.com/en/banking-mortgage-claims-lawyer-granollers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.arsadvocats.com/advocat-dret-bancari-hipoteques-granollers/" />
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

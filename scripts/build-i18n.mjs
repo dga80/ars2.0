@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { ORG_KNOWS_ABOUT } from './nav-silos.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -58,6 +59,17 @@ const metaByLang = {
     waLabel: 'Contactar por WhatsApp',
     mapLang: 'es',
     modalTitle: 'Información Legal',
+    arias: {
+      'Canvi d\'idioma': 'Cambio de idioma',
+      'ARS Advocats inici': 'ARS Advocats inicio',
+      'Navegació principal': 'Navegación principal',
+      'Menú de navegació': 'Menú de navegación',
+      'Tancar menú': 'Cerrar menú',
+      'Filtre per especialitats jurídiques': 'Filtro por especialidades jurídicas',
+      'Tancar finestra informativa': 'Cerrar ventana informativa',
+      '4,9 sobre 5 estrelles': '4,9 sobre 5 estrellas',
+      '5 de 5 estrelles': '5 de 5 estrellas',
+    },
   },
   en: {
     url: 'https://www.arsadvocats.com/en/',
@@ -92,6 +104,17 @@ const metaByLang = {
     waLabel: 'Contact via WhatsApp',
     mapLang: 'en',
     modalTitle: 'Legal Information',
+    arias: {
+      'Canvi d\'idioma': 'Language switcher',
+      'ARS Advocats inici': 'ARS Advocats home',
+      'Navegació principal': 'Main navigation',
+      'Menú de navegació': 'Navigation menu',
+      'Tancar menú': 'Close menu',
+      'Filtre per especialitats jurídiques': 'Filter by practice area',
+      'Tancar finestra informativa': 'Close information dialog',
+      '4,9 sobre 5 estrelles': '4.9 out of 5 stars',
+      '5 de 5 estrelles': '5 out of 5 stars',
+    },
   },
 };
 
@@ -103,15 +126,25 @@ const specSubdirByLang = {
     4: 'abogado-civil-reclamaciones-granollers/',
     5: 'abogado-civil-reclamaciones-granollers/#reclamaciones-cantidad',
     6: 'abogado-inmobiliario-desahucios-granollers/#comunidades-propietarios',
-    7: 'abogado-civil-reclamaciones-granollers/#derecho-bancario',
+    7: 'abogado-derecho-bancario-hipotecas-granollers/',
     8: 'abogado-penalista-granollers/',
     9: 'abogado-penalista-granollers/#violencia-genero',
     10: 'abogado-penalista-granollers/#compliance-penal',
-    11: 'abogado-civil-reclamaciones-granollers/#accidentes-trafico',
+    11: 'abogado-accidentes-trafico-granollers/',
     12: 'abogado-laboralista-granollers/',
     13: 'abogado-laboralista-granollers/#incapacidades',
     14: 'abogado-mercantil-segunda-oportunidad-granollers/',
-    15: 'abogado-mercantil-segunda-oportunidad-granollers/#segunda-oportunidad',
+    15: 'abogado-ley-segunda-oportunidad-granollers/',
+    familia: 'abogado-familia-divorcios-granollers/',
+    herencies: 'abogado-herencias-sucesiones-granollers/',
+    laboral: 'abogado-laboralista-granollers/',
+    penal: 'abogado-penalista-granollers/',
+    immobiliari: 'abogado-inmobiliario-desahucios-granollers/',
+    mercantil: 'abogado-mercantil-segunda-oportunidad-granollers/',
+    'segona-oportunitat': 'abogado-ley-segunda-oportunidad-granollers/',
+    civil: 'abogado-civil-reclamaciones-granollers/',
+    'dret-bancari': 'abogado-derecho-bancario-hipotecas-granollers/',
+    'accidents-transit': 'abogado-accidentes-trafico-granollers/',
   },
   en: {
     1: 'family-divorce-lawyer-granollers/',
@@ -120,15 +153,25 @@ const specSubdirByLang = {
     4: 'civil-litigation-claims-lawyer-granollers/',
     5: 'civil-litigation-claims-lawyer-granollers/#debt-collection',
     6: 'real-estate-evictions-lawyer-granollers/#homeowners-associations',
-    7: 'civil-litigation-claims-lawyer-granollers/#banking-law',
+    7: 'banking-mortgage-claims-lawyer-granollers/',
     8: 'criminal-defense-lawyer-granollers/',
     9: 'criminal-defense-lawyer-granollers/#gender-violence',
     10: 'criminal-defense-lawyer-granollers/#corporate-compliance',
-    11: 'civil-litigation-claims-lawyer-granollers/#traffic-accidents',
+    11: 'traffic-accident-injury-lawyer-granollers/',
     12: 'employment-lawyer-granollers/',
     13: 'employment-lawyer-granollers/#disability-claims',
     14: 'corporate-second-chance-lawyer-granollers/',
-    15: 'corporate-second-chance-lawyer-granollers/#second-chance-law',
+    15: 'second-chance-law-debt-relief-lawyer-granollers/',
+    familia: 'family-divorce-lawyer-granollers/',
+    herencies: 'inheritance-wills-lawyer-granollers/',
+    laboral: 'employment-lawyer-granollers/',
+    penal: 'criminal-defense-lawyer-granollers/',
+    immobiliari: 'real-estate-evictions-lawyer-granollers/',
+    mercantil: 'corporate-second-chance-lawyer-granollers/',
+    'segona-oportunitat': 'second-chance-law-debt-relief-lawyer-granollers/',
+    civil: 'civil-litigation-claims-lawyer-granollers/',
+    'dret-bancari': 'banking-mortgage-claims-lawyer-granollers/',
+    'accidents-transit': 'traffic-accident-injury-lawyer-granollers/',
   },
 };
 
@@ -205,6 +248,7 @@ function buildLangPage(lang) {
           node.inLanguage = lang;
         } else if (Array.isArray(node['@type']) && node['@type'].includes('LegalService')) {
           node.description = meta.orgDescription;
+          node.knowsAbout = ORG_KNOWS_ABOUT[lang];
           if (node.hasOfferCatalog) {
             node.hasOfferCatalog.name = meta.catalogName;
             const specMap = specSubdirByLang[lang];
@@ -280,12 +324,12 @@ function buildLangPage(lang) {
       lang === 'en' ? 'href="./"$1' : 'href="../en/"$1'
     );
 
-  // 7. Prefix relative paths with ../ for subdirectory (/es/ and /en/) & localize all 15 specialty subpage links
+  // 7. Prefix relative paths with ../ for subdirectory (/es/ and /en/) & localize all specialty links
   const specMap = specSubdirByLang[lang];
   html = html.replace(
-    /href="[^"]*"(\s+(?:class="spec-card-link"\s+)?(?:data-i18n="[^"]*"\s+)?data-spec-link="(\d+)")/g,
-    (match, rest, numStr) => {
-      const target = specMap[Number(numStr)];
+    /href="[^"]*"([^>]*\bdata-spec-link="([^"]+)")/g,
+    (match, rest, key) => {
+      const target = specMap[key] || specMap[Number(key)];
       return target ? `href="${target}"${rest}` : match;
     }
   );
@@ -306,9 +350,12 @@ function buildLangPage(lang) {
     `href="https://wa.me/34668556252?text=${encodeURIComponent(meta.waMessage)}"$1aria-label="${escapeAttr(meta.waLabel)}"`
   );
 
-  // 9. Google Maps embed language & modal default title
+  // 9. Google Maps embed language, modal default title & aria-labels
   html = html.replace('!2sca!2ses', `!2s${meta.mapLang}!2ses`);
   html = html.replace('<h3 id="modalTitle">Informació Legal</h3>', `<h3 id="modalTitle">${meta.modalTitle}</h3>`);
+  for (const [caAria, localizedAria] of Object.entries(meta.arias)) {
+    html = html.replaceAll(`aria-label="${caAria}"`, `aria-label="${escapeAttr(localizedAria)}"`);
+  }
 
   const outDir = path.join(rootDir, lang);
   fs.mkdirSync(outDir, { recursive: true });

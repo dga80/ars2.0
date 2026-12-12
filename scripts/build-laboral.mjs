@@ -10,6 +10,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  ORG_KNOWS_ABOUT,
+  getFooterSpecs,
+  renderDesktopDropdown,
+  renderMobileSubmenu,
+  renderRelatedSection,
+} from './nav-silos.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -42,7 +49,7 @@ const PAGES = {
     ogAlternates: ['es_ES', 'en_GB'],
     mapLang: 'ca',
     url: URLS.ca,
-    title: "Advocats Laboralistes a Granollers | Dret Laboral i INSS | ARS Advocats",
+    title: "Advocats Laboralistes a Granollers | Dret Laboral | ARS Advocats",
     description:
       "Despatx d'advocats laboralistes al centre de Granollers (ARS Advocats). Especialistes en acomiadaments, reclamació de salaris, CMAC, incapacitats laborals (INSS) i assessorament laboral a empreses.",
     keywords:
@@ -298,7 +305,7 @@ const PAGES = {
     ogAlternates: ['ca_ES', 'en_GB'],
     mapLang: 'es',
     url: URLS.es,
-    title: "Abogados Laboralistas en Granollers | Despidos e INSS | ARS Advocats",
+    title: "Abogados Laboralistas en Granollers | Despidos | ARS Advocats",
     description:
       "Abogados laboralistas en el centro de Granollers (ARS Advocats). Especialistas en despidos, reclamación de salarios, conciliación CMAC, incapacidades laborales (INSS) y asesoramiento laboral a empresas.",
     keywords:
@@ -554,7 +561,7 @@ const PAGES = {
     ogAlternates: ['ca_ES', 'es_ES'],
     mapLang: 'en',
     url: URLS.en,
-    title: "Employment Lawyers in Granollers (Barcelona) | Labor & Social Security | ARS Advocats",
+    title: "Employment Lawyers in Granollers | Labor Law | ARS Advocats",
     description:
       "Employment and labor lawyers in downtown Granollers (ARS Advocats). Legal representation for unfair dismissals, wage claims, CMAC conciliation, INSS disability claims, and corporate labor law.",
     keywords:
@@ -871,6 +878,7 @@ function buildJsonLd(p) {
         email: 'info@arsadvocats.com',
         priceRange: '$$',
         knowsLanguage: ['ca', 'es', 'en'],
+        knowsAbout: ORG_KNOWS_ABOUT[p.lang],
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Carrer de Barcelona, 7, 1r',
@@ -923,10 +931,10 @@ function buildJsonLd(p) {
         '@type': 'Service',
         '@id': `${p.url}#service`,
         name: p.breadcrumb.current,
+        serviceType: p.breadcrumb.current,
         description: p.description,
         url: p.url,
         provider: { '@id': 'https://www.arsadvocats.com/#organization' },
-        broker: { '@id': 'https://www.arsadvocats.com/#alex-reus' },
         areaServed: [
           { '@type': 'City', name: 'Granollers' },
           { '@type': 'AdministrativeArea', name: 'Vallès Oriental' },
@@ -1068,7 +1076,7 @@ ${ldJson}
       <!-- Desktop Nav -->
       <nav class="desktop-nav" aria-label="${escapeAttr(p.nav.ariaNav)}">
         <a href="${h}#presentacio" class="nav-item">${p.nav.presentation}</a>
-        <a href="${h}#especialitats" class="nav-item">${p.nav.specialties}</a>
+        ${renderDesktopDropdown(p.lang, 'laboral', h, p.nav.specialties)}
         <a href="${h}#equip" class="nav-item">${p.nav.team}</a>
         <a href="#preguntes-frequents" class="nav-item">${p.nav.faq}</a>
         <a href="#contacte" class="nav-item">${p.nav.contact}</a>
@@ -1104,7 +1112,7 @@ ${ldJson}
     <div class="mobile-menu-inner">
       <nav class="mobile-nav">
         <a href="${h}#presentacio" class="mobile-nav-item">${p.nav.presentation}</a>
-        <a href="${h}#especialitats" class="mobile-nav-item">${p.nav.specialties}</a>
+        ${renderMobileSubmenu(p.lang, 'laboral', h, p.nav.specialties)}
         <a href="${h}#equip" class="mobile-nav-item">${p.nav.team}</a>
         <a href="#preguntes-frequents" class="mobile-nav-item">${p.nav.faq}</a>
         <a href="#contacte" class="mobile-nav-item">${p.nav.contact}</a>
@@ -1298,6 +1306,8 @@ ${ldJson}
       </div>
     </section>
 
+    ${renderRelatedSection(p.lang, 'laboral')}
+
     <!-- Direct Employment Contact Form -->
     <section class="section section-contact" id="contacte">
       <div class="container">
@@ -1467,7 +1477,7 @@ ${ldJson}
           <div class="footer-links-col">
             <h4>${p.footer.specTitle}</h4>
             <ul>
-              ${p.footer.specs
+              ${getFooterSpecs(p.lang, 'laboral')
                 .map(([href, label]) => `<li><a href="${href}">${label}</a></li>`)
                 .join('\n              ')}
             </ul>

@@ -14,6 +14,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SPECIALTIES_PART_1 } from './data-specialties-1.mjs';
 import { SPECIALTIES_PART_2 } from './data-specialties-2.mjs';
+import { SPECIALTIES_PART_3 } from './data-specialties-3.mjs';
+import {
+  ORG_KNOWS_ABOUT,
+  getFooterSpecs,
+  renderDesktopDropdown,
+  renderMobileSubmenu,
+  renderRelatedSection,
+} from './nav-silos.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -24,7 +32,7 @@ const chatbotCssVer = (rootIndex.match(/chatbot\.css\?v=(\d+)/) || [, '3'])[1];
 const appJsVer = (rootIndex.match(/app\.js\?v=(\d+)/) || [, '40'])[1];
 const chatbotJsVer = (rootIndex.match(/chatbot\.js\?v=(\d+)/) || [, '6'])[1];
 
-const ALL_SPECIALTIES = [...SPECIALTIES_PART_1, ...SPECIALTIES_PART_2];
+const ALL_SPECIALTIES = [...SPECIALTIES_PART_1, ...SPECIALTIES_PART_2, ...SPECIALTIES_PART_3];
 
 const ICONS = {
   users:
@@ -318,6 +326,7 @@ function buildJsonLd(spec, lang, pageData, urls) {
         email: 'info@arsadvocats.com',
         priceRange: '$$',
         knowsLanguage: ['ca', 'es', 'en'],
+        knowsAbout: ORG_KNOWS_ABOUT[lang],
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Carrer de Barcelona, 7, 1r',
@@ -370,10 +379,10 @@ function buildJsonLd(spec, lang, pageData, urls) {
         '@type': 'Service',
         '@id': `${url}#service`,
         name: pageData.breadcrumbCurrent,
+        serviceType: pageData.breadcrumbCurrent,
         description: pageData.description,
         url,
         provider: { '@id': 'https://www.arsadvocats.com/#organization' },
-        broker: { '@id': `https://www.arsadvocats.com/#${spec.partnerId}` },
         areaServed: [
           { '@type': 'City', name: 'Granollers' },
           { '@type': 'AdministrativeArea', name: 'Vallès Oriental' },
@@ -544,7 +553,7 @@ ${ldJson}
       <!-- Desktop Nav -->
       <nav class="desktop-nav" aria-label="${escapeAttr(ui.nav.ariaNav)}">
         <a href="${h}#presentacio" class="nav-item">${ui.nav.presentation}</a>
-        <a href="${h}#especialitats" class="nav-item">${ui.nav.specialties}</a>
+        ${renderDesktopDropdown(lang, spec.key, h, ui.nav.specialties)}
         <a href="${h}#equip" class="nav-item">${ui.nav.team}</a>
         <a href="#preguntes-frequents" class="nav-item">${ui.nav.faq}</a>
         <a href="#contacte" class="nav-item">${ui.nav.contact}</a>
@@ -580,7 +589,7 @@ ${ldJson}
     <div class="mobile-menu-inner">
       <nav class="mobile-nav">
         <a href="${h}#presentacio" class="mobile-nav-item">${ui.nav.presentation}</a>
-        <a href="${h}#especialitats" class="mobile-nav-item">${ui.nav.specialties}</a>
+        ${renderMobileSubmenu(lang, spec.key, h, ui.nav.specialties)}
         <a href="${h}#equip" class="mobile-nav-item">${ui.nav.team}</a>
         <a href="#preguntes-frequents" class="mobile-nav-item">${ui.nav.faq}</a>
         <a href="#contacte" class="mobile-nav-item">${ui.nav.contact}</a>
@@ -774,6 +783,8 @@ ${ldJson}
       </div>
     </section>
 
+    ${renderRelatedSection(lang, spec.key)}
+
     <!-- Direct Contact Form -->
     <section class="section section-contact" id="contacte">
       <div class="container">
@@ -943,7 +954,7 @@ ${ldJson}
           <div class="footer-links-col">
             <h4>${ui.footer.specTitle}</h4>
             <ul>
-              ${ui.footer.specs
+              ${getFooterSpecs(lang, spec.key)
                 .map(([href, label]) => `<li><a href="${href}">${label}</a></li>`)
                 .join('\n              ')}
             </ul>
