@@ -1,24 +1,24 @@
 {
   "rating": 4.9,
   "reviewCount": 50,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "reviews": [
     {
       "author": "Xavier De Grandes",
       "quote": "Tant Assessorament com a tracte exel•lent i molt professional",
       "dates": {
-        "ca": "Fa 7 mesos · Google",
-        "es": "Hace 7 meses · Google",
-        "en": "7 months ago · Google"
+        "ca": "Fa 8 mesos · Google",
+        "es": "Hace 8 meses · Google",
+        "en": "8 months ago · Google"
       }
     },
     {
       "author": "ALI ASHOUR AL-AQAD",
       "quote": "Quiero agradecer mucho al abogado y a todo su equipo por su excelente trabajo. Desde el primer momento me han tratado con respeto, claridad y mucha profesionalidad. Siempre han estado disponibles para ayudarme y resolver mis…",
       "dates": {
-        "ca": "Fa 8 mesos · Google",
-        "es": "Hace 8 meses · Google",
-        "en": "8 months ago · Google"
+        "ca": "Fa 9 mesos · Google",
+        "es": "Hace 9 meses · Google",
+        "en": "9 months ago · Google"
       }
     },
     {
@@ -34,9 +34,9 @@
       "author": "Virginia Rodriguez",
       "quote": "Excelente bufete de abogados. Equipo profesional, atento y eficiente. Gracias",
       "dates": {
-        "ca": "Fa 11 mesos · Google",
-        "es": "Hace 11 meses · Google",
-        "en": "11 months ago · Google"
+        "ca": "Fa 1 any · Google",
+        "es": "Hace 1 año · Google",
+        "en": "1 year ago · Google"
       }
     },
     {
@@ -121,7 +121,7 @@
       }
     },
     {
-      "author": "Jon",
+      "author": "Juan",
       "quote": "Muy profesionales y comprometidos con su trabajo.",
       "dates": {
         "ca": "Fa 3 anys · Google",
