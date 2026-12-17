@@ -578,6 +578,19 @@ foreach ($availableYears as $yr) {
     $yearlySeries[] = $yrTotals;
 }
 
+// Sèrie diària del mes en curs (dia 1 fins avui)
+$currentMonthSeries = [];
+$todayDay = (int)date('j');
+for ($dNum = 1; $dNum <= $todayDay; $dNum++) {
+    $dd = str_pad((string)$dNum, 2, '0', STR_PAD_LEFT);
+    $dKey = "{$currentMonth}-{$dd}";
+    $ts = strtotime($dKey);
+    $row = $extractRow($data['days'][$dKey] ?? []);
+    $row['label'] = date('d/m', $ts);
+    $row['fullLabel'] = date('d/m/Y', $ts);
+    $currentMonthSeries[] = $row;
+}
+
 // Sèries diàries (últims 7 i 30 dies)
 $buildDailySeries = function ($numDays) use ($data, $extractRow) {
     $out = [];
@@ -595,6 +608,7 @@ $buildDailySeries = function ($numDays) use ($data, $extractRow) {
 $chartPayload = [
     'currentYear'     => date('Y'),
     'years'           => array_reverse($availableYears),
+    'currentMonth'    => $currentMonthSeries,
     'days7'           => $buildDailySeries(7),
     'days30'          => $buildDailySeries(30),
     'monthlyByYear'   => $monthlyByYear,
@@ -1616,7 +1630,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
       </article>
     </section>
 
-    <!-- Interactive Temporal Evolution Chart (7d / 30d / Months / Quarters / Years) -->
+    <!-- Interactive Temporal Evolution Chart (Current Month / 7d / 30d / Months / Quarters / Years) -->
     <section class="panel evo-panel" id="evoChartPanel">
       <div class="panel-head">
         <div>
@@ -1624,8 +1638,9 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
         </div>
         <div class="evo-controls">
           <div class="seg-tabs" role="tablist" aria-label="Selector de temporalitat">
+            <button type="button" class="seg-btn active" data-evo-mode="currentMonth" role="tab" aria-selected="true">Mes en curs</button>
             <button type="button" class="seg-btn" data-evo-mode="days7" role="tab" aria-selected="false">7 dies</button>
-            <button type="button" class="seg-btn active" data-evo-mode="days30" role="tab" aria-selected="true">30 dies</button>
+            <button type="button" class="seg-btn" data-evo-mode="days30" role="tab" aria-selected="false">30 dies</button>
             <button type="button" class="seg-btn" data-evo-mode="monthly" role="tab" aria-selected="false">Mesos</button>
             <button type="button" class="seg-btn" data-evo-mode="quarterly" role="tab" aria-selected="false">Trimestres</button>
             <button type="button" class="seg-btn" data-evo-mode="yearly" role="tab" aria-selected="false">Anys</button>
@@ -1978,7 +1993,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
 
       if (!svg || !DATA) return;
 
-      let mode = 'days30';
+      let mode = 'currentMonth';
       let selectedYear = DATA.currentYear;
       const zoomSteps = [0.7, 1, 1.4, 1.8, 2.3];
       let zoomIdx = 1;
@@ -1986,7 +2001,10 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
 
       function applyZoom(scrollToRight) {
         const z = zoomSteps[zoomIdx];
-        const baseW = mode === 'days30' ? 760 : (mode === 'monthly' ? 600 : 460);
+        const curMonthLen = (DATA.currentMonth || []).length;
+        const baseW = (mode === 'days30' || (mode === 'currentMonth' && curMonthLen > 20))
+          ? 760
+          : (mode === 'monthly' || (mode === 'currentMonth' && curMonthLen > 10) ? 600 : 460);
         const targetW = Math.round(baseW * z);
         svg.style.minWidth = (z <= 0.75 ? 0 : targetW) + 'px';
         svg.style.width = z > 1 ? targetW + 'px' : '100%';
@@ -2022,7 +2040,8 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
 
       function render() {
         let rows = [];
-        if (mode === 'days7') rows = DATA.days7 || [];
+        if (mode === 'currentMonth') rows = DATA.currentMonth || [];
+        else if (mode === 'days7') rows = DATA.days7 || [];
         else if (mode === 'days30') rows = DATA.days30 || [];
         else if (mode === 'quarterly') rows = DATA.quarterlyByYear[selectedYear] || [];
         else if (mode === 'yearly') rows = DATA.yearly || [];
