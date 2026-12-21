@@ -773,9 +773,9 @@ export const SPECIALTIES_PART_1 = [
       },
 
       es: {
-        title: "Abogados de Herencias y Sucesiones en Granollers | ARS Advocats",
+        title: "Abogado Herencias Granollers: Legítima y Testamentos | ARS",
         description:
-          "Abogados especialistas en Herencias, Testamentos y Sucesiones en el centro de Granollers (ARS Advocats). Tramitación de herencias, reclamación de legítima catalana, pactos sucesorios y división judicial.",
+          "¿Herencia, testamento o reclamación de legítima en Cataluña? Abogados especialistas en sucesiones en el centro de Granollers. Trato directo: consulta tu caso.",
         keywords:
           "abogado herencias Granollers, abogado sucesiones Granollers, legítima catalana Granollers, tramitar herencia Granollers, impugnar testamento Cataluña, pactos sucesorios, ARS Advocats, Roger Subirana",
         ogImageAlt: "ARS Advocats — Abogados de Herencias y Sucesiones en Granollers",

@@ -592,15 +592,15 @@ export const SPECIALTIES_PART_2 = [
       ca: {
         title: "Advocats Mercantils i d'Empreses a Granollers | ARS Advocats",
         description:
-          "Advocats especialistes en Dret Mercantil, Societari, Concursos i Llei de la Segona Oportunitat al centre de Granollers (ARS Advocats). Assessorament a empreses, pactes de socis i cancel·lació de deutes.",
+          "Advocats especialistes en Dret Mercantil, Societari, Empreses i Concursos al centre de Granollers (ARS Advocats). Constitució de societats, pactes de socis i reestructuració empresarial.",
         keywords:
-          "advocat mercantil Granollers, llei segona oportunitat Granollers, advocat empreses Granollers, concurs de creditors Granollers, pacte de socis, cancel·lació de deutes Granollers, ARS Advocats, Àlex Reus",
-        ogImageAlt: "ARS Advocats — Advocats Mercantils i Llei de Segona Oportunitat a Granollers",
-        breadcrumbCurrent: "Dret Mercantil i Llei de Segona Oportunitat",
+          "advocat mercantil Granollers, advocat empreses Granollers, dret societari Granollers, concurs de creditors Granollers, pacte de socis, contractes mercantils Granollers, ARS Advocats, Àlex Reus",
+        ogImageAlt: "ARS Advocats — Advocats Mercantils i d'Empreses a Granollers",
+        breadcrumbCurrent: "Dret Mercantil, Societari i Concursal",
         hero: {
           badge: "Departament Mercantil i Concursal · Granollers i Vallès Oriental",
           h1_1: "Advocats Mercantils",
-          h1_2: "i Segona Oportunitat",
+          h1_2: "i d'Empreses",
           h1_3: "al centre de Granollers.",
           lead:
             "A <strong>ARS Advocats i Assessors</strong> comptem amb un departament especialitzat en <strong>Dret Mercantil, Societari i Dret Concursal a Granollers</strong> (Carrer de Barcelona, 7, 1r), dirigit pel soci director <strong>Àlex Reus</strong>. Assessorem societats mercantils, pimes, autònoms i particulars del Vallès Oriental i Barcelona en constitució i govern societari, pactes de socis, reestructuració d'insolvències i cancel·lació de deutes mitjançant la <strong>Llei de la Segona Oportunitat (EPI)</strong>.",
@@ -775,15 +775,15 @@ export const SPECIALTIES_PART_2 = [
       es: {
         title: "Abogados Mercantiles y de Empresas en Granollers | ARS Advocats",
         description:
-          "Abogados especialistas en Derecho Mercantil, Societario, Concursos y Ley de la Segunda Oportunidad en el centro de Granollers (ARS Advocats). Asesoramiento a empresas, pactos de socios y cancelación de deudas.",
+          "Abogados especialistas en Derecho Mercantil, Societario, Empresas y Concursos en el centro de Granollers (ARS Advocats). Pactos de socios, contratos mercantiles y reestructuración.",
         keywords:
-          "abogado mercantil Granollers, ley segunda oportunidad Granollers, abogado empresas Granollers, concurso de acreedores Granollers, pacto de socios, cancelación de deudas Granollers, ARS Advocats, Àlex Reus",
-        ogImageAlt: "ARS Advocats — Abogados Mercantiles y Ley de Segunda Oportunidad en Granollers",
-        breadcrumbCurrent: "Derecho Mercantil y Ley de Segunda Oportunidad",
+          "abogado mercantil Granollers, abogado empresas Granollers, derecho societario Granollers, concurso de acreedores Granollers, pacto de socios, contratos mercantiles Granollers, ARS Advocats, Àlex Reus",
+        ogImageAlt: "ARS Advocats — Abogados Mercantiles y de Empresas en Granollers",
+        breadcrumbCurrent: "Derecho Mercantil, Societario y Concursal",
         hero: {
           badge: "Departamento Mercantil y Concursal · Granollers y Vallès Oriental",
           h1_1: "Abogados Mercantiles",
-          h1_2: "y Segunda Oportunidad",
+          h1_2: "y de Empresas",
           h1_3: "en el centro de Granollers.",
           lead:
             "En <strong>ARS Advocats i Assessors</strong> contamos con un departamento especializado en <strong>Derecho Mercantil, Societario y Derecho Concursal en Granollers</strong> (Carrer de Barcelona, 7, 1r), dirigido por el socio director <strong>Àlex Reus</strong>. Asesoramos a sociedades mercantiles, pymes, autónomos y particulares del Vallès Oriental y Barcelona en gobierno societario, pactos de socios, reestructuración de insolvencias y cancelación de deudas mediante la <strong>Ley de la Segunda Oportunidad (EPI)</strong>.",

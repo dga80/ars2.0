@@ -49,9 +49,9 @@ const PAGES = {
     ogAlternates: ['es_ES', 'en_GB'],
     mapLang: 'ca',
     url: URLS.ca,
-    title: "Advocats Laboralistes a Granollers | Dret Laboral | ARS Advocats",
+    title: "Advocat Laboralista a Granollers: Acomiadaments i CMAC | ARS",
     description:
-      "Despatx d'advocats laboralistes al centre de Granollers (ARS Advocats). Especialistes en acomiadaments, reclamació de salaris, CMAC, incapacitats laborals (INSS) i assessorament laboral a empreses.",
+      "Acomiadament, reclamació de salaris, CMAC o incapacitat (INSS)? Advocats laboralistes al centre de Granollers amb tracte directe. Demana valoració del teu cas.",
     keywords:
       "advocat laboralista Granollers, advocats laboralistes Granollers, dret laboral Granollers, acomiadament Granollers, CMAC Granollers, incapacitat permanent Granollers, ARS Advocats, Àlex Reus",
     ogImageAlt: "ARS Advocats — Advocats Laboralistes al centre de Granollers",
